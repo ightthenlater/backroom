@@ -129,7 +129,6 @@ body.burst .desk,body.burst .win{animation:jolt .18s steps(2) 1}
   linear-gradient(var(--line) 1px,transparent 1px) 0 0/64px 64px,
   linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 64px;background-color:var(--bg)}
 .desk::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 60% at 70% 60%,color-mix(in srgb,var(--violet) 12%,transparent),transparent 70%)}
-.welcome{position:relative;font-size:clamp(40px,7.4vw,96px);line-height:.92;letter-spacing:-.035em;white-space:nowrap}
 .icons{position:relative;display:flex;flex-wrap:wrap;gap:8px}
 .ico{width:96px;display:flex;flex-direction:column;align-items:center;gap:9px;padding:12px 4px;background:none;border:1px solid transparent;cursor:pointer;font-size:10px;letter-spacing:.1em;color:var(--ink);text-transform:uppercase}
 .ico:hover,.ico:focus-visible{border-color:var(--line);background:color-mix(in srgb,var(--panel) 80%,transparent)}
