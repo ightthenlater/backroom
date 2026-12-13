@@ -1,0 +1,15 @@
+---
+import Window from '../Window.astro';
+import { apps } from '../../data/apps';
+const app = apps.find(a => a.id === 'portal')!;
+---
+<Window app={app}>
+  <form class="portal" id="portalf" autocomplete="off">
+    <label for="p-name" class="lbl">Client</label>
+    <input id="p-name" autocapitalize="words" spellcheck="false" required>
+    <label for="p-code" class="lbl">Passcode</label>
+    <input id="p-code" type="password" autocapitalize="off" spellcheck="false" required>
+    <button type="submit" id="p-go">View draft</button>
+    <p class="hint" id="p-msg" aria-live="polite"></p>
+  </form>
+</Window>

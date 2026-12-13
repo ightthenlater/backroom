@@ -46,6 +46,28 @@ Beating `hack` in the terminal unlocks `cat .secrets`, which lists them.
 2. Add it to `src/data/apps.ts` with `kind: 'frame'`, `hidden: true`, `src: '/<id>/'`.
 3. Give it a code in `secrets` in `src/scripts/oracle.ts`.
 
+## Client portal
+
+The Portal icon asks for a client name and passcode and shows that client's current draft. Names are forgiving: "Queen Bean", "the queen bean" and "QUEENBEAN" all work, and passcodes ignore case and spaces.
+
+| Client | Draft source |
+| --- | --- |
+| The Queen Bean | `drafts/queenbean/` |
+| Three Dice Supply | `drafts/3dice/` |
+| Modesto Artists Movement | `drafts/mam/` |
+
+**Update a draft or change a passcode:**
+
+1. Edit `drafts/<client>/index.html` (put its images and scripts next to it), or change the code in `portal.codes.json`.
+2. Run `npm run portal`. This rewrites `public/portal/`.
+3. Commit `public/portal/` and push.
+
+**Add a client:** add a folder in `drafts/`, an entry in `drafts/clients.json` (with the names they might type), and a code in `portal.codes.json`, then run `npm run portal`.
+
+`portal.codes.json` is not committed. If it's missing, copy `portal.codes.example.json` and fill in the codes.
+
+**How private it is:** each draft page is encrypted with its passcode, so the page itself can't be read without the code, and client names aren't listed anywhere on the site. Images and helper scripts are plain files under random-looking folder names. Short passcodes can be guessed by someone determined, so use longer ones for anything sensitive.
+
 ## Downloads
 
 - **N.E.C.R.O** installs from `/necro/?install`. That opens the game full page and shows its own install prompt. On iPhone it shows the Add to Home Screen steps.

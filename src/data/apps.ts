@@ -29,6 +29,15 @@ export const apps: App[] = [
     icon: '<path d="M12 3v12M7 10l5 5 5-5M4 19h16"/>',
   },
   {
+    id: 'portal', name: 'Portal', title: 'client portal', kind: 'native', width: '360px',
+    icon: '<rect x="5" y="10" width="14" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+  },
+  {
+    id: 'draft', name: 'Draft', title: 'draft', kind: 'frame', hidden: true,
+    popout: '#', width: 'min(1320px, calc(100vw - 48px))',
+    icon: '',
+  },
+  {
     id: 'pitboss', name: 'Pit Boss', title: 'pit boss', kind: 'frame', hidden: true,
     src: '/pitboss/', popout: '/pitboss/', width: 'min(1180px, calc(100vw - 48px))',
     icon: '',

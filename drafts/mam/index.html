@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Modesto Artists Movement</title>
+<meta name="claude:search" content="Prototype website refresh for a community arts nonprofit, styled like a typewritten beat-poetry broadside around its stacked block-letter logo, with black-and-white event photos, a film contact sheet, and a cut-up machine that slices the group's own words into new poems. Covers music, theatre, poetry, visual art, film, comedy and hip-hop, plus a members-only network for monthly donors laid out like a chat app styled like a coffeehouse corkboard, with channels, threads, a member list and a drag-and-drop kanban board for gigs and collaborations. Visitors browse programs as pocket chapbooks, filter a set list of events, read about artist grants and the journal, and give by adding a line to a shared poem where every 250 dollars funds a grant. Typewriter lettering, black and red ribbon ink, ditto-machine violet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a poetry reading in a 1958 coffeehouse, loose but exact
+   IDEA a typewritten broadside pasted beside MAM's own hand-cut logo poster: the whole program typed up and passed hand to hand
+   PICTURE the logo, big, on a black poster; beside it the sheet in the typewriter typing the manifesto with what's on the bill down its margin
+   COLOUR paper white, carbon black, typewriter red ribbon, ditto-machine violet; night is the coffeehouse after the lights go down
+   TYPE MAM's logo as the display mark, Special Elite for typed headings, Courier Prime for reading
+   LAYOUT laptop: logo poster left, title and sheet right; then chapbooks, set list, numbers, grants, the long poem, journal, liner notes, mimeo signup. Phone: stacked, sticky give bar */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#131211);--ink:light-dark(#151413,#ece8df);--paper:light-dark(#ffffff,#f3efe6);--red:light-dark(#c8231b,#ff5a4e);--redp:#c8231b;--vio:light-dark(#4a2fd0,#a897ff);--rule:light-dark(#d9d5cc,#34312d);--soft:light-dark(#5c5852,#aaa49a);--band:light-dark(#151413,#0b0a09)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Courier Prime","Courier New",monospace;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.ty{font-family:"Special Elite","Courier New",monospace;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.04;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h3{font-size:22px;line-height:1.15;margin:0 0 6px}
+p{margin:0 0 14px;max-width:62ch}
+.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.sm{font-size:14px;color:var(--soft)}
+.rule{border-top:1.5px solid var(--ink)}
+.logo{display:block;background:currentColor;-webkit-mask:url(mam-assets/logo.png) center/contain no-repeat;mask:url(mam-assets/logo.png) center/contain no-repeat;aspect-ratio:450/572}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--bg);z-index:5}
+.mark{margin-right:auto;text-decoration:none;display:flex;align-items:center;gap:12px}
+.mark .logo{height:52px}
+nav a:not(.mark){text-decoration:none;font-size:15px;padding:8px 0}
+nav a:not(.mark):hover{color:var(--red)}
+nav .give{background:var(--redp);color:#fff;padding:8px 16px!important}
+nav .give:hover{color:#fff!important;filter:brightness(1.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;font:19px "Special Elite",monospace;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.red{background:var(--redp);border-color:var(--redp);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,3vw,40px);align-items:start}
+.poster{background:linear-gradient(rgba(21,20,19,.72),rgba(21,20,19,.82)),url(mam-assets/img/typewriter.jpg) center/cover #151413;color:#fff;display:flex;align-items:center;justify-content:center;padding:clamp(24px,3.5vw,48px);position:sticky;top:96px;aspect-ratio:3/4}
+.poster .logo{width:100%;max-width:360px}
+.poster small{position:absolute;left:14px;bottom:10px;font-size:13px;color:#cfc9be}
+.right{display:flex;flex-direction:column;gap:22px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.lede{font-size:19px;margin-bottom:16px}
+.machine{position:relative;padding-top:26px}
+.platen{position:absolute;top:0;left:-14px;right:-14px;height:34px;border-radius:17px;background:linear-gradient(#3a3734,#121110 60%,#2a2724);box-shadow:inset 0 2px 0 #55504a}
+.platen:before,.platen:after{content:"";position:absolute;top:5px;width:22px;height:24px;border-radius:5px;background:linear-gradient(#77716a,#2c2926)}
+.platen:before{left:-12px}.platen:after{right:-12px}
+.sheet{position:relative;background:var(--paper);color:#151413;padding:40px clamp(18px,3.4vw,44px) 26px;box-shadow:6px 8px 0 color-mix(in srgb,var(--ink) 9%,transparent)}
+.hsheet{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.man{font-family:"Special Elite",monospace;font-size:clamp(20px,2.2vw,28px);line-height:1.45;margin:0}
+.man .r{color:var(--redp)}
+.man .k{font-size:.6em;color:#6a655e;margin-top:10px;line-height:1.5}
+.caret{display:inline-block;width:.55em;height:1em;vertical-align:-.12em;background:var(--redp);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.bill{border-left:1px dashed #c9c3b8;padding-left:clamp(14px,2vw,24px)}
+.bill h3{font-size:19px;margin-bottom:6px}
+.bill ol{list-style:none;margin:0;padding:0}
+.bill li{padding:8px 0;border-bottom:1px dotted #d3cdc2;display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;font-size:15px;line-height:1.35}
+.bill li b{font-family:"Special Elite",monospace;font-weight:400;color:var(--redp)}
+.bill a{color:#4a2fd0}
+.cutbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.cutbar button{font:17px "Special Elite",monospace;min-height:44px;padding:8px 16px;border:1.5px solid #151413;background:#fff;color:#151413;cursor:pointer}
+.cutbar button.red{background:var(--redp);border-color:var(--redp);color:#fff}
+.cutbar button:hover{filter:brightness(1.08)}
+.cutbar .sm{color:#6a655e;margin:0}
+.cut{display:block;margin:0 0 6px;line-height:1.25}
+.strip2{display:inline-block;background:#fff;padding:3px 8px 4px;margin:4px 6px 4px 0;box-shadow:0 1px 0 #d6d0c4,1px 2px 4px rgba(0,0,0,.12);clip-path:polygon(0 4%,3% 0,100% 6%,99% 100%,1% 94%);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.strip2.r{color:var(--redp)}
+.strip2.in0{opacity:0}
+.rel{position:relative}
+.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.book{background:var(--paper);color:#151413;border:1.5px solid #151413;padding:8px;display:flex;flex-direction:column}
+.book .cv{border:1px solid #151413;padding:18px 16px 16px;flex:1;display:flex;flex-direction:column}
+.book .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin:14px 0 0;filter:grayscale(1) contrast(1.2);transition:filter .3s}
+.book:hover .ph{filter:none}
+.book .ph+h3{margin-top:14px}
+.book .no{font-size:13px;color:#6a655e}
+.book h3{font-size:25px;margin:28px 0 10px}
+.book p{font-size:15px;line-height:1.45;margin:0 0 12px}
+.book .pr{margin-top:auto;font-size:14px;color:#4a2fd0;line-height:1.4}
+.book:is(:nth-child(8n+2),:nth-child(8n+4),:nth-child(8n+5),:nth-child(8n+7)) .cv{background:#151413;color:#f3efe6}
+.book:is(:nth-child(8n+2),:nth-child(8n+4),:nth-child(8n+5),:nth-child(8n+7)) .no{color:#aaa49a}
+.book:is(:nth-child(8n+2),:nth-child(8n+4),:nth-child(8n+5),:nth-child(8n+7)) .pr{color:#b9abff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.chip{font:15px "Courier Prime",monospace;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.setlist{columns:2 22em;column-gap:48px;list-style:none;padding:0;margin:10px 0 0}
+.setlist li{break-inside:avoid;padding:12px 0;border-bottom:1px dotted var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.setlist .t{font-family:"Special Elite",monospace;font-size:19px}
+.setlist .w{font-size:14px;color:var(--soft);grid-column:1/-1}
+.setlist .c{font-size:14px;color:var(--vio);white-space:nowrap;text-align:right}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.grants{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g{border:1.5px solid var(--ink);padding:20px}
+.g .amt{font-family:"Special Elite",monospace;font-size:clamp(44px,6vw,64px);line-height:1;color:var(--red);display:block}
+.g ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.dark{background:var(--band);color:#ece8df}
+.dark .sm{color:#aaa49a}
+.give2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:26px}
+.psheet{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:16px}
+.psheet h3{font-size:22px;margin:0 0 2px}
+.dateline{font-size:14px;color:#6a655e;margin:0 0 14px}
+.poem{list-style:none;margin:0;padding:0;font-family:"Special Elite",monospace;font-size:clamp(15px,1.5vw,18px);line-height:1.75}
+.poem li.r{color:var(--redp)}
+.poem li.gap{height:12px}
+.poem .who{font-family:"Courier Prime",monospace;font-size:13px;color:#7a746c;margin-left:10px;white-space:nowrap}
+.poem li.new{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--redp) 18%,transparent) 62%)}
+.tally{border-left:1px dashed #c9c3b8;padding-left:12px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#6a655e}
+.tally b{display:block;font-family:"Special Elite",monospace;font-size:26px;line-height:1;color:#151413;font-weight:400}
+.st{height:30px;border:1.5px solid #151413;position:relative;overflow:hidden}
+.st i{position:absolute;inset:auto 0 0 0;background:var(--redp);transition:height .8s ease}
+.st.done{background:#151413}
+.st.done i{display:none}
+.card{background:var(--paper);color:#151413;border:1.5px solid #151413;padding:22px clamp(16px,2.4vw,26px)}
+.card h3{font-size:24px}
+.lens{display:grid;gap:8px;margin:12px 0}
+.len{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 12px;border:1px solid #cfc9be;background:#fff;cursor:pointer;min-height:48px;text-align:left;font:inherit;color:#151413}
+.len:hover{border-color:#151413}
+.len[aria-pressed=true]{border-color:var(--redp);box-shadow:inset 0 0 0 1.5px var(--redp)}
+.len .nm{font-family:"Special Elite",monospace;font-size:18px}
+.len .what{font-size:14px;color:#5c5852;line-height:1.35}
+.len .amt{font-family:"Special Elite",monospace;font-size:18px;white-space:nowrap}
+.len .dot{width:16px;height:16px;border:1.5px solid #151413;border-radius:50%}
+.len[aria-pressed=true] .dot{background:var(--redp);border-color:var(--redp)}
+.freq{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #151413;margin-top:12px}
+.freq button{font:inherit;font-size:15px;min-height:44px;border:0;background:#fff;color:#151413;cursor:pointer}
+.freq button[aria-pressed=true]{background:#151413;color:#fff}
+label{display:block;font-size:14px;margin:4px 0 6px}
+input[type=text],input[type=email]{width:100%;font:16px "Special Elite",monospace;padding:12px;border:1.5px solid #151413;background:#fff;color:#151413;border-radius:0}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.go{width:100%;margin-top:14px;min-height:54px;font:20px "Special Elite",monospace;background:var(--redp);color:#fff;border:0;cursor:pointer}
+.go:hover{filter:brightness(1.08)}
+.note{font-size:13px;color:#6a655e;margin:10px 0 0}
+.snaps{font-family:"Special Elite",monospace;color:var(--redp);min-height:1.6em;margin-top:8px;font-size:18px}
+.shhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;font:22px "Special Elite",monospace;background:transparent;color:#ece8df;border:1.5px solid #ece8df;cursor:pointer}
+.arrows button:hover{background:#ece8df;color:#151413}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#0b0a09;padding:22px 0;margin-top:14px;border-block:12px dashed #2a2724;scrollbar-width:thin}
+.fr{flex:none;scroll-snap-align:start;margin:0;padding:0 10px;border-right:1px solid #2a2724}
+.fr img{display:block;height:clamp(200px,28vw,300px);width:auto;max-width:none;filter:grayscale(1) contrast(1.2);transition:filter .3s}
+.fr:hover img{filter:none}
+.fr figcaption{font-size:13px;color:#aaa49a;padding-top:8px;display:flex;gap:10px}
+.fr figcaption b{color:#ff5a4e;font-weight:400;font-family:"Special Elite",monospace}
+.marq{background:radial-gradient(circle,#ffe2a0 0 3.5px,#8a6420 4px,transparent 5px) 0 0/22px 22px,#151413;padding:14px;margin-bottom:22px;animation:chase 1.4s steps(1) infinite}
+@keyframes chase{50%{background-position:11px 11px,0 0}}
+.marq .inner{background:#151413;padding-bottom:4px}
+.marq .board{background:#f3efe6;color:#151413;padding:clamp(14px,2.4vw,26px) clamp(14px,3vw,34px);margin:14px;display:grid;gap:4px;background-image:repeating-linear-gradient(#f3efe6 0 46px,#d9d3c6 46px 48px)}
+.marq .board span{font:clamp(26px,4.4vw,52px)/1 "Special Elite",monospace;text-transform:uppercase;letter-spacing:.04em}
+.marq .board span.r{color:#c8231b}
+.marq .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 18px 0;font:15px "Courier Prime",monospace;color:#ffd98a}
+.route{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:30px}
+.route{isolation:isolate}
+.route:before{content:"";position:absolute;background:var(--redp);display:none}
+.stop:after{content:"";position:absolute;top:15px;left:-6px;right:-6px;height:8px;background:var(--redp);z-index:-1}
+.stop:first-child:after{left:50%}
+.stop:last-child:after{right:50%}
+.stop{position:relative;padding-top:44px}
+.stop:before{content:"";position:absolute;z-index:1;top:4px;left:calc(50% - 15px);width:30px;height:30px;border-radius:50%;background:var(--bg);border:6px solid var(--ink)}
+.stop.big:before{background:var(--ink)}
+.stop h3{font-size:18px;text-align:center;margin:0 0 6px}
+.stop p{font-size:13px;color:var(--soft);text-align:center;margin:0 0 8px;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.tags i{font-style:normal;font-size:12px;padding:2px 7px;border:1px solid var(--vio);color:var(--vio);white-space:nowrap}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1.5px solid var(--ink);margin-top:22px}
+.door{padding:24px clamp(16px,2vw,26px);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:190px;transition:background .2s}
+.door:nth-child(3n){border-right:0}
+.door:nth-child(n+4){border-bottom:0}
+.door:hover{background:var(--ink);color:var(--bg)}
+.door:hover .k{color:var(--bg)}
+.door .k{font-size:14px;color:var(--red)}
+.door h3{font-size:26px;margin:0}
+.door p{font-size:15px;margin:0}
+.door .go2{margin-top:auto;font-family:"Special Elite",monospace;font-size:17px}
+@media(max-width:1300px){.route{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}.stop:nth-child(4n+1):after{left:50%}.stop:nth-child(4n):after{right:50%}}
+@media(max-width:1000px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door:nth-child(3n){border-right:1px solid var(--rule)}.door:nth-child(2n){border-right:0}.door:nth-child(n+4){border-bottom:1px solid var(--rule)}.door:nth-child(n+5){border-bottom:0}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr);gap:0;padding-left:30px}.route:before{display:block;left:11px;top:0;bottom:0;width:6px}.stop:after{display:none}.stop{padding:0 0 22px 20px}.stop:before{left:-30px;top:2px;width:24px;height:24px;border-width:5px}.stop h3,.stop p{text-align:left}.tags{justify-content:flex-start}.doors{grid-template-columns:minmax(0,1fr)}.door{border-right:0!important;border-bottom:1px solid var(--rule)!important;min-height:0}.door:last-child{border-bottom:0!important}}
+@media(prefers-reduced-motion:reduce){.marq{animation:none}}
+.verse{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));border-top:1.5px solid currentColor}
+.verse div{padding:20px 20px 22px 0;border-bottom:1px solid #3b3833}
+.verse .n{font-family:"Special Elite",monospace;font-size:clamp(40px,5vw,60px);line-height:1;color:#ff5a4e;display:block;margin-bottom:8px}
+.journal{list-style:none;padding:0;margin:16px 0 0;border-top:1.5px solid var(--ink)}
+.journal li{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:6px 20px;padding:14px 0;border-bottom:1px dotted var(--rule);align-items:baseline}
+.journal .d{font-size:14px;color:var(--soft);white-space:nowrap}
+.journal a{font-family:"Special Elite",monospace;font-size:19px;text-decoration:none}
+.journal a:hover{color:var(--red)}
+.journal .by{font-size:14px;color:var(--soft);white-space:nowrap}
+.colo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:28px}
+.colo ul{list-style:none;padding:0;margin:8px 0 0;font-size:15px}
+.colo li{padding:5px 0;border-bottom:1px dotted #3b3833}
+.colo li span{color:#aaa49a}
+.mimeo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mimeo form{display:flex;gap:10px;flex-wrap:wrap}
+.mimeo input{flex:1 1 14em}
+.mimeo .go{width:auto;margin:0;padding:0 22px;min-height:48px}
+.mimeo .ok{color:var(--vio);min-height:1.5em;margin-top:8px;font-size:15px}
+.foot{display:grid;grid-template-columns:auto minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px;font-size:15px;align-items:start}
+.foot .logo{height:110px}
+.foot a{display:inline-block;padding:4px 0}
+.bar{display:none}
+@media(max-width:1100px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.poster{position:relative;top:0;aspect-ratio:auto}.poster .logo{max-width:220px}.split,.give2,.mimeo{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:auto minmax(0,1fr)}.hsheet{grid-template-columns:minmax(0,1fr)}.man{min-height:0}.bill{border-left:0;padding-left:0;border-top:1px dashed #c9c3b8;padding-top:14px}}
+@media(max-width:600px){nav a:not(.mark):not(.give){display:none}.mark .logo{height:46px}.poster .logo{max-width:170px}.psheet{grid-template-columns:minmax(0,1fr) 40px;gap:10px}.tally b{font-size:20px}.grants,.books{grid-template-columns:minmax(0,1fr)}.journal li{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#151413;color:#ece8df;font-size:14px}.bar a{background:#c8231b;color:#fff;text-decoration:none;padding:10px 16px;font-family:"Special Elite",monospace;white-space:nowrap}body{padding-bottom:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}.st i{transition:none}}
+/* The MAM Network: gate */
+.netv{min-height:100vh}
+.netbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);background:#151413;color:#ece8df}
+.netbar a,.netbar button{color:#ece8df;font:15px "Courier Prime",monospace;background:none;border:0;cursor:pointer;text-decoration:underline;min-height:40px}
+.netbar .who{font-size:14px;color:#cfc9be}
+.netbar .who b{color:#ff8a80;font-weight:400}
+.nethead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
+.nethead h1{margin:0}
+.ntabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1.5px solid var(--ink);margin-bottom:24px}
+.ntabs button{font:18px "Special Elite",monospace;padding:12px 18px;min-height:48px;background:none;border:0;border-bottom:4px solid transparent;color:var(--ink);cursor:pointer;margin-bottom:-1.5px}
+.ntabs button[aria-selected=true]{border-bottom-color:var(--red);color:var(--red)}
+.ntabs .ct{font:13px "Courier Prime",monospace;background:var(--red);color:#fff;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.gate ul{padding-left:20px}
+.gate li{margin-bottom:8px}
+.nf label{font-size:14px;display:block;margin:10px 0 6px}
+.nf input,.nf textarea,.nf select{width:100%;font:16px "Courier Prime",monospace;padding:11px 12px;border:1.5px solid #151413;background:#fff;color:#151413;border-radius:0}
+.nf textarea{min-height:96px;resize:vertical}
+.nf .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.okmsg{border-left:4px solid var(--vio);padding:10px 14px;background:color-mix(in srgb,var(--vio) 8%,transparent);margin:14px 0;font-size:15px}
+.board{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.posts{display:grid;gap:14px}
+.post{background:var(--paper);color:#151413;border:1.5px solid #151413;padding:16px 18px 12px;position:relative}
+.post .ty{font-size:13px;display:inline-block;padding:2px 8px;color:#fff;margin-bottom:8px}
+.post .ty.show{background:#c8231b}.post .ty.look{background:#4a2fd0}.post .ty.share{background:#151413}
+.post h3{font-size:21px;margin:0 0 6px}
+.post .meta{font-size:13px;color:#6a655e;margin-bottom:8px}
+.post .when{font-family:"Special Elite",monospace;color:#c8231b;font-size:15px;margin-bottom:6px}
+.post p{font-size:15px;margin:0 0 10px;white-space:pre-wrap}
+.post .acts2{display:flex;flex-wrap:wrap;gap:8px;border-top:1px dotted #d3cdc2;padding-top:10px}
+.post .acts2 button{font:14px "Courier Prime",monospace;min-height:40px;padding:4px 12px;border:1px solid #cfc9be;background:#fff;color:#151413;cursor:pointer}
+.post .acts2 button:hover{border-color:#151413}
+.post .acts2 button[aria-pressed=true]{border-color:#c8231b;color:#c8231b}
+.post .pend{position:absolute;top:14px;right:14px;font-size:12px;border:1px dashed #4a2fd0;color:#4a2fd0;padding:2px 8px}
+.replies{margin:10px 0 4px;padding-left:14px;border-left:2px solid #e4ded3;display:grid;gap:8px;font-size:15px}
+.replies b{font-weight:700}
+.replies form{display:flex;gap:8px;flex-wrap:wrap}
+.replies input{flex:1 1 12em;font:16px "Courier Prime",monospace;padding:9px 10px;border:1.5px solid #151413;background:#fff;color:#151413}
+.replies button{font:15px "Special Elite",monospace;min-height:42px;padding:0 14px;background:#151413;color:#fff;border:0;cursor:pointer}
+.side{position:sticky;top:20px;display:grid;gap:16px}
+.compose{background:var(--paper);color:#151413;border:1.5px solid #151413;padding:18px}
+.compose h3{margin:0 0 4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid #151413;margin-top:10px}
+.seg button{font:15px "Courier Prime",monospace;min-height:44px;border:0;background:#fff;color:#151413;cursor:pointer}
+.seg button[aria-pressed=true]{background:#151413;color:#fff}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:14px}
+.mcard{background:var(--paper);color:#151413;border:1.5px solid #151413;padding:16px;display:flex;flex-direction:column;gap:6px}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:22px "Special Elite",monospace;color:#fff;flex:none}
+.mtop{display:flex;gap:12px;align-items:center}
+.mcard h3{margin:0;font-size:20px}
+.mcard .art{font-size:14px;color:#c8231b}
+.mcard p{font-size:14px;margin:0;color:#3d3a36}
+.mcard .tags i{border-color:#4a2fd0;color:#4a2fd0}
+.mcard button{margin-top:auto;font:16px "Special Elite",monospace;min-height:44px;border:1.5px solid #151413;background:#fff;color:#151413;cursor:pointer}
+.mcard button:hover{background:#151413;color:#fff}
+.dm{position:fixed;inset:auto 16px 16px auto;width:min(420px,calc(100vw - 32px));max-height:min(560px,80vh);display:flex;flex-direction:column;background:var(--paper);color:#151413;border:1.5px solid #151413;box-shadow:8px 10px 0 rgba(0,0,0,.18);z-index:20}
+.dm header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#151413;color:#fff;font-family:"Special Elite",monospace}
+.dm header button{background:none;border:0;color:#fff;font:22px monospace;cursor:pointer;min-width:44px;min-height:40px}
+.dm .log{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:8px;align-content:start;font-size:15px}
+.dm .b{max-width:85%;padding:8px 11px;background:#efeae0}
+.dm .b.me{justify-self:end;background:#151413;color:#fff}
+.dm form{display:flex;gap:8px;padding:10px;border-top:1px solid #d9d3c6}
+.dm input{flex:1;font:16px "Courier Prime",monospace;padding:10px;border:1.5px solid #151413;background:#fff;color:#151413}
+.dm form button{font:15px "Special Elite",monospace;background:#c8231b;color:#fff;border:0;padding:0 14px;cursor:pointer}
+.inbox{display:grid;gap:10px;margin-top:20px}
+.inbox button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;font:inherit;background:var(--paper);color:#151413;border:1.5px solid #151413;padding:10px 12px;cursor:pointer;min-height:56px}
+.inbox .av{width:40px;height:40px;font-size:17px}
+.inbox small{display:block;color:#6a655e;font-size:13px}
+.q{display:grid;gap:12px}
+.qi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1.5px solid var(--ink);padding:14px 16px}
+.qi .k{font-size:13px;color:var(--red)}
+.qi h3{font-size:19px;margin:2px 0}
+.qi p{font-size:14px;margin:0;color:var(--soft)}
+.qi .bt{display:flex;gap:8px;flex-wrap:wrap}
+.qi .bt button{font:15px "Special Elite",monospace;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.qi .bt button.ok{background:#151413;color:#fff;border-color:#151413}
+.mstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border:1.5px solid var(--ink);margin-bottom:22px}
+.mstat div{padding:14px 16px;border-right:1px solid var(--rule)}
+.mstat div:last-child{border-right:0}
+.mstat b{display:block;font:26px "Special Elite",monospace;font-weight:400;color:var(--red)}
+.mstat span{font-size:14px;color:var(--soft)}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;margin-top:12px}
+.chk input{width:22px;height:22px;accent-color:#c8231b}
+.empty{border:1.5px dashed var(--rule);padding:22px;color:var(--soft);text-align:center}
+@media(max-width:900px){.board,.gate,.nethead{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
+@media(max-width:600px){.nf .row{grid-template-columns:minmax(0,1fr)}.qi{grid-template-columns:minmax(0,1fr)}.ntabs button{padding:10px 12px;font-size:16px}}
+/* The MAM Network, Discord-style app */
+.app{--a1:#151413;--a2:#1e1c1a;--a3:#262320;--a4:#2f2c28;--tx:#ece8df;--mu:#a49e94;--hl:#ff5a4e;height:100vh;height:100dvh;display:grid;grid-template-columns:72px 248px minmax(0,1fr) 260px;background:var(--a3);color:var(--tx);font:15px/1.45 "Courier Prime","Courier New",monospace;overflow:hidden}
+.app button{font:inherit;color:inherit}
+.app.nomem{grid-template-columns:72px 248px minmax(0,1fr) 0}
+.side2{background:var(--a2);display:flex;flex-direction:column;min-height:0}
+.side2 .sh{padding:14px 16px;border-bottom:1px solid #111;font:18px "Special Elite",monospace;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.side2 .sh button{background:none;border:0;color:var(--mu);cursor:pointer;font-size:13px}
+.chans{flex:1;overflow:auto;padding:8px 8px 16px}
+.cat{font-size:12px;color:var(--mu);padding:14px 8px 4px;display:flex;justify-content:space-between;letter-spacing:.02em}
+.ch{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:6px 8px;border:0;background:none;border-radius:4px;cursor:pointer;color:var(--mu);min-height:34px}
+.ch:hover{background:var(--a4);color:var(--tx)}
+.ch.on{background:var(--a4);color:var(--tx)}
+.ch.unr{color:var(--tx);font-weight:700}
+.ch .h{opacity:.7;font-family:"Special Elite",monospace;width:14px;text-align:center}
+.ch .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch .bd{background:#c8231b;color:#fff;font-size:12px;border-radius:9px;padding:0 6px;font-weight:400}
+.ch.mut{opacity:.45}
+.ch .av{width:24px;height:24px;font-size:11px}
+.me2{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#191715;border-top:1px solid #111}
+.me2 .nm{flex:1;min-width:0;line-height:1.2}
+.me2 .nm b{display:block;font-weight:400;font-family:"Special Elite",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me2 .nm small{color:var(--mu);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me2 button{background:none;border:0;color:var(--mu);cursor:pointer;min-width:36px;min-height:36px;border-radius:4px}
+.me2 button:hover{background:var(--a4);color:var(--tx)}
+.av{border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;font-family:"Special Elite",monospace;position:relative}
+.av.s32{width:32px;height:32px;font-size:13px}.av.s40{width:40px;height:40px;font-size:15px}.av.s80{width:80px;height:80px;font-size:30px}
+.pres{position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;border:3px solid var(--a2)}
+.pres.on{background:#3ba55d}.pres.idle{background:#e0a526}.pres.off{background:#74706a}
+.main{display:flex;flex-direction:column;min-height:0;min-width:0}
+.mh{display:flex;align-items:center;gap:10px;padding:0 14px;min-height:52px;border-bottom:1px solid #191715;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.mh .t{font:18px "Special Elite",monospace;white-space:nowrap}
+.mh .tp{color:var(--mu);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;border-left:1px solid var(--a4);padding-left:10px}
+.mh .ib{background:none;border:0;color:var(--mu);cursor:pointer;min-width:38px;min-height:38px;border-radius:4px;font-size:13px;padding:0 8px;white-space:nowrap}
+.mh .ib:hover,.mh .ib[aria-pressed=true]{color:var(--tx);background:var(--a4)}
+.mh input{background:#191715;border:0;color:var(--tx);font:14px "Courier Prime",monospace;padding:7px 10px;border-radius:4px;width:170px}
+.mh .menu{display:none;background:none;border:0;color:var(--tx);font-size:22px;min-width:40px;min-height:40px;cursor:pointer}
+.body{flex:1;display:flex;min-height:0}
+.feed{flex:1;overflow:auto;padding:12px 0 6px;min-width:0}
+.msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;padding:4px 16px;position:relative}
+.msg.cont{padding-top:0}
+.msg:hover{background:rgba(0,0,0,.12)}
+.msg .av{cursor:pointer}
+.msg .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.msg .hd b{font-weight:400;font-family:"Special Elite",monospace;font-size:16px;cursor:pointer}
+.msg .hd b:hover{text-decoration:underline}
+.msg .hd .role{font-size:11px;background:#c8231b;color:#fff;padding:0 5px;border-radius:3px}
+.msg .hd time{font-size:12px;color:var(--mu)}
+.msg .tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.msg .tx .at{background:rgba(168,151,255,.2);color:#c9bfff;border-radius:3px;padding:0 2px}
+.msg.mentioned{background:rgba(224,165,38,.08);box-shadow:inset 3px 0 0 #e0a526}
+.msg .ed{font-size:11px;color:var(--mu)}
+.msg .pinm{font-size:12px;color:#e0a526}
+.rx{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.rx button{background:var(--a4);border:1px solid transparent;border-radius:8px;padding:2px 8px;font-size:13px;cursor:pointer;color:var(--tx);min-height:28px}
+.rx button[aria-pressed=true]{border-color:#a897ff;background:rgba(168,151,255,.15)}
+.tl{margin-top:4px;background:none;border:0;color:#a897ff;cursor:pointer;font-size:13px;padding:2px 0}
+.tl:hover{text-decoration:underline}
+.tools{position:absolute;right:16px;top:-14px;display:none;background:var(--a2);border:1px solid #111;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.msg:hover .tools,.msg:focus-within .tools{display:flex}
+.tools button{background:none;border:0;color:var(--mu);cursor:pointer;padding:6px 9px;font-size:12px;min-height:32px}
+.tools button:hover{color:var(--tx);background:var(--a4)}
+.day{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:12px;margin:14px 16px 6px}
+.day:before,.day:after{content:"";flex:1;border-top:1px solid var(--a4)}
+.welcome{padding:18px 16px 8px}
+.welcome h2{font:30px "Special Elite",monospace;margin:0 0 6px}
+.welcome p{color:var(--mu);margin:0}
+.comp{padding:0 16px 16px;position:relative}
+.comp form{display:flex;gap:8px;background:var(--a4);border-radius:8px;padding:6px 8px 6px 14px;align-items:flex-end}
+.comp textarea{flex:1;background:none;border:0;color:var(--tx);font:16px "Courier Prime",monospace;resize:none;max-height:160px;min-height:24px;padding:8px 0;outline:none}
+.comp form:focus-within{box-shadow:0 0 0 2px #a897ff}
+.comp .send{background:#c8231b;color:#fff;border:0;border-radius:6px;min-width:44px;min-height:40px;cursor:pointer;font-family:"Special Elite",monospace;padding:0 12px}
+.comp .hint{font-size:12px;color:var(--mu);margin-top:4px;min-height:1.2em}
+.mentions{position:absolute;bottom:calc(100% - 4px);left:16px;right:16px;background:var(--a2);border:1px solid #111;border-radius:6px;padding:6px;display:grid;gap:2px;box-shadow:0 -4px 16px rgba(0,0,0,.4)}
+.mentions button{display:flex;gap:10px;align-items:center;background:none;border:0;padding:6px 8px;border-radius:4px;cursor:pointer;text-align:left}
+.mentions button.sel,.mentions button:hover{background:var(--a4)}
+.mentions .av{width:24px;height:24px;font-size:11px}
+.pane{width:340px;flex:none;background:var(--a2);border-left:1px solid #111;display:flex;flex-direction:column;min-height:0}
+.pane .ph2{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #111;font-family:"Special Elite",monospace}
+.pane .ph2 button{background:none;border:0;color:var(--mu);font-size:22px;cursor:pointer;min-width:40px;min-height:40px}
+.pane .pb{flex:1;overflow:auto;padding:10px 0}
+.pane .comp{padding-top:8px}
+.res{padding:8px 14px;border-bottom:1px solid var(--a3);cursor:pointer}
+.res:hover{background:var(--a3)}
+.res small{color:var(--mu);display:block;font-size:12px}
+.mems{background:var(--a2);overflow:auto;padding:8px 10px 20px}
+.mems .cat{padding-left:6px}
+.mem{display:flex;gap:10px;align-items:center;width:100%;padding:6px;border:0;background:none;border-radius:4px;cursor:pointer;text-align:left;min-height:44px}
+.mem:hover{background:var(--a4)}
+.mem.off{opacity:.45}
+.mem b{display:block;font-weight:400;font-family:"Special Elite",monospace}
+.mem small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+.mem .team{color:#ff8a80}
+/* kanban */
+.kb{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.kbbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kbbar .pill{background:var(--a4);border:1px solid transparent;color:var(--tx);border-radius:16px;padding:5px 12px;cursor:pointer;font-size:13px;min-height:34px}
+.kbbar .pill[aria-pressed=true]{background:var(--tx);color:var(--a1)}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:12px;overflow-x:auto;flex:1;align-items:start;padding-bottom:10px;scroll-snap-type:x proximity}
+.col{background:var(--a2);border-radius:8px;display:flex;flex-direction:column;max-height:100%;min-height:120px;scroll-snap-align:start}
+.col.over{box-shadow:0 0 0 2px #a897ff inset}
+.colh{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 6px}
+.colh b{font:17px "Special Elite",monospace;font-weight:400;display:flex;gap:8px;align-items:center}
+.colh i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.colh span{font-size:12px;color:var(--mu)}
+.colh p{grid-column:1/-1}
+.cdesc{font-size:12px;color:var(--mu);padding:0 12px 8px;margin:0}
+.cards{display:grid;gap:8px;padding:0 8px 8px;overflow:auto;min-height:40px}
+.kc{background:#f3efe6;color:#151413;border-radius:6px;padding:10px 12px;cursor:grab;box-shadow:0 1px 0 rgba(0,0,0,.4);border-left:5px solid var(--c,#c8231b);position:relative;text-align:left;border-top:0;border-right:0;border-bottom:0;font:inherit;width:100%}
+.kc:hover{box-shadow:0 0 0 2px #a897ff}
+.kc.drag{opacity:.4}
+.kc .art{font-size:11px;color:#6a655e}
+.kc h4{font:16px/1.25 "Special Elite",monospace;margin:3px 0 6px}
+.kc .wh{font-size:12px;color:#c8231b;margin-bottom:6px}
+.kc .ft{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stack2{display:flex}
+.stack2 .av{width:22px;height:22px;font-size:10px;border:2px solid #f3efe6;margin-left:-6px}
+.stack2 .av:first-child{margin-left:0}
+.kc .ct2{font-size:12px;color:#6a655e;white-space:nowrap}
+.kc .mineflag{position:absolute;top:8px;right:10px;font-size:11px;color:#4a2fd0}
+.addc{margin:0 8px 10px;background:none;border:1px dashed #4a4640;color:var(--mu);border-radius:6px;padding:8px;cursor:pointer;min-height:40px}
+.addc:hover{color:var(--tx);border-color:var(--tx)}
+/* modals */
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:40;padding:16px}
+.mbox{background:var(--a3,#262320);color:#ece8df;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);font:15px/1.45 "Courier Prime",monospace}
+.mbox .mt{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px}
+.mbox .mt h3{margin:0;font:22px "Special Elite",monospace}
+.mbox .mt button{background:none;border:0;color:#a49e94;font-size:24px;cursor:pointer;min-width:40px;min-height:40px}
+.mbox .mb{padding:4px 18px 18px}
+.mbox label{display:block;font-size:13px;color:#a49e94;margin:10px 0 4px}
+.mbox input,.mbox select,.mbox textarea{width:100%;background:#191715;border:1px solid #111;color:#ece8df;font:16px "Courier Prime",monospace;padding:10px;border-radius:4px}
+.mbox textarea{min-height:90px;resize:vertical}
+.mbox .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mbox .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mbox .b1{background:#c8231b;color:#fff;border:0;border-radius:4px;padding:0 16px;min-height:44px;font:16px "Special Elite",monospace;cursor:pointer}
+.mbox .b2{background:#3a3631;color:#ece8df;border:0;border-radius:4px;padding:0 16px;min-height:44px;font:16px "Special Elite",monospace;cursor:pointer}
+.mbox .tags i{border-color:#a897ff;color:#c9bfff}
+.pcard{background:#191715;border-radius:10px;overflow:hidden}
+.pcard .ban{height:70px;background:#c8231b}
+.pcard .pi{padding:0 18px 18px;margin-top:-40px}
+.pcard .av{border:6px solid #191715}
+.pcard h3{font:24px "Special Elite",monospace;margin:6px 0 0}
+.pcard .st{color:#a49e94;font-size:14px}
+.qs input{font-size:18px;padding:14px}
+.qs .ql2{display:grid;gap:2px;margin-top:8px;max-height:320px;overflow:auto}
+.qs .ql2 button{display:flex;gap:10px;align-items:center;background:none;border:0;padding:8px 10px;border-radius:4px;cursor:pointer;text-align:left;color:#ece8df;min-height:40px}
+.qs .ql2 button.sel,.qs .ql2 button:hover{background:#3a3631}
+.chk2{display:grid;gap:8px;margin:12px 16px;padding:14px;background:var(--a2);border-radius:8px;border:1px solid #3a3631}
+.chk2 b{font-family:"Special Elite",monospace;font-weight:400;font-size:17px}
+.chk2 div{display:flex;gap:10px;align-items:center}
+.chk2 span.bx{width:20px;height:20px;border:2px solid var(--mu);border-radius:4px;display:grid;place-items:center;font-size:13px;flex:none}
+.chk2 .dn span.bx{background:#3ba55d;border-color:#3ba55d;color:#fff}
+.chk2 .dn{color:var(--mu);text-decoration:line-through}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#ece8df;color:#151413;padding:10px 16px;border-radius:6px;z-index:50;font:15px "Courier Prime",monospace;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.app .kc{color:#151413}
+.app *{scrollbar-color:#3a3631 transparent;scrollbar-width:thin}
+.side2 .sh span{line-height:1.1}
+.scrim{display:none}
+@media(max-width:1100px){.app{grid-template-columns:72px 230px minmax(0,1fr) 0}.app.showmem{grid-template-columns:72px 230px minmax(0,1fr) 240px}.pane{width:300px}}
+@media(max-width:760px){.app,.app.showmem,.app.nomem{grid-template-columns:minmax(0,1fr)}.side2{position:fixed;top:0;bottom:0;z-index:30;transform:translateX(-120%);transition:transform .25s}.side2{left:0;width:min(270px,calc(100vw - 40px))}.app.drawer .side2{transform:none}.app.drawer .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:25}.mems{display:none}.app.showmem .mems{display:block;position:fixed;right:0;top:0;bottom:0;width:min(280px,85vw);z-index:30}.mh .tp,.mh input{display:none}.pane{position:fixed;inset:0;width:auto;z-index:35}.cols{grid-auto-columns:minmax(240px,82vw)}}
+@media(prefers-reduced-motion:reduce){.side2{transition:none}}
+/* Network look: coffeehouse (paper, typewriter, corkboard) */
+/* ---------- A · COFFEEHOUSE: paper, typewriter, index cards ---------- */
+.app.th-a{--a1:#151413;--a2:#efe9dc;--a3:#fbf8f1;--a4:#e6dfcf;--tx:#151413;--mu:#6a655e;background:#fbf8f1}
+.th-a .side2{background:#efe9dc;border-right:1.5px solid #151413}
+.th-a .side2 .sh{border-bottom:1.5px solid #151413;font-size:20px}
+.th-a .cat{color:#c8231b;font-family:"Special Elite",monospace;font-size:13px;border-bottom:1px dotted #c9c1b0;margin:0 6px 4px;padding-left:2px}
+.th-a .ch{border-radius:0;color:#3d3a36}
+.th-a .ch:hover,.th-a .ch.on{background:#fff;color:#151413;box-shadow:inset 4px 0 0 #c8231b}
+.th-a .ch.unr{color:#151413}
+.th-a .me2{background:#e6dfcf;border-top:1.5px solid #151413}
+.th-a .me2 button:hover{background:#fff}
+.th-a .pres{border-color:#efe9dc}
+.th-a .mh{border-bottom:1.5px solid #151413;box-shadow:none;background:#fbf8f1}
+.th-a .mh .t{font-size:20px}
+.th-a .mh input{background:#fff;border:1px solid #c9c1b0;color:#151413}
+.th-a .mh .ib:hover,.th-a .mh .ib[aria-pressed=true]{background:#151413;color:#fff}
+.th-a .feed{background:repeating-linear-gradient(#fbf8f1 0 27px,#ece5d6 27px 28px)}
+.th-a .msg:hover{background:rgba(200,35,27,.05)}
+.th-a .msg .hd .role{border-radius:0}
+.th-a .msg .tx .at{background:#ffe2a0;color:#151413}
+.th-a .rx button{background:#fff;border:1px solid #c9c1b0;border-radius:0;color:#151413}
+.th-a .rx button[aria-pressed=true]{border-color:#c8231b;color:#c8231b;background:#fff}
+.th-a .tl{color:#4a2fd0}
+.th-a .tools{background:#fff;border:1.5px solid #151413;border-radius:0;box-shadow:3px 3px 0 rgba(0,0,0,.15)}
+.th-a .tools button:hover{background:#151413;color:#fff}
+.th-a .day{color:#c8231b;font-family:"Special Elite",monospace}
+.th-a .day:before,.th-a .day:after{border-top:1px dashed #c8231b}
+.th-a .welcome h2{font-size:34px}
+.th-a .comp form{background:#fff;border:1.5px solid #151413;border-radius:0}
+.th-a .comp form:focus-within{box-shadow:4px 4px 0 #151413}
+.th-a .comp textarea{color:#151413;font-family:"Special Elite",monospace}
+.th-a .comp .send{border-radius:0}
+.th-a .mentions,.th-a .pane{background:#fff;border-color:#151413}
+.th-a .mentions button.sel,.th-a .mentions button:hover,.th-a .res:hover{background:#efe9dc}
+.th-a .pane{border-left:1.5px solid #151413}
+.th-a .pane .ph2{border-bottom:1.5px solid #151413}
+.th-a .mems{background:#efe9dc;border-left:1.5px solid #151413}
+.th-a .mem:hover{background:#fff}
+.th-a .mem .team{color:#c8231b}
+.th-a .chk2{background:#fff;border:1.5px solid #151413;border-radius:0}
+.th-a .kb{background:#b98d5a;background-image:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.5px);background-size:7px 7px,11px 11px}
+.th-a .kbbar .pill{background:#fbf8f1;color:#151413;border:1.5px solid #151413;border-radius:0}
+.th-a .kbbar .pill[aria-pressed=true]{background:#151413;color:#fff}
+.th-a .col{background:transparent;border-radius:0}
+.th-a .colh{background:#151413;color:#fbf8f1;margin:0 0 6px;padding:8px 12px}
+.th-a .colh span{color:#cfc9be}
+.th-a .cdesc{color:#2a1d10;font-weight:700}
+.th-a .kc{border-radius:0;border-left:0;border-top:10px solid var(--c);background:#fff;background-image:repeating-linear-gradient(transparent 0 21px,#cfe0ef 21px 22px);background-position:0 34px;box-shadow:2px 3px 6px rgba(0,0,0,.35);transform:rotate(var(--r,0deg))}
+.th-a .kc:nth-child(3n+1){--r:-.8deg}.th-a .kc:nth-child(3n+2){--r:.6deg}
+.th-a .kc:before{content:"";position:absolute;top:-16px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a6e,#9b1810);box-shadow:0 2px 2px rgba(0,0,0,.4)}
+.th-a .cards{padding-top:14px;gap:16px}
+.th-a .addc{border-color:#2a1d10;color:#2a1d10;background:rgba(255,255,255,.35);border-radius:0}
+.th-a .mbox{background:#fbf8f1;color:#151413;border:1.5px solid #151413;border-radius:0;box-shadow:8px 8px 0 #151413}
+.th-a .mbox input,.th-a .mbox select,.th-a .mbox textarea{background:#fff;color:#151413;border:1.5px solid #151413;border-radius:0}
+.th-a .mbox label{color:#6a655e}
+.th-a .mbox .b1,.th-a .mbox .b2{border-radius:0}
+.th-a .mbox .b2{background:#e6dfcf;color:#151413}
+.th-a .pcard{background:#fbf8f1}
+.th-a .pcard .av{border-color:#fbf8f1}
+/* coffeehouse layout: masthead + tables + paper slips (not a chat client) */
+.app.th-a{position:fixed;inset:0;z-index:20;height:auto}
+.mast{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:10px 20px;background:#151413;color:#fbf8f1;border-bottom:4px solid #c8231b;min-width:0}
+.mast .menu{display:none;background:none;border:0;color:#fbf8f1;font-size:24px;min-width:44px;min-height:44px;cursor:pointer}
+.mlogo{display:block;flex:none}
+.mlogo .logo{display:block;width:36px;height:46px;background:#fbf8f1}
+.mtitle{line-height:1.1;flex:none}
+.mtitle b{display:block;font:400 21px "Special Elite",monospace;letter-spacing:.02em}
+.mtitle small{color:#b9b2a6;font-size:13px}
+.mast nav.mtabs{display:flex;flex-wrap:nowrap;gap:4px;align-self:stretch;align-items:flex-end;margin:0 0 -14px;padding:0;border:0;position:static;background:none;z-index:auto;flex:none}
+.mtabs button{white-space:nowrap;background:#2a2724;color:#ece8df;border:0;font:16px "Special Elite",monospace;padding:10px 16px 12px;cursor:pointer;position:relative;min-height:44px}
+.mtabs button:hover{background:#3a3631}
+.mtabs button[aria-current=page]{background:#fbf8f1;color:#151413;box-shadow:inset 0 4px 0 #c8231b}
+.mtabs .dot{position:absolute;top:6px;right:6px;width:9px;height:9px;font-size:0;overflow:hidden;border-radius:50%;background:#c8231b;box-shadow:0 0 0 2px #fbf8f1}
+.mfind{margin-left:auto;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;background:none;border:1px dashed #6a655e;color:#cfc9be;font:14px "Courier Prime",monospace;padding:8px 12px;cursor:pointer;white-space:nowrap;min-height:40px}
+.mfind:hover{border-color:#fbf8f1;color:#fff}
+.mfind kbd{font:12px "Courier Prime",monospace;border:1px solid #6a655e;padding:0 4px;margin-left:6px}
+.mme{display:flex;align-items:center;gap:8px;flex:none}
+.mme #meav{background:none;border:0;padding:0;cursor:pointer}
+.mme .nm{line-height:1.15;max-width:150px}
+.mme .nm b{display:block;font:400 15px "Special Elite",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mme .nm small{display:block;color:#b9b2a6;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mme>button:not(#meav){background:none;border:1px solid #4a4640;color:#cfc9be;font:13px "Courier Prime",monospace;padding:4px 8px;cursor:pointer;min-height:34px}
+.mme>button:not(#meav):hover{background:#c8231b;border-color:#c8231b;color:#fff}
+.th-a .av{border-radius:3px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.th-a .pres{border-radius:50%}
+.th-a .side2 .sh{font-size:15px;color:#c8231b;text-transform:uppercase;letter-spacing:.08em}
+.th-a .ch{font-family:"Special Elite",monospace;font-size:15px;padding:7px 10px;border-bottom:1px dotted #d8d0bf}
+.th-a .ch .h{display:none}
+.th-a .ch .bd{background:none;color:#c8231b;font:13px "Courier Prime",monospace;padding:0}
+.th-a .ch .bd:before{content:"● "}
+.th-a .ch.unr .nm:after{content:" *";color:#c8231b}
+.th-a .mh{min-height:58px;background:#fbf8f1}
+.th-a .mh .t{font-size:24px}
+.th-a.L3 .feed{background:#ece5d6;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.5px);background-size:6px 6px;padding:16px 0 10px}
+.th-a.L3 .msg{grid-template-columns:34px minmax(0,1fr);gap:0 12px;margin:10px 24px 0;max-width:720px;padding:12px 16px 12px;background:#fffdf7;border:1px solid #d8d0bf;box-shadow:2px 3px 0 rgba(21,20,19,.12)}
+.th-a.L3 .msg .av.s40{width:34px;height:34px;font-size:13px}
+.th-a.L3 .msg.cont{margin-top:-1px;border-top:1px dashed #d8d0bf;padding-top:8px}
+.th-a.L3 .msg:hover{background:#fff}
+.th-a.L3 .msg.mine{margin-left:auto;margin-right:24px;background:#fff6e0;border-color:#e3cf9f}
+.th-a.L3 .msg.teamm{border-left:5px solid #c8231b}
+.th-a.L3 .msg.mentioned{box-shadow:2px 3px 0 rgba(21,20,19,.12),inset 0 0 0 2px #e0a526;background:#fffbe9}
+.th-a.L3 .msg .hd{border-bottom:1px solid #eee6d4;padding-bottom:3px;margin-bottom:4px}
+.th-a.L3 .msg.cont .hd{display:none}
+.th-a.L3 .msg .hd b{font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.th-a.L3 .msg .hd time{margin-left:auto;font-style:italic}
+.th-a.L3 .msg .tx{font-size:16px;line-height:1.5}
+.th-a.L3 .tools{top:-12px;right:10px}
+.th-a.L3 .day{margin:22px 24px 4px;max-width:720px}
+.th-a.L3 .welcome{margin:0 24px;max-width:720px}
+.th-a.L3 .comp{padding:8px 24px 18px;background:#ece5d6;border-top:1.5px solid #151413}
+
+/* four layouts (desktop) */
+.laypick{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;gap:0;align-items:stretch;background:#151413;color:#fbf8f1;border:2px solid #151413;box-shadow:4px 4px 0 #c8231b;font:13px "Courier Prime",monospace}
+.laypick span{padding:8px 10px;font-family:"Special Elite",monospace;color:#ff8a80}
+.laypick button{background:#fbf8f1;color:#151413;border:0;border-left:1px solid #151413;font:15px "Special Elite",monospace;padding:6px 0;width:34px;cursor:pointer;min-height:36px}
+.laypick button[aria-pressed=true]{background:#c8231b;color:#fff}
+.app.th-a>.mast{grid-area:mast}.app.th-a>.side2{grid-area:side}.app.th-a>.main{grid-area:main}.app.th-a>.mems{grid-area:mems}
+.th-a .mems{display:block}
+.th-a .msg .av{border-radius:3px}
+@media(min-width:761px){
+.app.th-a{grid-template-rows:minmax(0,1fr)!important}
+.app.th-a.L1,.app.th-a.L4{grid-template-areas:"mast side main mems";grid-template-columns:84px 240px minmax(0,1fr) 240px!important}
+.app.th-a.L2{grid-template-areas:"mast mast mast" "side main mems";grid-template-columns:250px minmax(0,1fr) 240px!important;grid-template-rows:auto minmax(0,1fr)!important}
+.app.th-a.L3{grid-template-areas:"mast main mems" "side main mems";grid-template-columns:270px minmax(0,1fr) 240px!important;grid-template-rows:auto minmax(0,1fr)!important}
+.app.th-a.hidem{grid-template-columns:84px 240px minmax(0,1fr) 0!important}.app.th-a.L2.hidem{grid-template-columns:250px minmax(0,1fr) 0!important}.app.th-a.L3.hidem{grid-template-columns:270px minmax(0,1fr) 0!important}
+.th-a.hidem .mems{display:none}.th-a.hidem .comp{padding-bottom:58px}.th-a .mems{padding-bottom:70px}
+/* rail (Booth, Late show) */
+.L1 .mast,.L4 .mast{flex-direction:column;align-items:center;gap:10px;padding:14px 0 12px;border-bottom:0;border-right:4px solid #c8231b;overflow:auto}
+.L1 .mtitle,.L4 .mtitle,.L1 .mme .nm,.L4 .mme .nm,.L1 .mme>button:not(#meav),.L4 .mme>button:not(#meav){display:none}
+.L1 .mast nav.mtabs,.L4 .mast nav.mtabs{flex-direction:column;align-self:center;margin:6px 0 0;gap:8px}
+.L1 .mtabs button,.L4 .mtabs button{width:62px;min-height:54px;padding:6px 4px;font-size:12px;line-height:1.15;white-space:normal;background:#2a2724;border-radius:4px;box-shadow:0 3px 0 #000}
+.L1 .mtabs button[aria-current=page],.L4 .mtabs button[aria-current=page]{background:#c8231b;color:#fff;box-shadow:0 3px 0 #6e120d}
+.L1 .mtabs button[aria-current=page]:before,.L4 .mtabs button[aria-current=page]:before{content:"";position:absolute;left:-11px;top:12px;bottom:12px;width:4px;background:#fbf8f1}
+.L1 .mfind,.L4 .mfind{margin:0;width:62px;padding:8px 0;font-size:12px}.L1 .mfind .ft,.L4 .mfind .ft{display:none}.L1 .mfind:before,.L4 .mfind:before{content:"Find"}.L1 .mfind kbd,.L4 .mfind kbd{display:none}
+.L1 .mme,.L4 .mme{margin-top:auto}
+.L1 .mtabs .dot,.L4 .mtabs .dot{top:-3px;right:-3px;width:12px;height:12px}
+/* corner: rooms sit on top of the tables */
+.L3 .mast{flex-wrap:wrap;gap:10px;padding:14px 14px 12px;border-bottom:0;border-right:1.5px solid #151413}
+.L3 .mtitle{flex:1}.L3 .mtitle small{display:block}
+.L3 .mast nav.mtabs{order:4;width:100%;display:grid;grid-template-columns:1fr 1fr;margin:0;gap:6px}
+.L3 .mtabs button{padding:8px;font-size:14px;border-radius:4px}
+.L3 .mtabs button[aria-current=page]{box-shadow:inset 4px 0 0 #c8231b}
+.L3 .mfind{order:5;width:100%;margin:0;text-align:left}
+.L3 .mme{order:6;width:100%;border-top:1px solid #3a3631;padding-top:10px}.L3 .mme .nm{display:block;flex:1;max-width:none}
+.L3 .side2{border-right:1.5px solid #151413}
+/* counter: masthead keeps its tabs; member column comes back */
+.L2 .mme .nm{display:block}
+}
+.th-a .mems{border-left:1.5px solid #151413}
+.th-a .mems .cat{color:#c8231b;font-family:"Special Elite",monospace}
+/* late show: compact one-line messages */
+.L4 .msg{grid-template-columns:minmax(0,1fr);padding:2px 16px}
+.L4 .msg>.av,.L4 .msg>span:first-child{display:none}
+.L4 .msg .hd{display:inline-flex;flex-direction:row-reverse;gap:8px;margin-right:8px}
+.L4 .msg .hd b{font-size:15px;color:#c8231b}
+.L4 .msg .tx{display:inline}
+.L4 .msg.cont .tx{padding-left:0}
+.L4 .feed{background:#fbf8f1}
+/* who's here room */
+.ppl .pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:6px 24px 4px}
+.ppl .pbar input{flex:1 1 240px;background:#fff;border:1.5px solid #151413;font:15px "Courier Prime",monospace;padding:9px 12px;color:#151413;min-height:42px}
+.ppl .pbar .kbbar{padding:0;flex-wrap:wrap}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 18px;padding:18px 24px 30px}
+.pc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;border:0;border-top:8px solid #c8231b;padding:16px 16px 14px;cursor:pointer;color:#151413;font:14px "Courier Prime",monospace;box-shadow:2px 3px 6px rgba(0,0,0,.22);background-image:repeating-linear-gradient(transparent 0 21px,#d6e4f0 21px 22px);background-position:0 92px;transform:rotate(var(--r,0deg));transition:transform .15s}
+.pc:nth-child(3n+1){--r:-.7deg}.pc:nth-child(3n+2){--r:.5deg}
+.pc:hover,.pc:focus-visible{transform:rotate(0) translateY(-3px)}
+.pc .av{margin-bottom:6px}
+.pc .pn{font:18px "Special Elite",monospace}
+.pc .pa{color:#c8231b;font-size:13px}
+.pc .ps{color:#4a4640;font-style:italic}
+.pc .pl{font-size:13px;color:#151413;background:#ffe2a0;padding:1px 5px}
+@media(max-width:1300px){.mtitle small{display:none}}@media(max-width:1100px){.mme .nm{display:none}}
+@media(max-width:900px){.mtitle{display:none}.mfind .ft{display:none}.mfind:before{content:"Find"}.mfind kbd{display:none}}
+@media(max-width:760px){.app.th-a,.app.th-a.nomem,.app.th-a.wide,.app.th-a.showmem{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"mast" "main";grid-template-rows:auto minmax(0,1fr)!important}.th-a .mems,.laypick,#memt{display:none!important}
+.mast{flex-wrap:wrap;gap:8px 10px;padding:8px 12px 0}.mast .menu{display:block}.mlogo .logo{width:28px;height:36px}
+.mtabs{order:5;width:100%;margin:0;overflow-x:auto}.mtabs button{flex:1;padding:8px 6px 10px;font-size:14px;white-space:nowrap}
+.mme>button{display:none}.mme #meav{display:inline-block}
+.th-a .side2{left:0;top:0;width:min(290px,85vw);border-right:1.5px solid #151413}
+.th-a .msg,.th-a .msg.mine{margin-left:12px;margin-right:12px}.th-a .day,.th-a .welcome{margin-left:12px;margin-right:12px}.th-a .comp{padding:8px 12px 12px}.pgrid,.ppl .pbar{padding-left:12px;padding-right:12px}}
+
+
+
+/* espresso: dark background, no paper */
+.laypick button{background:#302c28;color:#ece8df;border-left-color:#000}.laypick{border-color:#000}
+.app.th-a{--a1:#121110;--a2:#1c1a18;--a3:#24211e;--a4:#302c28;--tx:#ece8df;--mu:#a49e94;background:#24211e;color:#ece8df}
+.app.th-a .side2{background:#1c1a18;border-right:1px solid #000}
+.app.th-a .side2 .sh{border-bottom:1px solid #000;color:#ff6a5e}
+.app.th-a .cat{color:#ff6a5e;border-bottom:1px dotted #3a3631}
+.app.th-a .ch{color:#b9b2a6;border-bottom:1px dotted #2a2724}
+.app.th-a .ch:hover,.app.th-a .ch.on{background:#302c28;color:#fff}
+.app.th-a .ch.unr{color:#fff}
+.app.th-a .ch .bd,.app.th-a .ch.unr .nm:after{color:#ff6a5e}
+.app.th-a .pres{border-color:#1c1a18}
+.app.th-a .mh{background:#24211e;border-bottom:1px solid #000;box-shadow:0 1px 0 rgba(255,255,255,.03)}
+.app.th-a .mh input{background:#151413;border:1px solid #3a3631;color:#ece8df}
+.app.th-a .mh .ib{color:#b9b2a6}
+.app.th-a .mh .ib:hover,.app.th-a .mh .ib[aria-pressed=true]{background:#c8231b;color:#fff}
+.app.th-a .feed,.app.th-a.L3 .feed,.app.th-a.L4 .feed{background:#24211e;background-image:none}
+.app.th-a .msg:hover{background:rgba(255,255,255,.035)}
+.app.th-a .msg .tx .at{background:rgba(255,226,160,.18);color:#ffe2a0}
+.app.th-a .msg .hd time{color:#8d877d}
+.app.th-a .rx button{background:#302c28;border:1px solid #3a3631;color:#ece8df}
+.app.th-a .rx button[aria-pressed=true]{border-color:#c8231b;color:#ff8a80;background:rgba(200,35,27,.15)}
+.app.th-a .tl{color:#b3a6ff}
+.app.th-a .tools{background:#1c1a18;border:1px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+.app.th-a .tools button{color:#b9b2a6}.app.th-a .tools button:hover{background:#c8231b;color:#fff}
+.app.th-a .day{color:#ff6a5e}.app.th-a .day:before,.app.th-a .day:after{border-top:1px dashed #5a3330}
+.app.th-a .comp,.app.th-a.L3 .comp{background:#24211e;border-top:0}
+.app.th-a .comp form{background:#302c28;border:1px solid #3a3631}
+.app.th-a .comp form:focus-within{box-shadow:0 0 0 2px #c8231b}
+.app.th-a .comp textarea{color:#ece8df}
+.app.th-a .mentions,.app.th-a .pane{background:#1c1a18;border-color:#000}
+.app.th-a .mentions button.sel,.app.th-a .mentions button:hover,.app.th-a .res:hover{background:#302c28}
+.app.th-a .pane .ph2{border-bottom:1px solid #000}
+.app.th-a .mems{background:#1c1a18;border-left:1px solid #000}
+.app.th-a .mems .cat{color:#ff6a5e}
+.app.th-a .mem:hover{background:#302c28}
+.app.th-a .mem .team{color:#ff8a80}
+.app.th-a .chk2{background:#1c1a18;border:1px solid #3a3631}
+.app.th-a .kbbar .pill{background:#302c28;color:#ece8df;border:1px solid #4a4640}
+.app.th-a .kbbar .pill[aria-pressed=true]{background:#c8231b;border-color:#c8231b;color:#fff}
+.app.th-a .kb .kbbar .pill{background:#1c1a18}
+.app.th-a.L3 .msg{background:#2b2825;border:1px solid #3a3631;box-shadow:2px 3px 0 rgba(0,0,0,.35)}
+.app.th-a.L3 .msg:hover{background:#302c28}
+.app.th-a.L3 .msg.mine{background:#33291c;border-color:#5a4826}
+.app.th-a.L3 .msg.teamm{border-left:5px solid #c8231b}
+.app.th-a.L3 .msg.mentioned{background:#3a3220}
+.app.th-a.L3 .msg.cont{border-top:1px dashed #3a3631}
+.app.th-a.L3 .msg .hd{border-bottom:1px solid #3a3631}
+.app.th-a .mtabs button[aria-current=page]{background:#24211e;color:#fff;box-shadow:inset 0 4px 0 #c8231b}
+.app.th-a.L1 .mtabs button[aria-current=page],.app.th-a.L4 .mtabs button[aria-current=page]{background:#c8231b;box-shadow:0 3px 0 #6e120d}
+.app.th-a.L3 .mtabs button[aria-current=page]{background:#3a3631;box-shadow:inset 4px 0 0 #c8231b}
+.app.th-a .mtabs .dot{box-shadow:0 0 0 2px #151413}
+.app.th-a .ppl .pbar input{background:#151413;border:1px solid #3a3631;color:#ece8df}
+.app.th-a .pc{background:#2b2825;background-image:none;border-top-color:#c8231b;color:#ece8df;box-shadow:0 3px 0 rgba(0,0,0,.4);transform:none}
+.app.th-a .pc:hover,.app.th-a .pc:focus-visible{background:#302c28;transform:translateY(-3px)}
+.app.th-a .pc .pa{color:#ff8a80}.app.th-a .pc .ps{color:#b9b2a6}.app.th-a .pc .pl{background:rgba(255,226,160,.15);color:#ffe2a0}
+.th-a~.mod .mbox,.mod .mbox{background:#1c1a18;color:#ece8df;border:1px solid #000;box-shadow:8px 8px 0 #c8231b}
+.mod .mbox input,.mod .mbox select,.mod .mbox textarea{background:#151413!important;color:#ece8df!important;border:1px solid #3a3631!important}
+.mod .mbox label{color:#a49e94!important}
+.mod .mbox .b2{background:#302c28!important;color:#ece8df!important}
+.app.th-a .pcard,.pcard{background:#1c1a18}.pcard .av{border-color:#1c1a18!important}
+
+/* The Connect */
+.cx{flex:1;overflow:auto;background:#24211e;min-width:0}
+.cxin{max-width:980px;margin:0 auto;padding:22px 24px 40px}
+.cxhero{border:1px solid #3a3631;border-left:6px solid #c8231b;background:#1c1a18;padding:20px 22px 18px}
+.cxhero h2{font:34px "Special Elite",monospace;margin:0 0 6px}
+.cxhero p{color:#b9b2a6;margin:0 0 16px;max-width:62ch}
+.cxsay{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font:20px "Special Elite",monospace}
+.cxsay select{font:18px "Special Elite",monospace;background:#151413;color:#fff;border:0;border-bottom:2px solid #c8231b;padding:6px 8px;cursor:pointer}
+.cxsay button{margin-left:auto;background:#c8231b;color:#fff;border:0;font:17px "Special Elite",monospace;padding:10px 18px;cursor:pointer;min-height:44px}
+.cxsay button:hover{background:#e0332a}
+.cxtabs{display:flex;flex-wrap:wrap;gap:0;margin:22px 0 0;border-bottom:1px solid #3a3631}
+.cxtabs button{background:none;border:0;color:#b9b2a6;font:16px "Special Elite",monospace;padding:10px 16px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;min-height:44px}
+.cxtabs button[aria-selected=true]{color:#fff;border-bottom-color:#c8231b}
+.cxtabs i{font:12px "Courier Prime",monospace;font-style:normal;background:#302c28;padding:1px 6px;margin-left:4px;border-radius:9px}
+.cxf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 16px;font-size:13px;color:#a49e94}
+.app.th-a .cxf .pill{border-radius:14px;padding:4px 12px;min-height:32px;background:#302c28;color:#ece8df;border:1px solid #4a4640;font:13px "Courier Prime",monospace;cursor:pointer}
+.app.th-a .cxf .pill[style]:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s);margin-right:6px}
+.app.th-a .cxf .pill[aria-pressed=true]{background:#ece8df;border-color:#ece8df;color:#151413}
+.asks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:14px}
+.ask{background:#2b2825;border:1px solid #3a3631;border-top:4px solid var(--s);padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ask:hover{border-color:#4a4640;border-top-color:var(--s)}
+.aseek{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#8d877d}
+.aseek b{color:var(--s);font:400 13px "Special Elite",monospace;text-transform:uppercase;letter-spacing:.08em}
+.ask h3{font:21px/1.2 "Special Elite",monospace;margin:0;color:#fff}
+.awho{display:flex;gap:10px;align-items:center}
+.awho b{display:block;font:400 15px "Special Elite",monospace;cursor:pointer}
+.awho b:hover{text-decoration:underline}
+.awho small{display:block;color:#8d877d;font-size:12px}
+.ask p{margin:0;color:#cfc9be;font-size:14px;line-height:1.5}
+.ameta{display:flex;flex-wrap:wrap;gap:6px}
+.ameta span{font-size:12px;border:1px solid #4a4640;padding:2px 8px;color:#ece8df}
+.ameta span:last-child{border-color:#5a4826;color:#ffe2a0}
+.afoot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;border-top:1px dashed #3a3631;flex-wrap:wrap}
+.afoot .stack2 .av{border-color:#2b2825}
+.afoot .ct2{font-size:12px;color:#8d877d;flex:1;min-width:0}
+.abtn{background:#c8231b;color:#fff;border:0;font:15px "Special Elite",monospace;padding:8px 14px;cursor:pointer;min-height:40px}
+.abtn:hover{background:#e0332a}
+.abtn.ghost{background:none;border:1px solid #4a4640;color:#ece8df}
+.abtn.ghost:hover{border-color:#ece8df;background:none}
+.cxempty{color:#a49e94;grid-column:1/-1;padding:20px 0}
+.cxdone{margin-top:26px;border-top:1px solid #3a3631;padding-top:14px}
+.cxdone h4{font:400 15px "Special Elite",monospace;color:#ff6a5e;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
+.cxdone>div{display:flex;align-items:center;gap:4px;padding:6px 0;font-size:14px}
+.cxdone>div .av+.av{margin-left:-10px;box-shadow:0 0 0 2px #24211e}
+.cxdone span{margin-left:8px}.cxdone b{font-weight:400;font-family:"Special Elite",monospace}
+.cxdone small{display:block;color:#8d877d;font-size:12px}
+@media(max-width:760px){.cxin{padding:14px 12px 30px}.cxhero{padding:16px}.cxhero h2{font-size:28px}.cxsay{font-size:17px}.cxsay button{margin-left:0;width:100%}}
+
+/* meeting notes */
+.mnext{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;margin:18px 0 0;background:#2b2825;border:1px solid #3a3631;border-top:4px solid #e0a526;padding:18px}
+.mnd{background:#151413;border:1px solid #3a3631;text-align:center;padding:12px 6px;align-self:start}
+.mnd b{display:block;font:400 22px/1.1 "Special Elite",monospace;color:#fff}
+.mnd span{display:block;color:#e0a526;font-size:13px;margin-top:4px;text-transform:uppercase;letter-spacing:.08em}
+.mk{color:#e0a526;font:13px "Special Elite",monospace;text-transform:uppercase;letter-spacing:.08em}
+.mnb h3{font:400 24px "Special Elite",monospace;margin:2px 0 4px;color:#fff}
+.mw{color:#b9b2a6;margin:0 0 10px;font-size:14px}
+.mnb ol{margin:0 0 14px;padding-left:22px;line-height:1.6;color:#ece8df}
+.mnb li.mine{color:#ffe2a0}.mnb li small{color:#8d877d}
+.mrs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.mrs button{background:#302c28;border:1px solid #4a4640;color:#ece8df;font:14px "Courier Prime",monospace;padding:8px 14px;cursor:pointer;min-height:40px}
+.mrs button[aria-pressed=true]{background:#c8231b;border-color:#c8231b;color:#fff}
+.msug{display:flex;gap:8px}
+.msug input{flex:1;min-width:0;background:#151413;border:1px solid #3a3631;color:#ece8df;font:14px "Courier Prime",monospace;padding:8px 10px;min-height:40px}
+.msug button{background:none;border:1px solid #4a4640;color:#ece8df;font:14px "Special Elite",monospace;padding:0 14px;cursor:pointer}
+.mh4{font:400 15px "Special Elite",monospace;color:#ff6a5e;text-transform:uppercase;letter-spacing:.08em;margin:26px 0 8px}
+.mpast{background:#2b2825;border:1px solid #3a3631;margin-bottom:10px}
+.mpast summary{cursor:pointer;padding:12px 16px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:2px 12px;list-style:none}
+.mpast summary::-webkit-details-marker{display:none}
+.mpast summary:before{content:"+";position:absolute;margin-left:-12px;color:#8d877d}
+.mpast[open] summary{border-bottom:1px dashed #3a3631}
+.mdt{color:#8d877d;font-size:13px;grid-row:1/3}
+.mpast summary b{font:400 17px "Special Elite",monospace;color:#fff}
+.msum{color:#b9b2a6;font-size:14px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 16px}
+.mgrid h5{font:400 13px "Special Elite",monospace;color:#e0a526;text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px}
+.mgrid ul{margin:0;padding-left:18px;line-height:1.55;font-size:14px}
+.mact{list-style:none;padding:0!important;display:grid;gap:6px}
+.mact li{display:flex;gap:8px;align-items:flex-start}.mact b{font-weight:400;font-family:"Special Elite",monospace;color:#fff}
+.mnum{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 12px}
+.mnum div{background:#151413;border:1px solid #3a3631;padding:8px 12px;min-width:120px}
+.mnum b{display:block;font:400 22px "Special Elite",monospace;color:#fff}.mnum span{font-size:12px;color:#8d877d}
+.mpast .abtn{margin:0 16px 14px}
+@media(max-width:760px){.mnext{grid-template-columns:minmax(0,1fr)}.mnd{display:flex;gap:8px;align-items:baseline;justify-content:center}.mgrid{grid-template-columns:minmax(0,1fr)}.mpast summary{grid-template-columns:minmax(0,1fr)}.mdt{grid-row:auto}}
+
+/* Corner is the layout: site links tie the Network back to the MAM site */
+.mast nav.msite{display:none}
+@media(min-width:761px){.L3 .mast nav.msite{order:7;width:100%;display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;padding:8px 0 0;border:0;border-top:1px solid #3a3631;position:static;background:none;z-index:auto}
+.L3 .msite a{color:#b9b2a6;font:13px "Courier Prime",monospace;text-decoration:none;padding:4px 0}
+.L3 .msite a:hover{color:#fff;text-decoration:underline}
+.L3 .msite .mgive{color:#ff6a5e;margin-left:auto}}
+</style>
+</head>
+<body>
+<div id="site">
+<nav aria-label="Main">
+  <a class="mark" href="#top" aria-label="Modesto Artists Movement, home"><span class="logo" aria-hidden="true"></span></a>
+  <a href="#programs">Programs</a>
+  <a href="#happenings">Happenings</a>
+  <a href="#join">Get involved</a>
+  <a href="#grants">Grants</a>
+  <a href="#journal">Journal</a>
+  <a href="#about">About</a>
+  <a href="#network">The Network</a>
+  <a class="give" href="#give">Give</a>
+</nav>
+
+<main id="top">
+<section class="band">
+  <div class="in hero rel">
+    <div class="poster"><span class="logo" role="img" aria-label="Modesto Artists Movement logo"></span><small>The typewriter at Poetry Night</small></div>
+    <div class="right">
+      <div>
+        <h1 class="rel">Modesto will be the next great city of art in America.</h1>
+        <p class="lede">A nonprofit for every art in Modesto: music, theatre, poetry, painting, film, comedy, hip-hop and whatever comes next. We put on the shows, teach the classes and pay the artists.</p>
+        <div class="acts"><a class="btn red" href="#happenings">See what's on</a><a class="btn" href="#grants">Apply for a grant</a></div>
+      </div>
+      <div class="machine">
+        <div class="platen" aria-hidden="true"></div>
+        <div class="sheet hsheet">
+          <div>
+            <p class="man" id="man" aria-live="polite"><span id="mtxt"></span><span class="caret" aria-hidden="true"></span></p>
+            <div class="cutbar">
+              <button type="button" class="red" id="cutup">Cut it up</button>
+              <button type="button" id="aloud" hidden>Read it aloud</button>
+              <button type="button" id="restore" hidden>Back to the manifesto</button>
+            </div>
+            <p class="sm" id="cutnote" style="margin:8px 0 0;color:#6a655e">Gysin's scissors, Burroughs' method: MAM's own words, sliced and reshuffled into a new poem every time.</p>
+          </div>
+          <div class="bill">
+            <h3>On the bill</h3>
+            <ol id="bill"></ol>
+            <p class="sm" style="margin:10px 0 0;color:#6a655e">Regular nights. Dates go on <a href="https://www.instagram.com/modestoartistsmovement/">Instagram</a> first.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="programs" aria-labelledby="ph">
+  <div class="in rel">
+    <h2 id="ph">Every art, by the chapbook</h2>
+    <p>Eight small books, one movement. Pick the one you came for.</p>
+    <div class="books" id="books"></div>
+  </div>
+</section>
+
+<section class="band rule" id="happenings" aria-labelledby="hh">
+  <div class="in">
+    <div class="marq"><div class="inner">
+      <div class="top"><span>Modesto Artists Movement presents</span><span>Most nights free or cheap</span></div>
+      <div class="board" role="heading" aria-level="2" id="hh"><span>Now showing</span><span class="r">Every art in Modesto</span></div>
+    </div></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by discipline"></div>
+    <ul class="setlist" id="sets"></ul>
+  </div>
+</section>
+
+<section class="band rule" id="circuit" aria-labelledby="cih">
+  <div class="in">
+    <h2 id="cih">The circuit</h2>
+    <p>MAM doesn't have one stage. It has a whole city of them. Here's the route.</p>
+    <div class="route" id="route"></div>
+  </div>
+</section>
+
+<section class="band dark" id="sheet" aria-labelledby="sh">
+  <div class="in">
+    <div class="shhead"><h2 id="sh">Contact sheet</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous frames">&larr;</button><button type="button" id="next" aria-label="Next frames">&rarr;</button></div></div>
+    <p class="sm">Nights from MAM's own roll.</p>
+    <div class="strip" id="strip" tabindex="0" aria-label="Photos from MAM events"></div>
+  </div>
+</section>
+
+<section class="band dark" aria-labelledby="vh">
+  <div class="in">
+    <h2 id="vh">Year one, in numbers</h2>
+    <p class="sm">From MAM's first-year letter, "Modesto: The Next Great City of Art in America."</p>
+    <div class="verse">
+      <div><span class="n">44</span>events: slams, beat battles, open mics, comedy, hip-hop storytime</div>
+      <div><span class="n">10</span>ambassadors, one for every corner of the scene</div>
+      <div><span class="n">5</span>home stages: Queen Bean, State Theatre, Prospect Theater, MoChiMu, LoFi</div>
+      <div><span class="n">3</span>new classes and camps: Koala Camp, Poetry Slam Camp, Write Night</div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="join" aria-labelledby="joh">
+  <div class="in">
+    <h2 id="joh">Six ways into the movement</h2>
+    <p>Bring your art, your money, your hands or just yourself.</p>
+    <div class="doors">
+      <a class="door" href="#happenings"><span class="k">For artists</span><h3>Get on the bill</h3><p>Open mics, slams, porch shows and comedy nights are where Modesto artists get heard. Find your night.</p><span class="go2">See the set list</span></a>
+      <a class="door" href="#grants"><span class="k">For artists</span><h3>Apply for a grant</h3><p>$250 to start an idea, $500 for projects that lift the whole scene.</p><span class="go2">Grant details</span></a>
+      <a class="door" href="https://www.instagram.com/modestoartistsmovement/"><span class="k">For businesses</span><h3>Sponsor a night</h3><p>Put your name on a slam, a battle or a porch show and help keep it free at the door.</p><span class="go2">Message MAM</span></a>
+      <a class="door" href="https://www.instagram.com/modestoartistsmovement/"><span class="k">For everyone</span><h3>Volunteer</h3><p>Doors, lights, sound, setup, flyers. Every show needs hands.</p><span class="go2">Message MAM</span></a>
+      <a class="door" href="#colores"><span class="k">For everyone</span><h3>Drop off supplies</h3><p>Journals, sketchbooks, pens and markers for Colores del Futuro. Leave them at Queen Bean, 1126 14th St.</p><span class="go2">Where to bring them</span></a>
+      <a class="door" href="https://modestoartistsmovement.squarespace.com/blog/preorder-with-purpose-empower-modestos-musicians"><span class="k">For listeners</span><h3>Buy the record</h3><p>MAM Records Volume One: twelve Modesto artists. Sales are split with the musicians.</p><span class="go2">Get Volume One</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="grants" aria-labelledby="grh">
+  <div class="in split rel">
+    <div>
+      <h2 id="grh">Grants for Modesto artists</h2>
+      <p>Money for making things here. A subcommittee of working artists reads every application.</p>
+      <p style="font-size:15px"><b>What they look for:</b> your tie to Modesto, what the project could do for Modesto, and a plan clear enough to land.</p>
+      <p class="sm">Grants open each quarter and are limited in number. Past applicants can reapply. You'll hear back by email within 30 to 60 days.</p>
+      <a class="btn red" href="#mimeo">Tell me when the next cycle opens</a>
+    </div>
+    <div class="grants">
+      <div class="g"><span class="amt">$250</span><h3>Individual Artist Grant</h3><p style="font-size:15px">For a smaller project, or the first push on an idea.</p><ul><li>Make new work</li><li>Put on a show that lifts other artists</li></ul></div>
+      <div class="g"><span class="amt">$500</span><h3>Community Impact Grant</h3><p style="font-size:15px">For projects with broad benefit to Modesto's arts community.</p><ul><li>Collaborations</li><li>Community art initiatives</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="give" aria-labelledby="gvh">
+  <div class="in">
+    <h2 id="gvh" class="rel">Give: add a line to the Long Poem of Modesto</h2>
+    <p>Every gift adds a line. Every $250 finishes a stanza, and every stanza becomes a grant.</p>
+    <div class="give2">
+      <div>
+        <div class="machine">
+          <div class="platen" aria-hidden="true"></div>
+          <div class="sheet psheet">
+            <div>
+              <h3>The Long Poem of Modesto</h3>
+              <p class="dateline" id="dl">Winter cycle</p>
+              <ol class="poem" id="lines"></ol>
+            </div>
+            <div class="tally" aria-label="Stanzas funded this cycle">
+              <span><b id="tn">0</b>of 8</span>
+              <div id="stz" style="display:grid;gap:6px"></div>
+              <span>stanzas</span>
+            </div>
+          </div>
+        </div>
+        <p class="sm" style="margin-top:12px">Sample lines and totals for the prototype.</p>
+      </div>
+      <div class="card">
+        <h3>How long is your line?</h3>
+        <div class="freq" role="group" aria-label="How often">
+          <button type="button" id="once" aria-pressed="true">Once</button>
+          <button type="button" id="monthly" aria-pressed="false">Monthly, as a regular</button>
+        </div>
+        <div class="lens" id="lens" role="group" aria-label="Gift size"></div>
+        <label for="myline">Your line for the poem (optional, 60 characters)</label>
+        <input type="text" id="myline" maxlength="60" placeholder="the canal at dusk, still humming" autocomplete="off">
+        <button class="go" id="go" type="button">Type it in · $25</button>
+        <div class="snaps" id="snaps" aria-live="polite"></div>
+        <p class="note">Monthly gifts include membership in the MAM Network. Prototype: no card is charged. Gifts also fund free events, youth programs and Colores del Futuro. Tax-deductible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="netpromo" aria-labelledby="nph">
+  <div class="in split">
+    <div>
+      <h2 id="nph">Give monthly, join the MAM Network</h2>
+      <p style="color:#ece8df">Every regular gets into the members' network: a board for shows, collaborators and new work, a directory of every member, and a direct line to the MAM team and board. Donors meet each other, not just the organization.</p>
+      <div class="acts"><a class="btn red" href="#give">Become a regular</a><a class="btn" style="color:#ece8df;border-color:#ece8df" href="#network">Members, sign in</a></div>
+    </div>
+    <div class="verse" style="border-top-color:#ece8df">
+      <div><span class="n">Shows</span>Post your gig, reading, opening or set</div>
+      <div><span class="n">Looking for</span>A drummer, a wall, a director, a crew</div>
+      <div><span class="n">Sharing</span>New work, straight to the people who fund it</div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="journal" aria-labelledby="jh">
+  <div class="in">
+    <h2 id="jh" class="rel">From the journal</h2>
+    <ul class="journal" id="posts"></ul>
+  </div>
+</section>
+
+<section class="band dark" id="about" aria-labelledby="ch">
+  <div class="in">
+    <h2 id="ch">Liner notes</h2>
+    <p style="color:#ece8df">We exist to support the creation of great art and to cultivate the next generation of great artists, through events, education, mentorship and support.</p>
+    <div class="colo">
+      <div><h3>The house band</h3><ul>
+        <li>Sam Pierstorff <span>· CEO</span></li><li>Mike Ruehle <span>· COO</span></li><li>Joe Zimmerer <span>· CTO</span></li><li>Ryan Rosenow <span>· CCO</span></li></ul></div>
+      <div><h3>The board</h3><ul>
+        <li>Ryan Roth Gallo <span>· chair</span></li><li>Danny Savage</li><li>Catherine Rhee</li><li>Aaron Valencia</li><li>Brett Weitl</li><li>Bradley Sue <span>· director of giggles</span></li></ul></div>
+      <div><h3>Ambassadors</h3><ul id="amb"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mimeo" aria-labelledby="mh">
+  <div class="in mimeo">
+    <div>
+      <h2 id="mh">Get the mimeo</h2>
+      <p>One letter a month: what's on, who's reading, when grants open.</p>
+    </div>
+    <div>
+      <form id="mf">
+        <label for="em" style="flex-basis:100%;margin:0">Email</label>
+        <input type="email" id="em" required placeholder="you@example.com" autocomplete="email">
+        <button class="go" type="submit">Sign me up</button>
+      </form>
+      <div class="ok" id="ok" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band rule" id="colores">
+  <div class="in foot">
+    <span class="logo" role="img" aria-label="Modesto Artists Movement logo"></span>
+    <div><p class="sm">Modesto Artists Movement is a nonprofit 501(c)(3). Gifts are tax-deductible to the fullest extent of the law. EIN 99-1417824.</p></div>
+    <div><b>Follow along</b><br><a href="https://www.instagram.com/modestoartistsmovement/">Instagram</a><br><a href="https://www.facebook.com/profile.php?id=61561501798253">Facebook</a></div>
+    <div><img src="mam-assets/img/house.jpg" alt="Queen Bean Coffee &amp; Social House" loading="lazy" style="width:100%;max-width:220px;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:8px;filter:grayscale(1) contrast(1.15)"><b>Find us</b><br>Most nights at Queen Bean Coffee &amp; Social House, 1126 14th St, Modesto<br><a href="#give">Give</a></div>
+  </div>
+</footer>
+<div class="bar"><span>Every $250 is a grant</span><a href="#give">Add a line</a></div>
+</div>
+<div id="netv" class="netv" hidden>
+  <div class="netbar"><a href="#top">Back to the site</a><span class="who" id="nwho">The MAM Network · members only</span><button type="button" id="nout" hidden>Sign out</button></div>
+
+  <section class="band" id="ngate">
+    <div class="in gate">
+      <div>
+        <h1>The MAM Network</h1>
+        <p class="lede">Every monthly giver gets in. Inside, you're connected to the MAM team and board, and to every other artist, fan and sponsor keeping Modesto's art alive.</p>
+        <ul>
+          <li><b>The board:</b> post your shows, find a drummer, a photographer, a stage or a collaborator, and share new work.</li>
+          <li><b>The directory:</b> every member, with their art form, and a way to message them.</li>
+          <li><b>A direct line to MAM:</b> the team and board are members too.</li>
+          <li><b>First look</b> at grant cycles and new shows.</li>
+        </ul>
+        <p class="sm">Membership opens with any monthly gift, from $5. Members must be 18 or older.</p>
+        <a class="btn red" href="#give">Become a regular</a>
+      </div>
+      <div class="card nf">
+        <h3>Members, sign in</h3>
+        <p style="font-size:15px;margin:0">No passwords. We email you a one-time sign-in link.</p>
+        <form id="nsign">
+          <label for="nmail">The email you give with</label>
+          <input type="email" id="nmail" required autocomplete="email" placeholder="you@example.com">
+          <button class="go" type="submit">Email me a sign-in link</button>
+        </form>
+        <div id="nsent" hidden>
+          <div class="okmsg">Check your inbox. The link works for 15 minutes.</div>
+          <button class="go" type="button" id="ndemo">Open the link (prototype)</button>
+        </div>
+        <p class="note">Prototype: no email is sent. Pressing the button signs you in as a sample member.</p>
+        <button type="button" class="btn" id="ndemo2" style="margin-top:10px;width:100%">Skip ahead: look inside</button>
+      </div>
+    </div>
+  </section>
+
+<div class="app th-a L3" id="app" hidden>
+  <header class="mast">
+    <button type="button" class="menu" id="menu" aria-label="Open tables">≡</button>
+    <a class="mlogo" href="#top" title="Back to the MAM site" aria-label="Back to the MAM site"><span class="logo" aria-hidden="true"></span></a>
+    <div class="mtitle"><b>The MAM Network</b><small>The members' coffeehouse. Open late.</small></div>
+    <nav class="mtabs" aria-label="Rooms">
+      <button type="button" id="r-home">Tables</button>
+      <button type="button" id="tab-board">The Connect</button>
+      <button type="button" id="r-dm">Letters<span class="dot" id="dmdot" hidden></span></button>
+      <button type="button" id="memb">Who's here</button>
+    </nav>
+    <button type="button" class="mfind" id="r-qs"><span class="ft">Find a table or a person</span> <kbd>Ctrl K</kbd></button>
+    <div class="mme">
+      <button type="button" id="meav" aria-label="Your profile"></button>
+      <div class="nm"><b id="mename"></b><small id="mestat"></small></div>
+      <button type="button" id="mestatus">Status</button>
+      <button type="button" id="meout">Sign out</button>
+    </div>
+    <nav class="msite" aria-label="MAM site"><a href="#top">Home</a><a href="#programs">Programs</a><a href="#happenings">Happenings</a><a href="#grants">Grants</a><a class="mgive" href="#give">Give</a></nav>
+  </header>
+  <aside class="side2">
+    <div class="sh"><span>Tonight's tables</span><button type="button" id="markall">Mark all read</button></div>
+    <div class="chans" id="chans"></div>
+  </aside>
+  <section class="main" aria-live="off">
+    <header class="mh">
+      <span class="t" id="ct2"></span><span class="tp" id="ctp"></span>
+      <input type="search" id="srch" placeholder="Search" aria-label="Search messages">
+      <button type="button" class="ib" id="pinsb" aria-pressed="false">Pinned</button>
+      <button type="button" class="ib" id="muteb" aria-pressed="false">Mute</button>
+      <button type="button" class="ib" id="memt" aria-pressed="true">Members</button>
+    </header>
+    <div class="body">
+      <div style="flex:1;display:flex;flex-direction:column;min-width:0;min-height:0" id="center"></div>
+      <aside class="pane" id="pane" hidden>
+        <div class="ph2"><span id="pt"></span><button type="button" id="px" aria-label="Close panel">×</button></div>
+        <div class="pb" id="pb"></div>
+        <div class="comp" id="pc" hidden><form id="pform"><textarea id="pin" rows="1" placeholder="Reply in thread" aria-label="Reply in thread"></textarea><button class="send" type="submit">Send</button></form></div>
+      </aside>
+    </div>
+  </section>
+  <aside class="mems" id="mems" aria-label="Members"></aside>
+  <div class="scrim" id="scrim"></div>
+</div>
+<div class="mod" id="mod" hidden><div class="mbox" role="dialog" aria-modal="true" id="mbox"></div></div>
+<div class="toast" id="toast" hidden></div>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const click=()=>{},ding=()=>{};
+/* the manifesto, typed */
+const MAN=[["Build community.",""],["Celebrate people.",""],["Elevate art.","r"],["Poetry, hip-hop, film and photography, comedy and music, masterclasses, workshops, a lecture series, and grants.","k"]];
+const mt=$("mtxt");
+const paint=n=>{let left=n;mt.innerHTML=MAN.map(([t,c])=>{const s=t.slice(0,Math.max(0,left));left-=t.length;return s?`<span class="${c}" style="display:block">${esc(s)}</span>`:""}).join("")};
+const total=MAN.reduce((a,[t])=>a+t.length,0);
+let mtimer=null;
+const typeMan=()=>{clearInterval(mtimer);if(still){paint(total);return}let n=0;mtimer=setInterval(()=>{n+=2;paint(n);click();if(n>=total){clearInterval(mtimer);ding()}},28)};
+typeMan();
+
+/* the cut-up machine: MAM's own words, sliced and reshuffled */
+const FRAG=["build community","celebrate people","elevate art","the next great city","of art in America","art is not just an expression","it's a lifeline","we are the movement","we can't do it alone","we need you","poetry, hip-hop, film","comedy and music","the next generation","of great artists","on the porch","at Queen Bean","haiku battle","beat battle","write night","bucket hats not required","come share the joy","at the State Theatre","an 18-year sellout","children of farmworkers","colores del futuro","Modesto","under the stars","uncorked","off the air","cult classics and coffee","cameras and cocktails","the 14th Street light","snap for whoever goes next","every stanza a grant","the open mic at nine","tonight","a mural going up","paint on the canal wall","live painting at the auction","breakdancers on roller skates","the bass through the floor","a camera at golden hour","a cassette of our own","a kid with a sketchbook","five-minute sets","the drummer counts it in","a gallery in a coffeehouse","murals, slams and beats"];
+const pick3=(a,n)=>{const c=a.slice(),o=[];while(o.length<n){o.push(c.splice(Math.floor(Math.random()*c.length),1)[0])}return o};
+let poemNow="";
+const cutUp=()=>{
+  clearInterval(mtimer);
+  const f=pick3(FRAG,10);
+  const lines=[[f[0],f[1]],[f[2],f[3],f[4]],[f[5],f[6]],[f[7],f[8]],[f[9]]];
+  poemNow=lines.map(l=>l.join(" ")).join(". ")+".";
+  mt.innerHTML=lines.map((l,i)=>`<span class="cut">${l.map(w=>`<span class="strip2 in0${i===lines.length-1?" r":""}" style="transform:translate(${Math.round(Math.random()*160-80)}px,${Math.round(Math.random()*80-40)}px) rotate(${(Math.random()*24-12).toFixed(1)}deg)">${esc(w)}</span>`).join("")}</span>`).join("");
+  $("man").style.fontSize="clamp(18px,1.9vw,24px)";
+  const strips=[...mt.querySelectorAll(".strip2")];
+  strips.forEach((el,i)=>setTimeout(()=>{el.classList.remove("in0");el.style.transform=`rotate(${(Math.random()*3-1.5).toFixed(1)}deg)`;click();if(i===strips.length-1)setTimeout(ding,250)},still?0:90*i+30));
+  $("restore").hidden=false;$("aloud").hidden=!("speechSynthesis" in window);
+  $("cutup").textContent="Cut it again";
+  $("cutnote").textContent="A new poem from MAM's own words. Like this one? Sign it into the Long Poem below.";
+};
+$("cutup").addEventListener("click",cutUp);
+$("restore").addEventListener("click",()=>{$("man").style.fontSize="";$("restore").hidden=true;$("aloud").hidden=true;$("cutup").textContent="Cut it up";$("cutnote").textContent="Gysin's scissors, Burroughs' method: MAM's own words, sliced and reshuffled into a new poem every time.";typeMan()});
+$("aloud").addEventListener("click",()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(poemNow.replace(/\. /g,". ... "));u.rate=.82;u.pitch=.85;speechSynthesis.speak(u)}catch(e){$("aloud").hidden=true}});
+
+const PH=["band-brick","singers","poets","pour","dj","comedy","photo-wall","kid-shirt"];
+const BOOKS=[
+ ["No. 1","Music","Porch shows, punk bills, touring songwriters in small rooms, a battle of the bands, and a record label of our own.","Tiny Porch Concerts · Off The Air · Battle of the Bands · MAM Records"],
+ ["No. 2","Stage","Theatre, spoken word and big nights on Modesto's historic stages, from the State Theatre to Prospect Theater.","The People's Poet at Prospect Theater · Big nights at the State Theatre · Acting ambassador Tom Maden"],
+ ["No. 3","Poetry","Slams, haiku battles and a free writing class. Home of an 18-year sellout slam.","Poetry Night + Haiku Battle · SLaM on RyE · Write Night · The iLL List"],
+ ["No. 4","Visual art","Live painting, murals and hands-on art, led by visual arts ambassador Veronica Torres.","Art at Altos · Live painting at Expressions Uncorked · Bleeding He(ART) Card Class"],
+ ["No. 5","Hip-hop + beats","Producer battles, beatmaking camp, breakdance battles and hip-hop storytime for the littlest lyricists.","Beat Battle with Crush Congregation · Koala Camp · Little Lyricists Lounge"],
+ ["No. 6","Comedy","Five-minute sets every month and the annual competition with a $2,000 grand prize.","Comedy Night at Queen Bean · American Laughiti"],
+ ["No. 7","Film + photo","Themed photo nights for amateurs and pros, cult films with coffee, and a music video challenge.","Cameras & Cocktails · Cult Classics & Coffee · Music Video Challenge"],
+ ["No. 8","Youth + community","Art camps for children of migrant farmworkers, slam camp for teens, and workshops with Downtown Streets Team.","Colores del Futuro · Poetry Slam Camp · Writing workshops"]
+];
+$("books").innerHTML=BOOKS.map(([n,t,d,p],i)=>`<article class="book"><div class="cv"><span class="no">MAM Pocket Series ${esc(n)}</span><img class="ph" src="mam-assets/img/${PH[i]}.jpg" alt="" loading="lazy"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="pr">${esc(p)}</span></div></article>`).join("");
+
+const SETS=[
+ ["Poetry Night + Haiku Battle","Hosted by the Illiterists at Burn & Rave","every other month","Poetry"],
+ ["SLaM on RyE","Modesto's monthly slam at Queen Bean, 7:30 to 9:30","last Wednesday","Poetry"],
+ ["Write Night","A free community creative writing class","2nd Wednesday","Poetry"],
+ ["The iLL List Poetry Slam","An 18-year sellout at the State Theatre","December","Poetry"],
+ ["Comedy Night","Five-minute sets at Queen Bean","monthly","Comedy"],
+ ["American Laughiti","Modesto's comedy competition, $2,000 grand prize","annual","Comedy"],
+ ["Cult Classics & Coffee","With Horrific Network at Queen Bean","2nd Thursday","Film + photo"],
+ ["Cameras & Cocktails","Themed photo nights at LoFi, amateurs welcome","monthly","Film + photo"],
+ ["Tiny Porch Concerts","On the Queen Bean porch","as booked","Music"],
+ ["Off The Air","Touring songwriters in small rooms","special shows","Music"],
+ ["Beat Battle","16 producers, with Crush Congregation, State Theatre","November","Hip-hop"],
+ ["Little Lyricists Lounge","Hip-hop storytime for kids up to 8, with the Modesto Children's Museum","seasonal","Hip-hop"],
+ ["Koala Camp + Poetry Slam Camp","Beatmaking and slam camps for young artists","camps","Youth"],
+ ["Colores del Futuro","Art camps for children of migrant farmworkers","summer","Youth"],
+ ["Battle of the Bands","Local bands, one stage, one winner","annual","Music"],
+ ["The People's Poet","Joaquín Zihuatanejo reads at Prospect Theater","special shows","Stage"],
+ ["Expressions Uncorked","Spoken word with youth dancers, live painting auctioned on the night","annual benefit","Visual art"],
+ ["Art at Altos","A visual art night","as booked","Visual art"],
+ ["Freak the Funk","Breakdancing battle and roller skate show, with DOMO","special shows","Hip-hop"]
+];
+const CATS=["All","Music","Stage","Poetry","Visual art","Hip-hop","Comedy","Film + photo","Youth"];
+let cat="All";
+const drawSets=()=>{
+  $("chips").innerHTML=CATS.map(c=>`<button type="button" class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
+  $("sets").innerHTML=SETS.filter(s=>cat==="All"||s[3]===cat).map(([t,w,c])=>`<li><span class="t">${esc(t)}</span><span class="c">${esc(c)}</span><span class="w">${esc(w)}</span></li>`).join("");
+};
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;drawSets()});
+drawSets();
+$("bill").innerHTML=[SETS[1],SETS[2],SETS[4],SETS[6],SETS[0]].map(([t,,c])=>`<li><b>${esc(c)}</b><span>${esc(t)}</span></li>`).join("");
+
+const FR=[["crowd","A full house on its feet"],["band-stage","Live on the big stage"],["haiku","Poetry Night: the crowd keeps score"],["champ-kid","The iLL List champion"],["slam-champs","Trophy night"],["reader","Open mic by candlelight"]];
+$("strip").innerHTML=FR.map(([f,c],i)=>`<figure class="fr"><img src="mam-assets/img/${f}.jpg" alt="${esc(c)}" loading="lazy"><figcaption><b>${String(i+1).padStart(2,"0")}A</b>${esc(c)}</figcaption></figure>`).join("");
+const step=d=>{const st=$("strip");st.scrollBy({left:d*st.clientWidth*.8,behavior:still?"auto":"smooth"})};
+$("prev").addEventListener("click",()=>step(-1));$("next").addEventListener("click",()=>step(1));
+$("strip").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+
+const STOPS=[
+ ["Queen Bean","1126 14th St, the home stage",["comedy","porch music","slam","film nights"],1],
+ ["State Theatre","The big room downtown",["iLL List slam","beat battle","comedy finals"],1],
+ ["Prospect Theater","Readings on a theatre stage",["spoken word","theatre"],0],
+ ["LoFi","Lounge and diner",["write night","photography"],0],
+ ["Burn & Rave","Poetry nights",["poetry","haiku battle"],0],
+ ["MoChiMu","Modesto Children's Museum",["hip-hop storytime"],0],
+ ["Greens on Tenth","Small-room shows",["songwriters"],0],
+ ["Zinc House","Escalon, the benefit night",["live painting","dance","spoken word"],0]
+];
+$("route").innerHTML=STOPS.map(([n,d,t,b])=>`<div class="stop${b?" big":""}"><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="tags">${t.map(x=>`<i>${esc(x)}</i>`).join("")}</div></div>`).join("");
+const B="https://modestoartistsmovement.squarespace.com/blog/";
+const POSTS=[
+ ["Sep 8, 2025","Expressions Uncorked: Art, Wine, and Community under the Stars","Mike Ruehle","expressions-uncorked-art-wine-and-community-under-the-stars"],
+ ["Aug 31, 2025","Preorder with Purpose: Empower Modesto's Musicians","Joe Zimmerer","preorder-with-purpose-empower-modestos-musicians"],
+ ["Jun 17, 2025","Art in Every Backpack: Bringing Creativity to Children in Migrant Camps","Sam Pierstorff","art-in-every-backpack-bringing-creativity-to-children-in-migrant-camps"],
+ ["Feb 24, 2025","Modesto: The Next Great City of Art in America!","Sam Pierstorff","modesto-the-next-great-city-of-art-in-america"],
+ ["Aug 27, 2024","What's Cooking at MAM?","Sam Pierstorff","whats-cooking-at-mam"]
+];
+$("posts").innerHTML=POSTS.map(([d,t,a,s])=>`<li><span class="d">${esc(d)}</span><a href="${B+s}">${esc(t)}</a><span class="by">${esc(a)}</span></li>`).join("");
+
+const AMB=[["Angela Drew","poetry"],["Dave Roger","music"],["Jacob True","film"],["Veronica Torres","art"],["Paula DeBoard","fiction"],["Perksun","hip-hop"],["Scott Powers","comedy"],["Jess Trujillo","photography"],["Tom Maden","acting"],["Bryce Loftis","punk rock"]];
+$("amb").innerHTML=AMB.map(([n,d])=>`<li>${esc(n)} <span>· ${esc(d)}</span></li>`).join("");
+
+const LENS=[
+ {k:"word",nm:"A word",amt:5,what:"A single word in the poem"},
+ {k:"line",nm:"A line",amt:25,what:"One tenth of a grant"},
+ {k:"haiku",nm:"A haiku",amt:50,what:"Five, seven, five: a fifth of a grant"},
+ {k:"stanza",nm:"A stanza",amt:250,what:"Funds one Individual Artist Grant"},
+ {k:"epic",nm:"An epic",amt:500,what:"Funds one Community Impact Grant"}
+];
+const SEED=[
+ ["Modesto, Tuesday, the 14th Street light going amber,","a regular, $25"],
+ ["somebody's cousin reading off a napkin,","$10"],
+ ["the espresso machine keeping time like a bongo,","$5"],
+ ["",""],
+ ["we paid the drummer and the drummer paid it forward,","$250, stanza"],
+ ["a kid in a migrant camp drew the sun with the cap still on,","$50"],
+ ["snap for whoever goes next.","$25"]
+];
+const GOAL=8;
+let raised=835,pick=LENS[1],monthly=false,typing=false;
+const stz=$("stz");
+$("lines").innerHTML=SEED.map(([t,w])=>t?`<li>${esc(t)}<span class="who">${esc(w)}</span></li>`:`<li class="gap" aria-hidden="true"></li>`).join("")+`<li id="cur"><span class="caret" aria-hidden="true"></span></li>`;
+stz.innerHTML=Array.from({length:GOAL},()=>`<div class="st"><i></i></div>`).join("");
+const drawTally=()=>{const full=Math.floor(raised/250),part=(raised%250)/250;[...stz.children].forEach((d,i)=>{d.classList.toggle("done",i<full);d.firstChild.style.height=(i===full?part*100:0)+"%"});$("tn").textContent=Math.min(full,GOAL)};
+const drawLens=()=>{
+  $("lens").innerHTML=LENS.map(l=>`<button type="button" class="len" data-k="${l.k}" aria-pressed="${l===pick}"><span class="dot"></span><span><span class="nm">${l.nm}</span><br><span class="what">${l.what}</span></span><span class="amt">$${l.amt}${monthly?"/mo":""}</span></button>`).join("");
+  $("go").textContent=`Type it in · $${pick.amt}${monthly?" a month":""}`;
+};
+$("lens").addEventListener("click",e=>{const b=e.target.closest(".len");if(!b)return;pick=LENS.find(l=>l.k===b.dataset.k);drawLens()});
+const setFreq=m=>{monthly=m;$("once").setAttribute("aria-pressed",!m);$("monthly").setAttribute("aria-pressed",m);drawLens()};
+$("once").addEventListener("click",()=>setFreq(false));
+$("monthly").addEventListener("click",()=>setFreq(true));
+$("go").addEventListener("click",()=>{
+  if(typing)return;typing=true;
+  const text=($("myline").value.trim()||"(a line left blank, which is also a poem)").slice(0,60);
+  const who=(monthly?"a regular, ":"")+"$"+pick.amt+(pick.amt>=250?", "+pick.nm.replace(/^An? /,"").toLowerCase():"");
+  document.querySelectorAll(".poem li.new").forEach(li=>li.classList.remove("new","r"));
+  const li=document.createElement("li");li.className="r new";$("cur").before(li);
+  const span=document.createElement("span");li.append(span);
+  const done=()=>{const w=document.createElement("span");w.className="who";w.textContent=who;li.append(w);raised+=pick.amt;drawTally();
+    $("snaps").textContent=pick.amt>=250?"snap snap snap. A whole stanza. An artist just got paid.":`snap snap. ${250-(raised%250)} dollars to the next stanza.`;
+    $("myline").value="";typing=false};
+  if(still){span.textContent=text;done();return}
+  let i=0;const t=setInterval(()=>{span.textContent=text.slice(0,++i);click();if(i>=text.length){clearInterval(t);ding();done()}},45);
+});
+drawLens();drawTally();
+$("dl").textContent=`Winter cycle, ${new Date().toLocaleDateString("en-US",{month:"long",year:"numeric"})}`;
+
+$("mf").addEventListener("submit",e=>{e.preventDefault();$("ok").textContent="You're on the list. (Prototype: nothing was sent.)";$("em").value=""});
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ARTS=["Music","Stage","Poetry","Visual art","Hip-hop","Comedy","Film + photo","Dance","Writing","Fan + supporter"];
+const ACOL={"Music":"#c8231b","Stage":"#a8551a","Poetry":"#4a2fd0","Visual art":"#0d7a5f","Hip-hop":"#151413","Comedy":"#b8860b","Film + photo":"#2b6cb0","Dance":"#7a1f5c","Writing":"#5c5852","Fan + supporter":"#74706a","MAM team":"#c8231b"};
+const COL=["#c8231b","#4a2fd0","#0d7a5f","#a8551a","#7a1f5c","#2b6cb0"];
+const TEAM=[["t1","Sam Pierstorff","CEO","on"],["t2","Mike Ruehle","COO","idle"],["t3","Joe Zimmerer","CTO","on"],["t4","Ryan Rosenow","CCO","off"],["t5","Ryan Roth Gallo","Board chair","off"]]
+ .map(([id,n,role,p])=>({id,n,role,p,team:1,art:["MAM team"],hood:"",bio:`${role}, Modesto Artists Movement.`,look:[],st:"Ask me anything about MAM"}));
+const SEEDM=[
+ ["m1","Dani Ortega",["Music"],"Downtown","Bass player, two bands, always down for a porch set.",["drummer","practice space"],"on","Open for gigs"],
+ ["m2","Marcus Lee",["Film + photo"],"College area","Shoots shows on 35mm and digital. Building a zine of Modesto venues.",["bands to shoot","zine writers"],"on","Shooting Friday's porch show"],
+ ["m3","Priya Shah",["Visual art"],"Village One","Muralist and printmaker. Wants more walls.",["walls","sponsors"],"idle","Looking for a wall"],
+ ["m4","Tomás Reyes",["Poetry","Stage"],"Airport district","Slam poet, now writing a one-person show.",["director","rehearsal room"],"on","Heads down writing"],
+ ["m5","Jen Albright",["Fan + supporter"],"Riverbank","Never miss a slam. Happy to help at the door.",["volunteer shifts"],"off","Just here to support"],
+ ["m6","Kev Nguyen",["Hip-hop"],"West Modesto","Producer. Beat battle regular.",["vocalists","collab"],"idle","Cooking beats"],
+ ["m7","Rosa Medina",["Dance"],"Downtown","Folklórico and contemporary. Teaches kids on Saturdays.",["musicians","stage time"],"off","Open for gigs"],
+ ["m8","Owen Park",["Comedy"],"Salida","Five-minute sets, working toward ten.",["open mics","writing partner"],"off","Writing jokes"]
+].map(([id,n,art,hood,bio,look,p,st])=>({id,n,art,hood,bio,look,p,st}));
+const ME0={id:"me",n:"You",art:["Music"],hood:"Modesto",bio:"",look:[],link:"",show:true,gift:25,me:1,p:"on",st:"Open for gigs"};
+const CH=[
+ ["The house",[["start-here","Start here, and the house rules"],["announcements","News from the MAM team. Only staff post here."],["meetings","What the team and board decided, and the next meeting","meetings"],["introductions","Say who you are and what you make"]]],
+ ["Make it happen",[["the-board","Who needs what. Answer an ask directly.","board"]]],
+ ["Tables",[["music","Bands, songwriters, gear, practice spaces"],["stage","Theatre, spoken word, performance"],["poetry","Slams, readings, workshop your drafts"],["visual-art","Murals, prints, painting, walls wanted"],["hip-hop","Beats, bars, battles"],["comedy","Open mics, sets, writing partners"],["film-photo","Shoots, edits, zines, music videos"],["dance","Classes, crews, showcases"]]],
+ ["Back office",[["ask-mam","Ask the team and board anything"],["grants","Grant cycles, tips, and what got funded"],["mam-review","Staff only: new posts and reports","review"]]]
+];
+const NAMES={"start-here":"Start here","announcements":"From the counter","meetings":"Meeting notes","introductions":"Say hello","the-board":"The Connect","music":"Music table","stage":"Stage table","poetry":"Poetry table","visual-art":"Visual art table","hip-hop":"Hip-hop table","comedy":"Comedy table","film-photo":"Film + photo table","dance":"Dance table","ask-mam":"Ask MAM","grants":"Grants desk","mam-review":"Review pile","people":"Who's here"};
+const nm=id=>NAMES[id]||id;
+const t0=Date.now(),M=6e4,H=60*M,D=24*H;
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let uid=1;const nid=()=>"x"+Date.now().toString(36)+(uid++);
+const SEEDMSG={
+ "start-here":[{a:"t1",b:"Welcome to the MAM Network. Every person in here gives monthly to keep art in Modesto alive, and that makes you more than a donor: you're the scene.\n\nHouse rules: be generous, credit people, no spam, 18+ only. The MAM team reads everything and can take posts down.",at:t0-6*D,pin:1,re:{Snap:["m1","m3","m5","m4"]}}],
+ "announcements":[{a:"t1",b:"Winter grant cycle opens soon. Members hear first, right here. Start drafting now: tie to Modesto, impact for Modesto, a plan that lands.",at:t0-2*D,pin:1,re:{Snap:["m4","m3","m6"],"I'm in":["m4"]}},{a:"t3",b:"MAM Records Volume One is out. Twelve Modesto artists. Thank you to everyone who preordered.",at:t0-5*H,re:{Snap:["m1","m2"]}}],
+ "introductions":[{a:"m3",b:"Priya, muralist, Village One. I have a 12-foot canal mural sketched and no wall. Say hi!",at:t0-26*H,re:{Snap:["m1","m5"]},th:[{a:"m5",b:"Queen Bean's back fence?? Ask @Sam Pierstorff",at:t0-25*H},{a:"t1",b:"Let's talk. DM me.",at:t0-24*H}]},{a:"m6",b:"Kev, producer out of West Modesto. EP beats are done, need voices.",at:t0-9*H,re:{Snap:["m1"]}},{a:"m2",b:"Marcus, I shoot shows. If you're playing, tell me and I'll come.",at:t0-50*M,re:{}}],
+ "music":[{a:"m1",b:"Anyone have a practice space with a PA? Splitting rent, Tuesdays and Thursdays.",at:t0-7*H,re:{}},{a:"m2",b:"@Dani Ortega I'll shoot the porch set Friday if that's cool",at:t0-3*H,re:{"I'm in":["m1"]}}],
+ "poetry":[{a:"m4",b:"Workshop thread: drop a stanza, get two notes back. I'll go first.",at:t0-4*H,re:{Snap:["m5"]},th:[{a:"m4",b:"the canal said nothing, which is its kind of yes",at:t0-4*H}]}],
+ "visual-art":[{a:"m3",b:"Wall hunting. Business owners, I'll do it at cost for the first one.",at:t0-30*H,re:{Snap:["m7","m5"]}}],
+ "hip-hop":[{a:"m6",b:"Beat battle practice at my place Sunday, bring a sampler.",at:t0-20*H,re:{"I'm in":[]}}],
+ "comedy":[{a:"m8",b:"Looking for one person to trade jokes with weekly. I'm bad at endings.",at:t0-30*H,re:{}}],
+ "ask-mam":[{a:"m7",b:"Can a dance showcase apply for the $500 Community Impact Grant?",at:t0-12*H,re:{},th:[{a:"t2",b:"Yes. Shows that benefit other artists or the community are exactly what it's for.",at:t0-11*H}]}],
+ "grants":[{a:"t5",b:"What the grant subcommittee looks for: your connection to Modesto, the impact for Modesto, and a clear plan. Short is fine.",at:t0-3*D,pin:1,re:{Snap:["m4","m3"]}}]
+};
+const COLS=[["open","Open calls","Venues and MAM asking for artists","#e0a526"],["look","Looking for","Members who need someone","#a897ff"],["work","In the works","Teamed up, making it happen","#2b6cb0"],["booked","Booked","Date and place set. Come out.","#3ba55d"],["done","Showtime","It happened. Credit everyone.","#74706a"]];
+const SEEDCARDS=[
+ {c:"open",t:"Porch stage open: December Fridays",b:"Queen Bean porch, 45-minute sets. Acoustic or small bands.",art:"Music",a:"t1",where:"Queen Bean",when:day(9),in:["m1"]},
+ {c:"open",t:"Live painters for the winter benefit",b:"Paint live, piece is auctioned, you get half.",art:"Visual art",a:"t2",in:["m3"]},
+ {c:"open",t:"Comedy Night openers",b:"Five-minute sets. New voices first.",art:"Comedy",a:"t1",where:"Queen Bean",in:["m8"]},
+ {c:"look",t:"Drummer for a three-piece",b:"Indie rock, rehearses Tuesdays.",art:"Music",a:"m1",in:[]},
+ {c:"look",t:"Director for a one-person show",b:"45-minute spoken-word piece, aiming for spring.",art:"Stage",a:"m4",in:["m2"]},
+ {c:"look",t:"A wall for a canal mural",b:"12 feet, heron and orchard blossoms. At cost for the first business.",art:"Visual art",a:"m3",in:["t1"]},
+ {c:"work",t:"Four-track EP: beats plus three voices",b:"Kev producing. Two voices confirmed.",art:"Hip-hop",a:"m6",in:["m1","m4"]},
+ {c:"work",t:"Modesto venues zine, issue one",b:"One page per venue. Photos by Marcus.",art:"Film + photo",a:"m2",in:["m4","m5"]},
+ {c:"booked",t:"Kids' folklórico showcase",b:"Twenty students, ages 6 to 12. Free.",art:"Dance",a:"m7",where:"Community hall",when:day(11),in:["m5","m3"]},
+ {c:"booked",t:"Porch set, three bands",b:"Doors at 6. Bring a chair.",art:"Music",a:"m1",where:"Queen Bean porch",when:day(4),in:["m2","m5","m6"]},
+ {c:"done",t:"November Beat Battle",b:"16 producers. Kev made the final four.",art:"Hip-hop",a:"t3",where:"State Theatre",in:["m6"]}
+].map((x,i)=>({id:"k"+i,com:[],...x}));
+const KEY="mam-network-v2";
+const fresh=()=>({in:false,me:{...ME0},msgs:SEEDMSG,cards:SEEDCARDS,dms:{m3:[{a:"m3",b:"Saw you post about murals. Want to look at walls together?",at:t0-8*H,re:{}}]},
+ unread:{meetings:1,introductions:2,music:1,"ask-mam":1,"dm:m3":1},mention:{music:0},muted:[],drafts:{},flags:[{ch:"hip-hop",i:0,why:"Asked to check the split terms",at:t0-10*H}],pend:[{t:"Writing partner for comedy",a:"m8",at:t0-30*H}],cur:"start-here",steps:{}});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const people=()=>[...TEAM,...SEEDM,S.me];
+const who=id=>people().find(m=>m.id===id)||{id,n:"Member",art:[],p:"off"};
+const ini=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+const colr=m=>m.team?"#c8231b":m.me?"#4a2fd0":COL[[...m.id].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length];
+const av=(m,sz=40,pres=true)=>`<span class="av s${sz}" style="background:${colr(m)}" data-p="${esc(m.id)}">${esc(ini(m.n))}${pres?`<span class="pres ${m.p||"off"}"></span>`:""}</span>`;
+const tm=t=>new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+const dl=t=>{const d=new Date(t),n=new Date();const y=new Date(n);y.setDate(n.getDate()-1);return d.toDateString()===n.toDateString()?"Today":d.toDateString()===y.toDateString()?"Yesterday":d.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})};
+const fdate=s=>{if(!s)return"";const[y,mo,d]=s.split("-").map(Number);return new Date(y,mo-1,d).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})};
+const until=s=>{if(!s)return"";const[y,mo,d]=s.split("-").map(Number);const n=Math.round((new Date(y,mo-1,d)-new Date(new Date().toDateString()))/D);return n===0?"tonight":n===1?"tomorrow":n>1?`in ${n} days`:""};
+const fmt=b=>esc(b).replace(/@([A-Z][\wáéíóú]+(?: [A-Z][\wáéíóú]+)*)/g,(m,n)=>people().some(p=>p.n===n)?`<span class="at">@${n}</span>`:m);
+const toast=t=>{$("toast").textContent=t;$("toast").hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>$("toast").hidden=true,2200)};
+const chMeta=id=>{if(id==="people")return{id,kind:"people",topic:"Everyone in the Network, and what they're looking for"};for(const[c,l]of CH)for(const x of l)if(x[0]===id)return{id,cat:c,topic:x[1],kind:x[2]||"chat"};return id.startsWith("dm:")?{id,kind:"dm"}:null};
+const msgsOf=id=>id.startsWith("dm:")?(S.dms[id.slice(3)]=S.dms[id.slice(3)]||[]):(S.msgs[id]=S.msgs[id]||[]);
+
+/* view switching */
+const route=()=>{const on=location.hash==="#network";$("netv").hidden=!on;$("site").hidden=on;if(on){window.scrollTo(0,0);draw()}};
+addEventListener("hashchange",route);
+const draw=()=>{const nb=document.querySelector("#netv .netbar");$("ngate").hidden=S.in;$("app").hidden=!S.in;nb.hidden=S.in;if(S.in)render()};
+$("nsign").addEventListener("submit",e=>{e.preventDefault();$("nsent").hidden=false;$("nsign").hidden=true});
+const enter=()=>{S.in=true;save();draw()};
+$("ndemo").addEventListener("click",enter);$("ndemo2").addEventListener("click",enter);
+$("meout").addEventListener("click",()=>{S.in=false;save();$("nsent").hidden=true;$("nsign").hidden=false;draw()});
+
+/* render all */
+const render=()=>{renderSide();renderHead();renderCenter();renderMems();renderMe()};
+const renderSide=()=>{
+  const u=k=>S.unread[k]||0;
+  let h=CH.map(([c,l])=>`<div class="cat"><span>${c}</span></div>`+l.map(([id,,k])=>{const n=k==="review"?S.pend.length+S.flags.length:u(id);return `<button type="button" class="ch${S.cur===id?" on":""}${n&&!S.muted.includes(id)?" unr":""}${S.muted.includes(id)?" mut":""}" data-c="${id}"><span class="nm">${esc(nm(id))}</span>${n&&!S.muted.includes(id)?`<span class="bd">${n}</span>`:""}</button>`}).join("")).join("");
+  const dms=Object.keys(S.dms).filter(k=>S.dms[k].length);
+  h+=`<div class="cat"><span>Letters</span></div>`+(dms.length?dms.map(k=>{const m=who(k),n=u("dm:"+k);return `<button type="button" class="ch${S.cur==="dm:"+k?" on":""}${n?" unr":""}" data-c="dm:${k}">${av(m,32)}<span class="nm">${esc(m.n)}</span>${n?`<span class="bd">${n}</span>`:""}</button>`}).join(""):`<p style="color:var(--mu);font-size:13px;padding:4px 8px">Write to anyone from Who's here.</p>`);
+  $("chans").innerHTML=h;
+  const dmn=dms.reduce((a,k)=>a+u("dm:"+k),0);$("dmdot").hidden=!dmn;$("dmdot").textContent=dmn;
+};
+$("chans").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)go(b.dataset.c)});
+const go=id=>{const k0=chMeta(id);if(k0&&(k0.kind==="chat"))S.lastTable=id;S.draftsave?.();S.cur=id;delete S.unread[id];thread=null;$("pane").hidden=true;$("app").classList.remove("drawer");$("srch").value="";save();render();setTimeout(()=>$("box")?.focus(),30)};
+$("markall").addEventListener("click",()=>{S.unread={};save();renderSide();toast("All caught up")});
+
+const renderHead=()=>{const c=chMeta(S.cur);
+  if(c.kind==="dm"){const m=who(S.cur.slice(3));$("ct2").textContent="@ "+m.n;$("ctp").textContent=m.st||""}
+  else{$("ct2").textContent=nm(S.cur);$("ctp").textContent=c.topic}
+  const tabk=c.kind==="board"?"tab-board":c.kind==="dm"?"r-dm":c.kind==="people"?"memb":"r-home";["r-home","tab-board","r-dm","memb"].forEach(t=>$(t).setAttribute("aria-current",t===tabk?"page":"false"));
+  $("muteb").setAttribute("aria-pressed",S.muted.includes(S.cur));$("muteb").textContent=S.muted.includes(S.cur)?"Muted":"Mute";
+  $("pinsb").hidden=c.kind!=="chat"&&c.kind!=="dm";$("muteb").hidden=c.kind==="people";$("srch").hidden=c.kind==="review";
+};
+
+/* chat */
+let thread=null;
+const reactBar=(m,key)=>{const ks=Object.keys(m.re||{}).filter(k=>m.re[k].length);return ks.length?`<div class="rx">${ks.map(k=>`<button type="button" data-rx="${esc(k)}" data-k="${key}" aria-pressed="${m.re[k].includes("me")}">${esc(k)} · ${m.re[k].length}</button>`).join("")}</div>`:""};
+const msgHtml=(m,i,arr,ch,inThread)=>{const u=who(m.a),prev=arr[i-1],cont=prev&&prev.a===m.a&&m.at-prev.at<7*M&&dl(prev.at)===dl(m.at)&&!inThread;const key=ch+"|"+i;
+  const mine=m.a==="me",mention=!mine&&/@You\b/.test(m.b);
+  const dayline=(!prev||dl(prev.at)!==dl(m.at))&&!inThread?`<div class="day">${dl(m.at)}</div>`:"";
+  return dayline+`<div class="msg${cont?" cont":""}${mention?" mentioned":""}${mine?" mine":""}${u.team?" teamm":""}" data-i="${i}">${cont?"<span></span>":av(u,40,false)}<div>${cont?"":`<div class="hd"><b data-p="${u.id}">${esc(u.n)}</b>${u.team?`<span class="role">MAM</span>`:""}<time>${dl(m.at)==="Today"?"Today at "+tm(m.at):dl(m.at)+" "+tm(m.at)}</time>${m.pin?`<span class="pinm">pinned</span>`:""}</div>`}
+  <div class="tx">${fmt(m.b)}${m.ed?` <span class="ed">(edited)</span>`:""}</div>${inThread?"":reactBar(m,key)}${!inThread&&m.th&&m.th.length?`<button type="button" class="tl" data-th="${i}">${m.th.length} ${m.th.length===1?"reply":"replies"} · open thread</button>`:""}</div>
+  ${inThread?"":`<div class="tools"><button type="button" data-act="Snap">Snap</button><button type="button" data-act="I'm in">I'm in</button><button type="button" data-act="thread">Thread</button><button type="button" data-act="pin">${m.pin?"Unpin":"Pin"}</button>${mine?`<button type="button" data-act="edit">Edit</button><button type="button" data-act="del">Delete</button>`:`<button type="button" data-act="flag">Flag</button>`}</div>`}</div>`};
+const renderCenter=()=>{const c=chMeta(S.cur);
+  if(c.kind==="board")return renderBoard();
+  if(c.kind==="review")return renderReview();
+  if(c.kind==="people")return renderPeople();
+  if(c.kind==="meetings")return renderMeetings();
+  const arr=msgsOf(S.cur);const ro=S.cur==="announcements"&&!who("me").team;
+  const head=c.kind==="dm"?(()=>{const m=who(S.cur.slice(3));return `<div class="welcome">${av(m,80)}<h2 style="margin-top:10px">${esc(m.n)}</h2><p>This is the start of your messages with ${esc(m.n)}. ${m.team?"They're on the MAM team.":""}</p></div>`})():`<div class="welcome"><h2>${esc(nm(S.cur))}</h2><p>${esc(c.topic)}</p></div>`;
+  const checklist=S.cur==="start-here"?(()=>{const st=[["profile","Fill in your profile (bottom left)"],["intro","Say hi in #introductions"],["card","Post what you need on The Connect"],["dm","Message someone, even the MAM team"]];return `<div class="chk2"><b>Get set up · ${st.filter(x=>S.steps[x[0]]).length} of 4</b>${st.map(([k,t])=>`<div class="${S.steps[k]?"dn":""}"><span class="bx">${S.steps[k]?"✓":""}</span>${t}</div>`).join("")}</div>`})():"";
+  $("center").innerHTML=`<div class="feed" id="feed">${head}${checklist}${arr.map((m,i)=>msgHtml(m,i,arr,S.cur)).join("")}</div>
+   <div class="comp">${ro?`<div class="hint" style="padding:10px 0">Only the MAM team can post here. Reply in a thread instead.</div>`:`<div class="mentions" id="ment" hidden></div><form id="cform"><textarea id="box" rows="1" placeholder="${c.kind==="dm"?"Write to "+esc(who(S.cur.slice(3)).n):"Say something at "+esc(nm(S.cur))}" aria-label="Message"></textarea><button class="send" type="submit">Send</button></form><div class="hint" id="hint">Enter to send · Shift+Enter for a new line · @ to mention · Ctrl K to jump</div>`}</div>`;
+  const f=$("feed");f.scrollTop=f.scrollHeight;
+  const bx=$("box");if(bx){bx.value=S.drafts[S.cur]||"";grow(bx);S.draftsave=()=>{if($("box")){S.drafts[S.cur]=$("box").value;save()}}}
+};
+const grow=t=>{t.style.height="auto";t.style.height=Math.min(t.scrollHeight,160)+"px"};
+$("center").addEventListener("input",e=>{if(e.target.id!=="box")return;grow(e.target);S.drafts[S.cur]=e.target.value;save();mentionCheck(e.target)});
+let msel=0,mlist=[];
+const mentionCheck=t=>{const m=t.value.slice(0,t.selectionStart).match(/@([\wáéíóú ]{0,20})$/);const box=$("ment");if(!m){box.hidden=true;mlist=[];return}
+  const q=m[1].toLowerCase();mlist=people().filter(p=>!p.me&&(p.n.toLowerCase().startsWith(q)||p.n.toLowerCase().includes(" "+q))).slice(0,6);
+  if(!mlist.length){box.hidden=true;return}msel=Math.min(msel,mlist.length-1);
+  box.innerHTML=mlist.map((p,i)=>`<button type="button" class="${i===msel?"sel":""}" data-mn="${i}">${av(p,32,false)}<span>${esc(p.n)} <small style="color:var(--mu)">${esc(p.team?p.role:p.art.join(", "))}</small></span></button>`).join("");box.hidden=false};
+const pickMention=i=>{const t=$("box"),p=mlist[i];const before=t.value.slice(0,t.selectionStart).replace(/@([\wáéíóú ]{0,20})$/,"@"+p.n+" ");t.value=before+t.value.slice(t.selectionStart);$("ment").hidden=true;mlist=[];t.focus();S.drafts[S.cur]=t.value};
+$("center").addEventListener("keydown",e=>{if(e.target.id!=="box")return;
+  if(mlist.length&&!$("ment").hidden){if(e.key==="ArrowDown"){e.preventDefault();msel=(msel+1)%mlist.length;mentionCheck(e.target)}else if(e.key==="ArrowUp"){e.preventDefault();msel=(msel-1+mlist.length)%mlist.length;mentionCheck(e.target)}else if(e.key==="Enter"||e.key==="Tab"){e.preventDefault();pickMention(msel)}else if(e.key==="Escape"){$("ment").hidden=true;mlist=[]}return}
+  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}
+  if(e.key==="ArrowUp"&&!e.target.value){const arr=msgsOf(S.cur);const i=arr.map(m=>m.a).lastIndexOf("me");if(i>=0){e.preventDefault();edit(i)}}});
+$("center").addEventListener("mousedown",e=>{const b=e.target.closest("[data-mn]");if(b){e.preventDefault();pickMention(+b.dataset.mn)}});
+$("center").addEventListener("submit",e=>{if(e.target.id==="cform"){e.preventDefault();send()}});
+const send=()=>{const t=$("box"),v=t.value.trim();if(!v)return;msgsOf(S.cur).push({a:"me",b:v,at:Date.now(),re:{}});S.drafts[S.cur]="";
+  if(S.cur==="introductions")S.steps.intro=1;if(S.cur.startsWith("dm:"))S.steps.dm=1;save();renderCenter();renderSide();$("box").focus()};
+const edit=i=>{const m=msgsOf(S.cur)[i];modal(`<div class="mt"><h3>Edit message</h3><button type="button" data-x>×</button></div><div class="mb"><textarea id="edt" aria-label="Message">${esc(m.b)}</textarea><div class="btns"><button type="button" class="b1" id="eds">Save</button><button type="button" class="b2" data-x>Cancel</button></div></div>`);
+  $("eds").onclick=()=>{const v=$("edt").value.trim();if(v){m.b=v;m.ed=1;save()}close();renderCenter()};$("edt").focus()};
+$("center").addEventListener("click",e=>{
+  const p=e.target.closest("[data-p]");if(p&&!e.target.closest(".kc")){return profile(p.dataset.p)}
+  const rx=e.target.closest("[data-rx]");if(rx){const[ch,i]=rx.dataset.k.split("|");toggleRx(msgsOf(ch)[+i],rx.dataset.rx);return renderCenter()}
+  const th=e.target.closest("[data-th]");if(th)return openThread(+th.dataset.th);
+  const a=e.target.closest("[data-act]");if(!a)return;const i=+a.closest(".msg").dataset.i,m=msgsOf(S.cur)[i],k=a.dataset.act;
+  if(k==="Snap"||k==="I'm in"){toggleRx(m,k);renderCenter()}
+  else if(k==="thread")openThread(i);
+  else if(k==="pin"){m.pin=!m.pin;save();renderCenter();toast(m.pin?"Pinned":"Unpinned")}
+  else if(k==="edit")edit(i);
+  else if(k==="del"){msgsOf(S.cur).splice(i,1);save();renderCenter();toast("Message deleted")}
+  else if(k==="flag"){S.flags.push({ch:S.cur,i,why:"Flagged by a member",at:Date.now()});save();renderSide();toast("Flagged for the MAM team. Thanks.")}
+});
+const toggleRx=(m,k)=>{m.re=m.re||{};const l=m.re[k]=m.re[k]||[];const j=l.indexOf("me");j<0?l.push("me"):l.splice(j,1);save()};
+
+/* side panel: thread, pins, search */
+const openPane=(title,html,reply)=>{$("pt").textContent=title;$("pb").innerHTML=html;$("pc").hidden=!reply;$("pane").hidden=false};
+const openThread=i=>{thread={ch:S.cur,i};const m=msgsOf(S.cur)[i];m.th=m.th||[];
+  openPane("Thread",msgHtml(m,0,[m],S.cur,true)+`<div class="day">${m.th.length} ${m.th.length===1?"reply":"replies"}</div>`+m.th.map((r,j)=>msgHtml({...r},j,m.th,S.cur,true)).join(""),true);$("pin").focus()};
+$("pform").addEventListener("submit",e=>{e.preventDefault();const v=$("pin").value.trim();if(!v||!thread)return;msgsOf(thread.ch)[thread.i].th.push({a:"me",b:v,at:Date.now()});$("pin").value="";save();openThread(thread.i);renderCenter()});
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("pform").requestSubmit()}});
+$("px").addEventListener("click",()=>{$("pane").hidden=true;thread=null;$("pinsb").setAttribute("aria-pressed","false")});
+$("pinsb").addEventListener("click",()=>{const arr=msgsOf(S.cur).map((m,i)=>[m,i]).filter(([m])=>m.pin);$("pinsb").setAttribute("aria-pressed","true");
+  openPane("Pinned at "+nm(S.cur),arr.length?arr.map(([m,i])=>`<div class="res" data-jump="${i}"><small>${esc(who(m.a).n)} · ${dl(m.at)}</small>${fmt(m.b.slice(0,220))}</div>`).join(""):`<p style="padding:14px;color:var(--mu)">Nothing pinned yet. Hover a message and press Pin.</p>`,false)});
+$("srch").addEventListener("input",()=>{const q=$("srch").value.trim().toLowerCase();if(q.length<2){$("pane").hidden=true;return}
+  const hits=[];for(const[ch,arr]of Object.entries(S.msgs))arr.forEach((m,i)=>{if((m.b+" "+who(m.a).n).toLowerCase().includes(q))hits.push([ch,m,i])});
+  asks().forEach(c=>{if((c.t+" "+c.b).toLowerCase().includes(q))hits.push(["the-board",{a:c.a,b:c.t,at:Date.now()},-1])});
+  openPane(`${hits.length} result${hits.length===1?"":"s"}`,hits.map(([ch,m,i])=>`<div class="res" data-go="${ch}"><small>${esc(nm(ch))} · ${esc(who(m.a).n)}</small>${esc(m.b.slice(0,160))}</div>`).join("")||`<p style="padding:14px;color:var(--mu)">Nothing matches.</p>`,false)});
+$("pb").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){const q=$("srch").value;go(g.dataset.go);return}const p=e.target.closest("[data-p]");if(p)profile(p.dataset.p)});
+$("muteb").addEventListener("click",()=>{const i=S.muted.indexOf(S.cur);i<0?S.muted.push(S.cur):S.muted.splice(i,1);save();renderHead();renderSide();toast(i<0?"Muted. No badges from this channel.":"Unmuted")});
+$("memb").addEventListener("click",()=>go("people"));
+const applyLay=()=>{const a=$("app"),hide=!!S.hideMem;a.classList.toggle("hidem",hide);$("memt").setAttribute("aria-pressed",String(!hide))};
+$("memt").addEventListener("click",()=>{S.hideMem=!$("app").classList.contains("hidem");save();applyLay()});
+applyLay();
+$("tab-board").addEventListener("click",()=>go("the-board"));
+$("menu").addEventListener("click",()=>$("app").classList.add("drawer"));
+$("scrim").addEventListener("click",()=>$("app").classList.remove("drawer","showmem"));
+
+/* member list */
+const renderMems=()=>{const all=people().filter(p=>!p.me||p.show);const grp=[["MAM TEAM",all.filter(p=>p.team)],["ONLINE",all.filter(p=>!p.team&&p.p!=="off")],["OFFLINE",all.filter(p=>!p.team&&p.p==="off")]];
+  $("mems").innerHTML=grp.map(([g,l])=>l.length?`<div class="cat"><span>${g} · ${l.length}</span></div>`+l.map(p=>`<button type="button" class="mem${p.p==="off"?" off":""}" data-p="${p.id}">${av(p,32)}<span><b class="${p.team?"team":""}">${esc(p.n)}${p.me?" (you)":""}</b><small>${esc(p.st||p.art.join(", "))}</small></span></button>`).join(""):"").join("")};
+$("mems").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)profile(b.dataset.p)});
+
+/* profile card */
+const profile=id=>{const m=who(id);modal(`<div class="pcard"><div class="ban" style="background:${colr(m)}"></div><div class="pi">${av(m,80)}<div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><div><h3>${esc(m.n)}${m.me?" (you)":""}</h3><div class="st">${esc(m.team?"MAM team · "+m.role:m.art.join(", "))}${m.hood?" · "+esc(m.hood):""}</div></div><button type="button" class="b2" data-x style="min-height:36px">Close</button></div>
+  ${m.st?`<p style="margin:10px 0 0;color:#e0a526">${esc(m.st)}</p>`:""}<p>${esc(m.bio||"No bio yet.")}</p>${m.look&&m.look.length?`<label>Looking for</label><div class="tags">${m.look.map(l=>`<i>${esc(l)}</i>`).join("")}</div>`:""}
+  ${m.me?`<div class="btns"><button type="button" class="b1" id="pedit">Edit profile</button></div>`:`<div class="btns"><button type="button" class="b1" id="pdm">Message ${esc(m.n.split(" ")[0])}</button><button type="button" class="b2" id="pat">Mention</button></div>`}</div></div>`);
+  if(m.me)$("pedit").onclick=editMe;else{$("pdm").onclick=()=>{close();go("dm:"+id)};$("pat").onclick=()=>{close();const b=$("box");if(b){b.value+=(b.value&&!b.value.endsWith(" ")?" ":"")+"@"+m.n+" ";b.focus();S.drafts[S.cur]=b.value}}}};
+
+/* me */
+const renderMe=()=>{$("meav").innerHTML=av(S.me,32);$("mename").textContent=S.me.n;$("mestat").textContent=S.me.st||"Set a status"};
+$("meav").addEventListener("click",()=>profile("me"));
+$("mestatus").addEventListener("click",()=>{const opts=[["on","Open for gigs"],["on","Looking to collaborate"],["idle","Heads down making"],["idle","Just here to support"]];
+  modal(`<div class="mt"><h3>Set your status</h3><button type="button" data-x>×</button></div><div class="mb"><div style="display:grid;gap:8px">${opts.map(([p,t],i)=>`<button type="button" class="b2" data-o="${i}" style="text-align:left">${esc(t)}</button>`).join("")}</div><label for="cst">Or write your own</label><input id="cst" maxlength="50" value="${esc(S.me.st||"")}"><div class="btns"><button type="button" class="b1" id="sts">Save</button></div></div>`);
+  $("mbox").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const[p,t]=opts[+b.dataset.o];S.me.p=p;S.me.st=t;save();close();render()});
+  $("sts").onclick=()=>{S.me.st=$("cst").value.trim();save();close();render()}});
+const editMe=()=>{const m=S.me;modal(`<div class="mt"><h3>Your profile</h3><button type="button" data-x>×</button></div><div class="mb">
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px;color:#a49e94;font-size:14px"><span>Regular since Oct 2026</span><span>$${m.gift}/mo</span><span>Your gifts helped fund 3 grants</span></div>
+  <div class="row"><div><label for="en">Name</label><input id="en" maxlength="40" value="${esc(m.n)}"></div><div><label for="eh">Neighborhood</label><input id="eh" maxlength="40" value="${esc(m.hood)}"></div></div>
+  <label for="ea">Art forms (comma separated)</label><input id="ea" maxlength="80" value="${esc(m.art.join(", "))}">
+  <label for="eb">About you</label><textarea id="eb" maxlength="300">${esc(m.bio)}</textarea>
+  <label for="el">Looking for (comma separated)</label><input id="el" maxlength="100" value="${esc(m.look.join(", "))}">
+  <label for="ek">Link to your work</label><input id="ek" type="url" maxlength="120" value="${esc(m.link||"")}" placeholder="https://">
+  <label style="display:flex;gap:10px;align-items:center;font-size:15px;color:#ece8df"><input type="checkbox" id="es" style="width:20px;height:20px" ${m.show?"checked":""}> Show me in the member list</label>
+  <div class="btns"><button type="button" class="b1" id="esv">Save</button><button type="button" class="b2" data-x>Cancel</button></div></div>`);
+  $("esv").onclick=()=>{const sp=v=>v.split(",").map(x=>x.trim()).filter(Boolean);Object.assign(m,{n:$("en").value.trim()||"You",hood:$("eh").value.trim(),art:sp($("ea").value),bio:$("eb").value.trim(),look:sp($("el").value),link:$("ek").value.trim(),show:$("es").checked});if(!m.art.length)m.art=["Fan + supporter"];if(m.bio)S.steps.profile=1;save();close();render();toast("Profile saved")}};
+
+/* modal */
+let lastFocus=null;
+const modal=h=>{lastFocus=document.activeElement;$("mbox").innerHTML=h;$("mod").hidden=false;setTimeout(()=>($("mbox").querySelector("input,textarea,button:not([data-x])")||$("mbox")).focus(),20)};
+const close=()=>{$("mod").hidden=true;$("mbox").innerHTML="";lastFocus?.focus?.()};
+$("mod").addEventListener("click",e=>{if(e.target.id==="mod"||e.target.closest("[data-x]"))close()});
+addEventListener("keydown",e=>{if($("app").hidden)return;if(e.key==="Escape"){if(!$("mod").hidden)close();else if(!$("pane").hidden)$("px").click();else $("app").classList.remove("drawer","showmem")}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();quick()}});
+
+/* quick switcher */
+const quick=()=>{const items=[...CH.flatMap(([,l])=>l.map(([id,,k])=>({k:"c",id,l:nm(id)}))),...people().filter(p=>!p.me).map(p=>({k:"p",id:p.id,l:"@ "+p.n,m:p}))];let sel=0,list=items;
+  modal(`<div class="mb qs" style="padding-top:18px"><input id="qsi" placeholder="Where to? A table or a person" aria-label="Jump to"><div class="ql2" id="qsl"></div><p style="color:#a49e94;font-size:12px;margin:10px 0 0">Arrow keys to move, Enter to go, Esc to close</p></div>`);
+  const dr=()=>{$("qsl").innerHTML=list.slice(0,9).map((x,i)=>`<button type="button" class="${i===sel?"sel":""}" data-q="${i}">${x.m?av(x.m,32,false):""}${esc(x.l)}</button>`).join("")};
+  const pick=i=>{const x=list[i];if(!x)return;close();x.k==="c"?go(x.id):go("dm:"+x.id)};
+  $("qsi").addEventListener("input",()=>{const q=$("qsi").value.toLowerCase();list=items.filter(x=>x.l.toLowerCase().includes(q));sel=0;dr()});
+  $("qsi").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();sel=Math.min(sel+1,Math.min(list.length,9)-1);dr()}if(e.key==="ArrowUp"){e.preventDefault();sel=Math.max(sel-1,0);dr()}if(e.key==="Enter"){e.preventDefault();pick(sel)}});
+  $("qsl").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b)pick(+b.dataset.q)});dr()};
+$("r-qs").addEventListener("click",quick);
+$("r-home").addEventListener("click",()=>go(S.lastTable||"start-here"));
+$("r-dm").addEventListener("click",()=>{const k=Object.keys(S.dms).find(k=>S.unread["dm:"+k])||Object.keys(S.dms)[0];if(k)go("dm:"+k);else toast("Open someone in Who's here to write to them")});
+
+/* who's here */
+let pf="All";
+const renderPeople=()=>{const all=people().filter(p=>!p.me||p.show);
+  $("center").innerHTML=`<div class="feed ppl"><div class="welcome"><h2>Who's here</h2><p>${all.filter(p=>p.p!=="off").length} in the house right now, ${all.length} members in all. Click anyone to see what they make and write to them.</p></div>
+  <div class="pbar"><input type="search" id="pq" placeholder="Find a bass player, a wall, a director" aria-label="Search people" value="${esc(S.pq||"")}"><div class="kbbar">${["All","MAM team",...ARTS.slice(0,8)].map(a=>`<button type="button" class="pill" data-pf="${esc(a)}" aria-pressed="${a===pf}">${esc(a)}</button>`).join("")}</div></div>
+  <div class="pgrid" id="pgrid"></div></div>`;drawPeople()};
+const drawPeople=()=>{const q=(S.pq||"").toLowerCase();const l=people().filter(p=>(!p.me||p.show)&&(pf==="All"||p.art.includes(pf))&&(!q||[p.n,p.art.join(" "),(p.look||[]).join(" "),p.bio||"",p.st||""].join(" ").toLowerCase().includes(q))).sort((a,b)=>(b.team||0)-(a.team||0)||(a.p==="off")-(b.p==="off"));
+  $("pgrid").innerHTML=l.length?l.map(p=>`<button type="button" class="pc" data-p="${p.id}">${av(p,56)}<span class="pn">${esc(p.n)}${p.me?" (you)":""}</span><span class="pa">${esc(p.team?"MAM team · "+p.role:p.art.join(", "))}</span><span class="ps">${esc(p.st||"")}</span>${(p.look||[]).length?`<span class="pl">Looking for: ${esc(p.look.join(", "))}</span>`:""}</button>`).join(""):`<p style="color:var(--mu);padding:0 16px">No one matches that yet.</p>`};
+$("center").addEventListener("input",e=>{if(e.target.id==="pq"){S.pq=e.target.value;drawPeople()}});
+$("center").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(b){pf=b.dataset.pf;renderPeople()}});
+
+/* kanban board */
+const GROUPS=[["Places","#e0a526"],["Music","#e8453a"],["Performers","#ff8a4a"],["Art","#2bb38a"],["Media","#5a9be0"],["Vendors","#d46bb0"],["Crew","#9fb3c8"],["Support","#b3a6ff"]];
+const TYPES=[["Venue","a venue","Places"],["Space","a rehearsal or studio space","Places"],["Band","a band","Music"],["Musician","a musician","Music"],["Singer","a singer","Music"],["DJ","a DJ","Music"],["Actor","an actor","Performers"],["Comedian","a comedian","Performers"],["Poet","a poet","Performers"],["Dancer","a dancer","Performers"],["Host","an MC or host","Performers"],["Director","a director","Performers"],["Visual artist","a visual artist","Art"],["Muralist","a muralist","Art"],["Maker","a maker or crafter","Art"],["Photographer","a photographer","Media"],["Videographer","a videographer","Media"],["Designer","a designer","Media"],["Food vendor","a food vendor","Vendors"],["Market vendor","a market vendor","Vendors"],["Sound tech","a sound tech","Crew"],["Stage crew","stage crew","Crew"],["Promoter","a promoter","Support"],["Sponsor","a sponsor","Support"],["Volunteer","volunteers","Support"],["Collaborator","a collaborator","Support"]];
+const GCOL=Object.fromEntries(GROUPS),GRP=Object.fromEntries(TYPES.map(t=>[t[0],t[2]]));
+const SART=Object.fromEntries(TYPES.map(t=>[t[0],t[1]])),SCOL=Object.fromEntries(TYPES.map(t=>[t[0],GCOL[t[2]]]));
+const typeOpts=sel=>GROUPS.map(([g])=>`<optgroup label="${g}">${TYPES.filter(t=>t[2]===g).map(([k,l])=>`<option value="${k}"${k===sel?" selected":""}>${esc(l)}</option>`).join("")}</optgroup>`).join("");
+const PAY=["Paid","Paid + tips","Door split","Split the take","Credit + split","Keep your sales","Free table","Booth fee","Trade","Volunteer","Let's talk"];
+const SEEDASKS=[
+ {a:"t1",as:"Venue",seek:"Food vendor",t:"Food trucks and pop-up kitchens for First Friday",b:"Park out front from 5 to 10. Expecting 300 people for the porch shows and the gallery walk.",art:"Music",where:"Queen Bean",when:day(24),pay:"Keep your sales",reach:[],ago:1},
+ {a:"t4",as:"Director",seek:"Actor",t:"Four actors for a staged reading in February",b:"New local play, two rehearsals and one night. Scripts in hand, all ages and backgrounds welcome.",art:"Stage",when:day(60),where:"Prospect Theater",pay:"Paid",reach:["m4"],ago:6},
+ {a:"t1",as:"Venue",seek:"Photographer",t:"A photographer for Poetry Night",b:"Two hours, candid shots of readers and the crowd. We use them on the MAM site with credit.",art:"Film + photo",where:"Queen Bean",when:day(14),pay:"Paid",reach:[],ago:9},
+ {a:"m5",as:"Volunteer",seek:"Market vendor",t:"Makers for a holiday table market",b:"Twelve tables, handmade only. Jewelry, prints, zines, candles.",art:"Visual art",where:"Riverbank",when:day(12),pay:"Free table",reach:["m3"],ago:4},
+ {a:"t1",as:"Venue",seek:"Band",t:"Acoustic acts for December Fridays on the porch",b:"Queen Bean porch, 45-minute sets. Duos, trios, small bands. We bring the PA.",art:"Music",where:"Queen Bean",when:day(9),pay:"Paid + tips",reach:["m1"],ago:3},
+ {a:"m1",as:"Band",seek:"Musician",t:"A drummer for an indie three-piece",b:"We rehearse Tuesdays in Village One. Shows lined up for spring. Bring sticks, we have the kit.",art:"Music",where:"Village One",pay:"Split the take",reach:[],ago:5},
+ {a:"m3",as:"Muralist",seek:"Venue",t:"A wall for a 12-foot canal mural",b:"Heron and orchard blossoms, already sketched. At cost for the first business that says yes.",art:"Visual art",pay:"Let's talk",reach:["t1"],ago:20},
+ {a:"m6",as:"Musician",seek:"Singer",t:"Two more voices for a four-track EP",b:"Beats are done. Need two vocalists, any style. Recording at my place in West Modesto.",art:"Hip-hop",where:"West Modesto",pay:"Credit + split",reach:["m4"],ago:8},
+ {a:"t2",as:"Promoter",seek:"Visual artist",t:"Live painters for the winter benefit",b:"Paint on stage for two hours. The piece is auctioned and you keep half.",art:"Visual art",where:"State Theatre lobby",when:day(16),pay:"Paid",reach:[],ago:30},
+ {a:"m2",as:"Photographer",seek:"Band",t:"Bands who want live photos this month",b:"I shoot 35mm and digital. Free for the first five bands, you just credit me.",art:"Film + photo",pay:"Trade",reach:["m1","m6"],ago:12},
+ {a:"m4",as:"Poet",seek:"Director",t:"A director for a one-person show",b:"45-minute spoken-word piece about growing up off Crows Landing. Aiming for spring.",art:"Stage",pay:"Let's talk",reach:["m2"],ago:40},
+ {a:"m7",as:"Dancer",seek:"Space",t:"A room where 20 kids can rehearse folklórico",b:"Saturday mornings, two hours, wood floor if possible. Small budget.",art:"Dance",pay:"Paid",reach:[],ago:16},
+ {a:"t3",as:"Promoter",seek:"Sound tech",t:"A sound tech for the January Beat Battle",b:"Sixteen producers, one night. You run the board, we feed you.",art:"Hip-hop",where:"State Theatre",when:day(30),pay:"Paid",reach:[],ago:2},
+ {a:"m8",as:"Comedian",seek:"Collaborator",t:"A writing partner for a ten-minute set",b:"Meet once a week, trade jokes, be honest. Coffee on me.",art:"Comedy",pay:"Trade",reach:[],ago:50},
+ {a:"m1",as:"Band",seek:"Venue",t:"A porch slot for our first show",b:"",art:"Music",st:"connected",w:"t1",ago:200},
+ {a:"m6",as:"Musician",seek:"Photographer",t:"A photographer for the EP cover",b:"",art:"Hip-hop",st:"connected",w:"m2",ago:150},
+ {a:"m3",as:"Muralist",seek:"Volunteer",t:"Someone to help prime a wall",b:"",art:"Visual art",st:"connected",w:"m5",ago:300}
+].map((x,i)=>({id:"q"+i,st:"open",reach:[],...x,at:Date.now()-(x.ago||1)*H}));
+let cf="All",cview="all";
+const asks=()=>(S.asks&&S.asks.some(q=>!SART[q.seek])&&(S.asks=null),S.asks)||(S.asks=SEEDASKS.map(x=>({...x,reach:[...x.reach]})));
+const myIam=()=>(S.me.iam&&SART[S.me.iam]?S.me.iam:null)||(S.me.art.includes("Music")?"Musician":S.me.art.includes("Film + photo")?"Photographer":S.me.art.includes("Stage")?"Actor":"Visual artist");
+const ago=t=>{const h=Math.max(1,Math.round((Date.now()-t)/H));return h<24?h+"h ago":Math.round(h/24)+"d ago"};
+const first=n=>n.split(" ")[0];
+const askCard=x=>{const u=who(x.a),mine=x.a==="me",did=x.reach.includes("me");
+ const meta=[x.when?fdate(x.when)+(until(x.when)?" · "+until(x.when):""):"",x.where,x.pay].filter(Boolean);
+ return `<article class="ask" style="--s:${SCOL[x.seek]||"#c8231b"}" data-ask="${x.id}">
+ <div class="aseek"><b>Seeking ${esc(SART[x.seek]||x.seek)}</b><span>${esc(x.art)} · ${ago(x.at)}</span></div>
+ <h3>${esc(x.t)}</h3>
+ <div class="awho">${av(u,32)}<span><b data-p="${u.id}">${esc(mine?"You":u.n)}</b><small>${esc(x.as)}${u.team?" · MAM team":""}${u.hood?" · "+esc(u.hood):""}</small></span></div>
+ ${x.b?`<p>${esc(x.b)}</p>`:""}
+ ${meta.length?`<div class="ameta">${meta.map(m=>`<span>${esc(m)}</span>`).join("")}</div>`:""}
+ <div class="afoot"><span class="stack2">${x.reach.slice(0,4).map(i=>av(who(i),22,false)).join("")}</span><span class="ct2">${x.reach.length?x.reach.length+" reached out":"Be the first to reach out"}</span>
+ ${mine?`<button type="button" class="abtn ghost" data-aedit="${x.id}">Edit</button><button type="button" class="abtn" data-adone="${x.id}">We connected</button>`:did?`<button type="button" class="abtn ghost" data-aopen="${x.a}">Reached out · open letter</button>`:`<button type="button" class="abtn" data-areach="${x.id}">Reach out to ${esc(first(u.n))}</button>`}</div></article>`};
+const renderBoard=()=>{const A=asks(),iam=myIam(),open=A.filter(x=>x.st!=="connected");
+ const mt=open.filter(x=>x.seek===iam&&x.a!=="me"),mineL=open.filter(x=>x.a==="me"||x.reach.includes("me"));
+ const base=cview==="match"?mt:cview==="mine"?mineL:open;const list=base.filter(x=>cf==="All"||GRP[x.seek]===cf);
+ const done=A.filter(x=>x.st==="connected").sort((a,b)=>b.at-a.at).slice(0,5);
+ $("center").innerHTML=`<div class="cx"><div class="cxin">
+ <div class="cxhero"><h2>The Connect</h2><p>Say what you need. Someone in this room has it. Venues looking for bands and food trucks, directors looking for actors, bands looking for photographers: post an ask, or answer one directly.</p>
+ <form class="cxsay" id="cxsay"><span>I'm</span><select id="cxi" aria-label="I am">${typeOpts(iam)}</select><span>looking for</span><select id="cxs" aria-label="Looking for">${typeOpts(iam==="Venue"?"Band":"Venue")}</select><button type="submit">Post an ask</button></form></div>
+ <div class="cxtabs" role="tablist"><button type="button" role="tab" data-cv="all" aria-selected="${cview==="all"}">Everyone's asks <i>${open.length}</i></button><button type="button" role="tab" data-cv="match" aria-selected="${cview==="match"}">Looking for ${esc(SART[iam]||iam)} <i>${mt.length}</i></button><button type="button" role="tab" data-cv="mine" aria-selected="${cview==="mine"}">Yours and answered <i>${mineL.length}</i></button></div>
+ <div class="cxf"><span>Seeking:</span>${["All",...GROUPS.map(g=>g[0])].map(k=>`<button type="button" class="pill" data-cf="${k}" aria-pressed="${k===cf}"${k!=="All"?` style="--s:${GCOL[k]}"`:""}>${k==="All"?"Anything":esc(k)}</button>`).join("")}</div>
+ <div class="asks">${list.map(askCard).join("")||`<p class="cxempty">${cview==="match"?"No one is looking for "+esc(SART[iam]||iam)+" right now. Post an ask of your own above.":"Nothing here yet."}</p>`}</div>
+ ${done.length?`<div class="cxdone"><h4>Made here lately</h4>${done.map(x=>{const a=who(x.a),b=who(x.w);return `<div>${av(a,32,false)}${av(b,32,false)}<span><b>${esc(a.n)} + ${esc(b.n)}</b> connected <small>${esc(x.t)}</small></span></div>`}).join("")}</div>`:""}
+ </div></div>`};
+const reachOut=id=>{const x=asks().find(q=>q.id===id);if(!x)return;const u=who(x.a);
+ modal(`<div class="mt"><h3>Write to ${esc(u.n)}</h3><button type="button" data-x>×</button></div><div class="mb">
+ <p style="color:#a49e94;margin:0 0 6px;font-size:14px">About: ${esc(x.t)}</p>
+ <label for="rtx">Your letter</label><textarea id="rtx" maxlength="600" rows="5">Hey ${esc(first(u.n))}, saw your ask on The Connect. </textarea>
+ <p style="color:#a49e94;font-size:13px;margin:6px 0 0">Goes straight to ${esc(first(u.n))}'s letters. Say what you do and drop a link if you have one.</p>
+ <div class="btns"><button type="button" class="b1" id="rsend">Send letter</button><button type="button" class="b2" data-x>Cancel</button></div></div>`);
+ const t=$("rtx");t.focus();t.setSelectionRange(t.value.length,t.value.length);
+ $("rsend").onclick=()=>{const v=t.value.trim();if(!v)return;const k=u.id;(S.dms[k]=S.dms[k]||[]).push({a:"me",b:v,at:Date.now(),re:{}});if(!x.reach.includes("me"))x.reach.push("me");S.steps.dm=1;save();close();renderBoard();renderSide();toast("Letter sent to "+first(u.n));
+  setTimeout(()=>{S.dms[k].push({a:k,b:"Yes! Thanks for reaching out. When are you free to talk?",at:Date.now(),re:{}});if(S.cur!=="dm:"+k)S.unread["dm:"+k]=(S.unread["dm:"+k]||0)+1;save();renderSide();if(S.cur==="dm:"+k)renderCenter();toast(first(u.n)+" wrote back")},3500)}};
+const askForm=(iam,seek,x)=>{const ed=!!x;x=x||{as:iam,seek,t:"",b:"",art:S.me.art[0]&&ARTS.includes(S.me.art[0])?S.me.art[0]:"Music",when:"",where:"",pay:"Let's talk"};
+ const opt=typeOpts;
+ modal(`<div class="mt"><h3>${ed?"Edit your ask":"Post an ask"}</h3><button type="button" data-x>×</button></div><div class="mb">
+ <div class="row"><div><label for="qa">I'm</label><select id="qa">${opt(x.as)}</select></div><div><label for="qs">Looking for</label><select id="qs">${opt(x.seek)}</select></div></div>
+ <label for="qt">In one line, what do you need?</label><input id="qt" maxlength="80" value="${esc(x.t)}" placeholder="A drummer for an indie three-piece">
+ <label for="qb">Details</label><textarea id="qb" maxlength="500" placeholder="When, where, the vibe, what you can offer">${esc(x.b)}</textarea>
+ <div class="row"><div><label for="qr">Art form</label><select id="qr">${ARTS.map(a=>`<option${a===x.art?" selected":""}>${esc(a)}</option>`).join("")}</select></div><div><label for="qp">Pay or terms</label><select id="qp">${PAY.map(p=>`<option${p===x.pay?" selected":""}>${esc(p)}</option>`).join("")}</select></div></div>
+ <div class="row"><div><label for="qd">Date (optional)</label><input id="qd" type="date" value="${esc(x.when||"")}"></div><div><label for="qw">Where (optional)</label><input id="qw" maxlength="40" value="${esc(x.where||"")}"></div></div>
+ <div class="btns"><button type="button" class="b1" id="qsv">${ed?"Save":"Post it"}</button>${ed?`<button type="button" class="b2" id="qdel">Take it down</button>`:""}<button type="button" class="b2" data-x>Cancel</button></div>
+ ${ed?"":`<p style="color:#a49e94;font-size:13px;margin:10px 0 0">Asks go up right away. Members who fit get a nudge, and anyone can write to you directly. The MAM team can take down anything that breaks the house rules.</p>`}</div>`);
+ $("qt").focus();
+ $("qsv").onclick=()=>{const t=$("qt").value.trim();if(!t){$("qt").focus();return}const v={as:$("qa").value,seek:$("qs").value,t,b:$("qb").value.trim(),art:$("qr").value,pay:$("qp").value,when:$("qd").value,where:$("qw").value.trim()};
+  S.me.iam=v.as;if(ed)Object.assign(x,v);else asks().unshift({id:nid(),a:"me",st:"open",reach:[],at:Date.now(),...v});S.steps.card=1;cview="all";cf="All";save();close();renderBoard();toast(ed?"Ask saved":"Your ask is up")};
+ if(ed)$("qdel").onclick=()=>{S.asks=asks().filter(q=>q!==x);save();close();renderBoard();toast("Ask taken down")}};
+const markDone=id=>{const x=asks().find(q=>q.id===id);if(!x)return;
+ modal(`<div class="mt"><h3>Who did you connect with?</h3><button type="button" data-x>×</button></div><div class="mb">
+ <p style="color:#a49e94;margin:0 0 8px">It goes up under "Made here lately" so the room sees it working.</p>
+ <label for="dw">Connected with</label><select id="dw">${x.reach.map(i=>`<option value="${i}">${esc(who(i).n)}</option>`).join("")}<option value="t1">Someone outside the Network</option></select>
+ <div class="btns"><button type="button" class="b1" id="dsv">Mark it connected</button><button type="button" class="b2" data-x>Cancel</button></div></div>`);
+ $("dsv").onclick=()=>{x.st="connected";x.w=$("dw").value;x.at=Date.now();save();close();renderBoard();toast("Connected. Nice work.")}};
+$("center").addEventListener("click",e=>{if(chMeta(S.cur).kind!=="board")return;const g=e.target.closest.bind(e.target);let b;
+ if(b=g("[data-cv]")){cview=b.dataset.cv;return renderBoard()}
+ if(b=g("[data-cf]")){cf=b.dataset.cf;return renderBoard()}
+ if(b=g("[data-areach]")){e.stopPropagation();return reachOut(b.dataset.areach)}
+ if(b=g("[data-aopen]")){e.stopPropagation();return go("dm:"+b.dataset.aopen)}
+ if(b=g("[data-aedit]")){e.stopPropagation();return askForm(null,null,asks().find(q=>q.id===b.dataset.aedit))}
+ if(b=g("[data-adone]")){e.stopPropagation();return markDone(b.dataset.adone)}},true);
+$("center").addEventListener("submit",e=>{if(e.target.id!=="cxsay")return;e.preventDefault();S.me.iam=$("cxi").value;save();askForm($("cxi").value,$("cxs").value)});
+$("center").addEventListener("change",e=>{if(e.target.id==="cxi"){S.me.iam=e.target.value;save();renderBoard()}});
+
+/* meeting notes */
+const MEET_NEXT={kind:"Monthly members' meeting",when:day(13),time:"6:30 PM",where:"Queen Bean back room, or join by video",agenda:["Winter grant cycle: how to apply, and what's changed","First Friday: vendors, porch lineup, volunteers","The Network: what's working, what's missing","Open floor: anyone can bring anything"]};
+const MEET_PAST=[
+ {kind:"Board meeting",when:day(-6),sum:"Short one. Mostly grants and the new members' network.",dec:["Winter grant cycle opens next month","The members' network goes to all monthly givers first","Poetry Night stays on the second Tuesday"],act:[["t1","Post the winter grant guidelines here and on the site"],["t3","Finish the Network sign-in and invite the regulars"],["t2","Line up food vendors for First Friday"]],num:[["Grants awarded this year","12"],["Monthly givers","48"],["Shows hosted","31"]]},
+ {kind:"Monthly members' meeting",when:day(-34),sum:"About 30 people. Big turnout from the hip-hop and dance tables.",dec:["Beat Battle moves to the State Theatre","Kids' folklórico showcase gets a free slot"],act:[["t1","Confirm the State Theatre date"],["m7","Send the showcase run of show"]],num:[["People in the room","30"],["New members","6"]]},
+ {kind:"Board meeting",when:day(-41),sum:"Budget check-in and the spring calendar.",dec:["Community Impact Grants stay at $500","Start a youth open mic in spring"],act:[["t2","Draft the spring calendar"],["t4","Find a youth open mic host"]],num:[]}
+];
+const renderMeetings=()=>{S.rsvp=S.rsvp||"";S.sugg=S.sugg||[];const n=MEET_NEXT;
+ $("center").innerHTML=`<div class="cx"><div class="cxin mt2">
+ <div class="cxhero"><h2>Meeting notes</h2><p>What the MAM team and board decided, who's doing what, and when the next meeting is. Every member is welcome at members' meetings. Questions go to Ask MAM.</p></div>
+ <section class="mnext"><div class="mnd"><b>${esc(fdate(n.when).split(", ")[1]||fdate(n.when))}</b><span>${esc(fdate(n.when).split(",")[0])}</span></div>
+ <div class="mnb"><div class="mk">Next up · ${esc(until(n.when))}</div><h3>${esc(n.kind)}</h3><p class="mw">${esc(n.time)} · ${esc(n.where)}</p>
+ <ol>${n.agenda.map(a=>`<li>${esc(a)}</li>`).join("")}${S.sugg.map(a=>`<li class="mine">${esc(a)} <small>suggested by you</small></li>`).join("")}</ol>
+ <div class="mrs" role="group" aria-label="RSVP">${[["room","I'll be there"],["video","Joining by video"],["no","Can't make it"]].map(([k,l])=>`<button type="button" data-rsvp="${k}" aria-pressed="${S.rsvp===k}">${l}</button>`).join("")}</div>
+ <form class="msug" id="msug"><input id="msi" maxlength="120" placeholder="Suggest something for the agenda" aria-label="Suggest an agenda item"><button type="submit">Add it</button></form></div></section>
+ <h4 class="mh4">Past meetings</h4>
+ ${MEET_PAST.map((m,i)=>`<details class="mpast"${i===0?" open":""}><summary><span class="mdt">${esc(fdate(m.when))}</span><b>${esc(m.kind)}</b><span class="msum">${esc(m.sum)}</span></summary>
+ <div class="mgrid"><div><h5>Decided</h5><ul>${m.dec.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>
+ <div><h5>Who's on it</h5><ul class="mact">${m.act.map(([a,t])=>`<li>${av(who(a),22,false)}<span><b>${esc(first(who(a).n))}</b> ${esc(t)}</span></li>`).join("")}</ul></div></div>
+ ${m.num.length?`<div class="mnum">${m.num.map(([k,v])=>`<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("")}</div>`:""}
+ <button type="button" class="abtn ghost" data-mask="${i}">Ask about this in Ask MAM</button></details>`).join("")}
+ <p class="cxempty" style="padding-top:14px">Sample notes for the prototype. The real ones get posted by the MAM team after each meeting, and members get a ping.</p>
+ </div></div>`};
+$("center").addEventListener("click",e=>{if(chMeta(S.cur).kind!=="meetings")return;let b;
+ if(b=e.target.closest("[data-rsvp]")){S.rsvp=S.rsvp===b.dataset.rsvp?"":b.dataset.rsvp;save();renderMeetings();if(S.rsvp)toast(S.rsvp==="no"?"Thanks for letting us know":"See you there");return}
+ if(b=e.target.closest("[data-mask]")){const m=MEET_PAST[+b.dataset.mask];go("ask-mam");const x=$("box");if(x){x.value=`About the ${m.kind.toLowerCase()} on ${fdate(m.when)}: `;x.focus()}}});
+$("center").addEventListener("submit",e=>{if(e.target.id!=="msug")return;e.preventDefault();const v=$("msi").value.trim();if(!v)return;S.sugg=S.sugg||[];S.sugg.push(v);save();renderMeetings();toast("Added to the agenda. The team will see it.")});
+
+/* review */
+const renderReview=()=>{const fl=S.flags.filter(f=>msgsOf(f.ch)[f.i]);
+  $("center").innerHTML=`<div class="feed" style="padding:18px 16px"><div class="welcome" style="padding:0 0 12px"><h2>Review pile</h2><p>Only the MAM team would see this channel. New posts waiting to go up, and anything members flagged.</p></div>
+  ${S.pend.length+fl.length?[...S.pend.map((p,i)=>`<div class="chk2" style="margin:0 0 10px"><b>New post · ${esc(p.t)}</b><span style="color:var(--mu)">${esc(who(p.a).n)}</span><div><button type="button" class="b1" data-ap="${i}" style="min-height:40px;background:#3ba55d;color:#fff;border:0;border-radius:4px;padding:0 14px;cursor:pointer">Approve</button><button type="button" data-dp="${i}" style="min-height:40px;background:var(--a4);color:var(--tx);border:0;border-radius:4px;padding:0 14px;cursor:pointer">Decline</button></div></div>`),
+   ...fl.map((f,i)=>{const m=msgsOf(f.ch)[f.i];return `<div class="chk2" style="margin:0 0 10px"><b>Flagged at ${esc(nm(f.ch))} · ${esc(f.why)}</b><span>${esc(who(m.a).n)}: ${esc(m.b.slice(0,160))}</span><div><button type="button" data-kp="${S.flags.indexOf(f)}" style="min-height:40px;background:#3ba55d;color:#fff;border:0;border-radius:4px;padding:0 14px;cursor:pointer">Keep it up</button><button type="button" data-tk="${S.flags.indexOf(f)}" style="min-height:40px;background:#c8231b;color:#fff;border:0;border-radius:4px;padding:0 14px;cursor:pointer">Take it down</button></div></div>`})].join(""):`<p style="color:var(--mu)">All clear. Nothing waiting.</p>`}</div>`};
+$("center").addEventListener("click",e=>{if(chMeta(S.cur).kind!=="review")return;const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.ap){const p=S.pend.splice(+b.dataset.ap,1)[0];asks().unshift({id:nid(),a:p.a,as:"Artist",seek:"Collaborator",t:p.t,b:"",art:"Comedy",pay:"Let's talk",st:"open",reach:[],at:Date.now()});toast("Approved. It's up on The Connect.")}
+  if(b.dataset.dp){S.pend.splice(+b.dataset.dp,1);toast("Declined")}
+  if(b.dataset.kp){S.flags.splice(+b.dataset.kp,1);toast("Kept up")}
+  if(b.dataset.tk){const f=S.flags.splice(+b.dataset.tk,1)[0];msgsOf(f.ch).splice(f.i,1);S.flags.forEach(g=>{if(g.ch===f.ch&&g.i>f.i)g.i--});toast("Taken down")}
+  save();renderReview();renderSide()});
+
+route();
+}
+
+</script>
+</body>
+</html>

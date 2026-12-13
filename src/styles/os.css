@@ -149,6 +149,15 @@ body.burst .desk,body.burst .win{animation:jolt .18s steps(2) 1}
 .wp.ready{background-size:cover;background-position:center}
 .wp.ready:hover{border-color:var(--lime)}
 
+/* ============ portal ============ */
+.portal{display:flex;flex-direction:column;gap:6px}
+.portal input{background:var(--bg);border:1px solid var(--line);color:var(--ink);font:16px 'JetBrains Mono',monospace;padding:10px 12px;outline:none;margin-bottom:8px}
+.portal input:focus{border-color:var(--acc)}
+.portal button{background:var(--violet);color:#fff;border:0;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;min-height:44px;cursor:pointer;margin-top:4px}
+.portal button:hover{filter:brightness(1.15)}
+.portal button:disabled{opacity:.6;cursor:wait}
+#w-draft .body{background:#fff}
+
 /* ============ small screens: same desktop, windows fill the screen ============ */
 @media (max-width:760px){
   .desk{background-size:40px 40px}
