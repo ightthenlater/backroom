@@ -1,9 +1,7 @@
 ---
 import OS from '../layouts/OS.astro';
 import Desktop from '../components/Desktop.astro';
-import Phone from '../components/Phone.astro';
 import Window from '../components/Window.astro';
-import Readme from '../components/apps/Readme.astro';
 import Oracle from '../components/apps/Oracle.astro';
 import Terminal from '../components/apps/Terminal.astro';
 import Downloads from '../components/apps/Downloads.astro';
@@ -11,25 +9,11 @@ import { apps } from '../data/apps';
 const games = apps.filter(a => a.kind === 'frame');
 ---
 <OS>
-  <div id="boot" aria-hidden="true"><div>
-    <p>LW.OS 0.9 // descending</p>
-    <p>leaving laterworks.net .... ok</p>
-    <p>stairs ................... 2 flights</p>
-    <p class="err">mounting /visitors ....... you weren't invited.</p>
-    <p>waking oracle ............ it sees you</p>
-    <p>racking the games ........ ok</p>
-    <p>sublevel b2. door open_</p>
-  </div></div>
-
   <Desktop />
-
-  <Readme />
   <Oracle />
-  {games.map(app => <Window app={app} />)}
-  <Downloads />
   <Terminal />
-
-  <Phone />
+  <Downloads />
+  {games.map(app => <Window app={app} />)}
 </OS>
 
 <script>

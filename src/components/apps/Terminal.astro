@@ -2,12 +2,8 @@
 import Window from '../Window.astro';
 import { apps } from '../../data/apps';
 const app = apps.find(a => a.id === 'terminal')!;
-const chips = ['help', 'ls', 'play pitboss', 'play necro', 'neofetch', 'hack', 'matrix', 'ask am i lost?', 'stare', 'clear'];
 ---
 <Window app={app}>
   <div class="tout" id="tout" aria-live="polite"></div>
-  <div class="chips" id="chips" aria-label="Quick commands">
-    {chips.map(c => <button data-cmd={c}>{c.startsWith('ask') ? 'ask' : c}</button>)}
-  </div>
-  <form class="prompt" id="tform"><span id="ps1" aria-hidden="true">lw:~$</span><label for="tin" class="sr">Terminal command</label><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="type help"></form>
+  <form class="prompt" id="tform"><span id="ps1" aria-hidden="true">~$</span><label for="tin" class="sr">Terminal command</label><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></form>
 </Window>

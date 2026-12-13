@@ -23,18 +23,18 @@ export const groups: Group[] = [
     id: 'apps', label: 'Apps',
     items: [
       {
-        id: 'necro', name: 'N.E.C.R.O', file: 'necro.app', kind: 'App · installs', size: '5.8 MB',
-        note: 'Commander duels vs the machine. Installs to your phone home screen, dock or desktop, and plays offline once it has loaded.',
+        id: 'necro', name: 'N.E.C.R.O', file: 'necro.app', kind: 'App', size: '5.8 MB',
+        note: '',
         href: '/necro/?install', action: 'install', status: 'ready',
       },
     ],
   },
   {
-    id: 'audio', label: 'Audio plugins',
+    id: 'audio', label: 'Plugins',
     items: [
       {
         id: 'shellshok', name: 'Shellshok', file: 'Shellshok.vst.zip', kind: 'VST',
-        note: 'Audio plugin. Unzip and drop Shellshok.vst into your plug-ins folder.',
+        note: '',
         href: '/downloads/shellshok/Shellshok.vst.zip', action: 'file', status: 'soon',
       },
     ],
@@ -42,12 +42,12 @@ export const groups: Group[] = [
   {
     id: 'walls', label: 'Wallpapers',
     items: [
-      { id: 'wall-desk-01', name: 'Desktop 01', file: 'lwos-desktop-01.png', kind: 'Desktop · 5K', note: 'Placeholder.', status: 'soon' },
-      { id: 'wall-desk-02', name: 'Desktop 02', file: 'lwos-desktop-02.png', kind: 'Desktop · 5K', note: 'Placeholder.', status: 'soon' },
-      { id: 'wall-desk-03', name: 'Desktop 03', file: 'lwos-desktop-03.png', kind: 'Desktop · 5K', note: 'Placeholder.', status: 'soon' },
-      { id: 'wall-phone-01', name: 'Phone 01', file: 'lwos-phone-01.png', kind: 'Phone', note: 'Placeholder.', status: 'soon' },
-      { id: 'wall-phone-02', name: 'Phone 02', file: 'lwos-phone-02.png', kind: 'Phone', note: 'Placeholder.', status: 'soon' },
-      { id: 'wall-phone-03', name: 'Phone 03', file: 'lwos-phone-03.png', kind: 'Phone', note: 'Placeholder.', status: 'soon' },
+      { id: 'wall-desk-01', name: 'Desktop 01', file: 'lwos-desktop-01.png', kind: 'Desktop', note: '', status: 'soon' },
+      { id: 'wall-desk-02', name: 'Desktop 02', file: 'lwos-desktop-02.png', kind: 'Desktop', note: '', status: 'soon' },
+      { id: 'wall-desk-03', name: 'Desktop 03', file: 'lwos-desktop-03.png', kind: 'Desktop', note: '', status: 'soon' },
+      { id: 'wall-phone-01', name: 'Phone 01', file: 'lwos-phone-01.png', kind: 'Phone', note: '', status: 'soon' },
+      { id: 'wall-phone-02', name: 'Phone 02', file: 'lwos-phone-02.png', kind: 'Phone', note: '', status: 'soon' },
+      { id: 'wall-phone-03', name: 'Phone 03', file: 'lwos-phone-03.png', kind: 'Phone', note: '', status: 'soon' },
     ],
   },
 ];

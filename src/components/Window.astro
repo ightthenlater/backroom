@@ -1,30 +1,23 @@
 ---
 import type { App } from '../data/apps';
-interface Props { app: App; foot?: [string, string] }
-const { app, foot } = Astro.props;
+interface Props { app: App }
+const { app } = Astro.props;
 const frame = app.kind === 'frame';
 ---
 <section
   class:list={['win', { frame }]}
   id={`w-${app.id}`}
-  data-x={app.x}
-  data-y={app.y}
   data-src={frame ? app.src : undefined}
   style={app.width ? `--w:${app.width}` : undefined}
   role="dialog"
   aria-labelledby={`t-${app.id}`}
 >
   <div class="bar">
-    <button class="back" data-close aria-label="Back">‹</button>
     <h2 id={`t-${app.id}`}>{app.title}</h2>
-    {app.popout && <a class="pop-out" href={app.popout} target="_blank" rel="noopener" aria-label={`Open ${app.name} full page`} title="Open full page">↗</a>}
-    <button data-min aria-label="Minimize">–</button>
+    {app.popout && <a class="pop-out" href={app.popout} target="_blank" rel="noopener" aria-label={`Open ${app.name} full page`}>↗</a>}
     <button data-close aria-label="Close">×</button>
   </div>
   <div class="body">
-    {frame
-      ? <div class="fboot" aria-hidden="true"><span>mounting /games/{app.id} <b>.....</b></span></div>
-      : <slot />}
+    {frame ? <div class="fboot" aria-hidden="true">loading</div> : <slot />}
   </div>
-  {foot && <div class="foot"><span>{foot[0]}</span><span>{foot[1]}</span></div>}
 </section>

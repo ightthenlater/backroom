@@ -4,17 +4,13 @@ import { apps } from '../../data/apps';
 const app = apps.find(a => a.id === 'oracle')!;
 ---
 <Window app={app}>
-  <div class="o-brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#000" stroke="#5200ff" stroke-width="1.5"/><path d="M12 6.5 17 15.5H7z" fill="#5200ff"/><circle cx="12" cy="12" r="1.6" fill="#c2fe0c"/></svg><b>ORACLE<span>.SYS</span></b><em>v8.0 · b2<br>divination module</em></div>
   <div class="orb" id="box">
-    <svg class="o-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="oc" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs><circle class="tk" cx="100" cy="100" r="82"/><text><textPath href="#oc">ORACLE.SYS ✶ SUBLEVEL B2 ✶ ASK AGAIN LATER ✶ IT LISTENS FOR CODES ✶ SIGNS POINT TO YES ✶ </textPath></text></svg>
-    <span class="o-corner" style="top:8px;left:10px">FIG. 08</span>
-    <span class="o-corner" style="top:8px;right:10px">LIVE ●</span>
+    <svg class="o-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="oc" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs><circle class="tk" cx="100" cy="100" r="82"/><text><textPath href="#oc">ORACLE ✶ ASK AGAIN LATER ✶ SIGNS POINT TO YES ✶ REPLY HAZY ✶ </textPath></text></svg>
     <span class="o-shadow" aria-hidden="true"></span>
     <div class="o-shake"><div class="o-float">
       <button class="sphere" id="ball" aria-label="Shake the 8-ball"><span class="o-dith" aria-hidden="true"></span><span class="o-port"><span class="o-bub" aria-hidden="true"><b></b><b></b><b></b></span><span class="o-die"><i></i><span id="ans" aria-live="polite">ASK AGAIN<br>LATER</span></span></span><span class="o-back" aria-hidden="true"><span class="eye t"><i></i></span><span class="eye b"><i></i></span></span><span class="o-spec" aria-hidden="true"></span></button>
     </div></div>
   </div>
-  <div class="o-read"><span aria-hidden="true">Signal <b>▮▯▯▯</b></span><span id="ocount" aria-hidden="true">— outcomes</span><button type="button" id="turn" class="o-turn">Turn it ⟳</button></div>
-  <form class="askf" id="askf"><span aria-hidden="true">&gt;</span><label for="q" class="sr">Ask the ball</label><input id="q" placeholder="am i allowed down here?" autocomplete="off"><button type="submit">ASK</button></form>
-  <p class="hint" id="hint">Tap the ball. On a phone, shake it.</p>
+  <form class="askf" id="askf"><span aria-hidden="true">&gt;</span><label for="q" class="sr">Ask the oracle</label><input id="q" placeholder="ask a question" autocomplete="off"><button type="submit">ASK</button></form>
+  <p class="hint" id="hint"></p>
 </Window>
