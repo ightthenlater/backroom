@@ -24,6 +24,7 @@ npm run build    # outputs to dist/
 | `src/scripts/os.ts` | Window manager. Same on every screen size; under 760px wide, windows fill the screen. |
 | `src/scripts/oracle.ts` | The 8-ball and the **secret codes** |
 | `src/scripts/terminal.ts` | The terminal |
+| `src/scripts/backdrop.ts`, `src/scripts/posters/` | The 3D background posters |
 | `src/styles/os.css` | All styles |
 | `public/pitboss/` | PIT BOSS, unchanged from `laterworks/pitbeef.html` |
 | `public/necro/` | N.E.C.R.O, unchanged from `laterworks/necro/`. It's an installable web app (scope `/necro/`). |
@@ -45,6 +46,15 @@ Beating `hack` in the terminal unlocks `cat .secrets`, which lists them.
 1. Put it at `public/<id>/index.html`.
 2. Add it to `src/data/apps.ts` with `kind: 'frame'`, `hidden: true`, `src: '/<id>/'`.
 3. Give it a code in `secrets` in `src/scripts/oracle.ts`.
+
+## Background posters
+
+The desktop background is one of two laterworks posters in 3D, and each visit shows the other one. Type `bg` in the terminal to swap on the spot.
+
+- **SCATTER** (`src/scripts/posters/scatter.ts`): "laterworks" pulled apart. The letters fly in, drift, and tilt toward the pointer.
+- **COMPLIANCE** (`src/scripts/posters/compliance.ts`): 56 oracles turning their eyes in unison, toward the pointer or through a slow routine, while the orange one keeps facing you.
+
+Both follow day and night: ink on paper by day, the brand's dark versions at night. `src/scripts/backdrop.ts` holds the shared 3D stage.
 
 ## Client portal
 
