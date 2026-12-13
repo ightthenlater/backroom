@@ -1,0 +1,63 @@
+---
+import { apps, svg } from '../data/apps';
+const by = Object.fromEntries(apps.map(a => [a.id, a]));
+---
+<div class="phone" id="phone">
+  <div class="status">
+    <span class="os"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--violet)" stroke-width="1.5"/><path d="M8 4.5 11 10H5z" fill="var(--violet)"/></svg>LW.OS</span>
+    <span class="tk" aria-hidden="true"><span>sublevel b2 // signal weak // oracle awake // you weren't supposed to find this //</span></span>
+    <span class="r"><span aria-hidden="true">B2</span><b aria-hidden="true">▮▯▯▯</b></span>
+  </div>
+
+  <div class="m-top">
+    <div class="m-clock" id="mclock" aria-hidden="true">00<i>:</i>00</div>
+    <div class="m-date"><span id="mdate">— · Modesto</span><br>lw@backroom<b>Door open</b></div>
+  </div>
+
+  <div class="m-head">
+    <h1 class="serif gl m-h1" data-text="The&#10;backroom.">The<br><span class="it acc">backroom.</span></h1>
+    <p>You found the room behind the room. Games, the oracle, and things to take home.</p>
+  </div>
+
+  <nav class="tiles" aria-label="Apps">
+    <button class="tile w2 t-oracle" style="--d:0" data-open="oracle">
+      <span class="t-top"><span><b>00</b> · oracle.sys</span><i></i></span>
+      <span class="say" data-say>ASK AGAIN LATER</span>
+      <span class="t-meta">tap to ask · shake your phone</span>
+    </button>
+    <button class="tile t-game" style="--d:1" data-open="pitboss">
+      <span class="t-top"><span><b>01</b></span><i></i></span>
+      <span class="t-g" set:html={svg(by.pitboss.icon, 26)} />
+      <span class="t-name">PIT<br>BOSS</span><span class="t-meta">{by.pitboss.meta}</span>
+    </button>
+    <button class="tile t-game" style="--d:2" data-open="necro">
+      <span class="t-top"><span><b>02</b></span><i></i></span>
+      <span class="t-g" set:html={svg(by.necro.icon, 26)} />
+      <span class="t-name">NECRO°</span><span class="t-meta">commander duels</span>
+    </button>
+    <button class="tile t-dl" style="--d:3" data-open="downloads">
+      <span class="t-top"><span><b>03</b></span><i></i></span>
+      <span class="t-g" set:html={svg(by.downloads.icon, 26)} />
+      <span class="t-name">Downloads</span><span class="t-meta">{by.downloads.meta}</span>
+    </button>
+    <button class="tile" style="--d:4" data-open="readme">
+      <span class="t-top"><span><b>04</b></span><i></i></span>
+      <span class="t-g" set:html={svg(by.readme.icon, 26)} />
+      <span class="t-name">Readme</span><span class="t-meta">house rules</span>
+    </button>
+    <button class="tile w2 t-term" style="--d:5" data-open="terminal">
+      <span class="t-top"><span><b>05</b> · Terminal · lwsh</span><i></i></span>
+      <pre id="tpeek" aria-hidden="true"><b>lw:~$</b> help</pre>
+      <span class="t-name" style="font-size:24px;color:#fff">Terminal</span><span class="t-meta">{by.terminal.meta}</span>
+    </button>
+  </nav>
+
+  <div class="m-set"><span class="lbl">Display</span><span class="ctl"><button class="md" type="button">LIGHT</button></span></div>
+  <p class="m-foot lbl">LW.OS · sublevel b2 · <a href="https://laterworks.net">back upstairs ↑</a></p>
+
+  <div class="task" role="toolbar" aria-label="Taskbar">
+    <button class="home" id="homebtn" aria-label="Home: close apps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5 16 15H8z" fill="currentColor"/></svg></button>
+    <div class="runs" id="runs" aria-label="Recent apps"></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#000" stroke="#5200ff" stroke-width="1.5"/><path d="M12 6.5 17 15.5H7z" fill="#5200ff"/></svg><div><b id="toastT">LW.OS</b><p id="toastM">ready</p></div></div>
+</div>

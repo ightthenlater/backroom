@@ -1,0 +1,35 @@
+---
+import { apps, svg } from '../data/apps';
+const games = new Set(apps.filter(a => a.kind === 'frame').map(a => a.id));
+const docked = apps.filter(a => a.dock !== false);
+---
+<div class="desk" id="desk">
+  <div class="menu" role="banner">
+    <span class="os"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5 11 10H5z" fill="currentColor"/></svg>LW.OS <em>// backroom</em></span>
+    <nav class="apps" aria-label="Apps">
+      {apps.map(a => <button data-open={a.id}>{a.name}</button>)}
+    </nav>
+    <div class="ctl" role="group" aria-label="Display"><button class="md" type="button">LIGHT</button></div>
+    <span class="clock" data-clock>--:--:--</span>
+  </div>
+
+  <div class="wall" id="wall">
+    <div class="icons">
+      {apps.map(a => (
+        <button class:list={['ico', { game: games.has(a.id) }]} data-open={a.id}>
+          <span class="g" set:html={svg(a.icon)} />{a.name}
+        </button>
+      ))}
+    </div>
+    <div class="stamp" aria-hidden="true"><b>the backroom.</b>LW.OS 0.9 · sublevel b2<br>you weren't supposed to find this</div>
+  </div>
+
+  <div class="dock" id="dock" role="toolbar" aria-label="Dock">
+    {docked.map((a, i) => (
+      <Fragment>
+        {i > 0 && games.has(a.id) !== games.has(docked[i - 1].id) && <span class="sep" aria-hidden="true" />}
+        <button data-open={a.id} aria-label={a.name}><Fragment set:html={svg(a.icon, 20)} /><span>{a.name}</span></button>
+      </Fragment>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,62 @@
+---
+import Window from '../Window.astro';
+import { apps, svg } from '../../data/apps';
+import { groups } from '../../data/downloads';
+const app = apps.find(a => a.id === 'downloads')!;
+const icon = {
+  apps: '<rect x="5" y="3" width="14" height="18"/><path d="M9 16V8l6 8V8"/>',
+  audio: '<path d="M4 14v-4M8 17V7M12 20V4M16 16V8M20 13v-2"/>',
+};
+const walls = groups.find(g => g.id === 'walls')!;
+const lists = groups.filter(g => g.id !== 'walls');
+const count = groups.flatMap(g => g.items).filter(i => i.status === 'ready').length;
+---
+<Window app={app} foot={['/backroom/dl', `${count} ready`]}>
+  <div class="dl-head">
+    <h3>Take something<br>home.</h3>
+    <span class="lbl">free · no account</span>
+  </div>
+
+  {lists.map(g => (
+    <div class="dl-group">
+      <div class="lbl"><span>{g.label}</span><span>{g.items.length}</span></div>
+      <div class="dl-list">
+        {g.items.map(it => (
+          <div class:list={['dl-item', it.status]}>
+            <span class="g" set:html={svg(icon[g.id as keyof typeof icon] ?? icon.apps, 20)} />
+            <div>
+              <b>{it.name} <small style="display:inline">· {it.file}</small></b>
+              <small>{it.kind}{it.size ? ` · ${it.size}` : ''}</small>
+              <p>{it.note}</p>
+            </div>
+            {it.status === 'ready'
+              ? (it.action === 'install'
+                  ? <a class="get" href={it.href} target="_blank" rel="noopener" data-install={it.id}>Install ↓</a>
+                  : <a class="get" href={it.href} download>Download ↓</a>)
+              : <span class="lock">▯ uploading soon</span>}
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+
+  <div class="dl-group">
+    <div class="lbl"><span>{walls.label}</span><span>{walls.items.some(w => w.status === 'ready') ? 'tap to save' : 'coming soon'}</span></div>
+    <div class="walls">
+      {walls.items.filter(w => w.id.includes('desk')).map(w => (
+        w.status === 'ready' && w.href
+          ? <a class="wp desk-w ready" href={w.href} download style={`background-image:url(${w.href})`}><i>↓</i><b>{w.name}</b>{w.kind}</a>
+          : <div class="wp desk-w"><i>▯</i><b>{w.name}</b>{w.kind}</div>
+      ))}
+      <div class="phones">
+        {walls.items.filter(w => w.id.includes('phone')).map(w => (
+          w.status === 'ready' && w.href
+            ? <a class="wp phone-w ready" href={w.href} download style={`background-image:url(${w.href})`}><i>↓</i><b>{w.name}</b></a>
+            : <div class="wp phone-w"><i>▯</i><b>{w.name}</b></div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <p class="dl-note">Install opens N.E.C.R.O on its own page and asks your browser to add it. On iPhone it shows the Share → Add to Home Screen steps.</p>
+</Window>

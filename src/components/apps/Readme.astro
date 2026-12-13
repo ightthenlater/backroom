@@ -1,0 +1,22 @@
+---
+import Window from '../Window.astro';
+import { apps } from '../../data/apps';
+const app = apps.find(a => a.id === 'readme')!;
+---
+<Window app={app} foot={['sublevel b2', 'drag me']}>
+  <div class="kv lbl"><span>Unit <b>LW-B2</b></span><span>Access <b>granted</b></span><span>Visitors <b>few</b></span></div>
+  <h1 class="serif gl" data-text="The&#10;backroom.">The<br><span class="it acc">backroom.</span></h1>
+  <p class="lede">The oracle let you in. <em class="it">Don't tell everyone.</em></p>
+  <ol class="rules">
+    <li><b>01</b><span><strong>Play.</strong> PIT BOSS and N.E.C.R.O are on the desktop. More cabinets show up down here when they're ready.</span></li>
+    <li><b>02</b><span><strong>Ask.</strong> The oracle still answers. It also listens for codes.</span></li>
+    <li><b>03</b><span><strong>Take something.</strong> Downloads has apps, a plugin and wallpapers.</span></li>
+    <li><b>04</b><span><strong>Poke around.</strong> The terminal knows more than it says. Start with <code>help</code>.</span></li>
+  </ol>
+  <div class="row">
+    <button class="btn go" data-open="pitboss">▶ Get in the pit</button>
+    <button class="btn" data-open="necro">N.E.C.R.O</button>
+    <button class="btn" data-open="downloads">Downloads</button>
+    <button class="btn" data-open="terminal">&gt;_ Terminal</button>
+  </div>
+</Window>
