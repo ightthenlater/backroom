@@ -17,28 +17,28 @@ export type App = {
 
 export const apps: App[] = [
   {
-    id: 'oracle', name: 'Oracle', title: 'oracle', kind: 'native', width: '380px',
-    icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5 16 15H8z"/>',
+    id: 'oracle', name: 'Oracle', title: 'lw-os // oracle', kind: 'native', width: '380px',
+    icon: '<circle cx="12" cy="12" r="9.5" fill="#F8F9FC" stroke="none"/><circle cx="14.6" cy="13.2" r="4.9" fill="#1C1E23" stroke="none"/><path d="M12.2 11.4h5l-2.5 4.5z" fill="#5200FF" stroke="none"/>',
   },
   {
-    id: 'terminal', name: 'Terminal', title: 'terminal', kind: 'native', width: '660px',
+    id: 'terminal', name: 'Terminal', title: 'lw-os // terminal', kind: 'native', width: '660px',
     icon: '<path d="M4 6l6 6-6 6M12 18h8"/>',
   },
   {
-    id: 'downloads', name: 'Downloads', title: 'downloads', kind: 'native', width: '560px',
+    id: 'downloads', name: 'Downloads', title: 'lw-os // downloads', kind: 'native', width: '560px',
     icon: '<path d="M12 3v12M7 10l5 5 5-5M4 19h16"/>',
   },
   {
-    id: 'portal', name: 'Portal', title: 'client portal', kind: 'native', width: '360px',
+    id: 'portal', name: 'Portal', title: 'lw-os // portal', kind: 'native', width: '360px',
     icon: '<rect x="5" y="10" width="14" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
   },
   {
-    id: 'pitboss', name: 'Pit Boss', title: 'pit boss', kind: 'frame', hidden: true,
+    id: 'pitboss', name: 'Pit Boss', title: 'lw-os // games // pit boss', kind: 'frame', hidden: true,
     src: '/pitboss/', popout: '/pitboss/', width: 'min(1180px, calc(100vw - 48px))',
     icon: '',
   },
   {
-    id: 'necro', name: 'N.E.C.R.O', title: 'n.e.c.r.o', kind: 'frame', hidden: true,
+    id: 'necro', name: 'N.E.C.R.O', title: 'lw-os // games // n.e.c.r.o', kind: 'frame', hidden: true,
     src: '/necro/?embed', popout: '/necro/', width: 'min(1320px, calc(100vw - 48px))',
     icon: '',
   },

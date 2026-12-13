@@ -89,8 +89,8 @@ if (tout && tin && ps1) {
 
   const run = (raw: string) => {
     const line = raw.trim();
-    if (hacking) { print('<span class="l">&gt;</span> ' + esc(line)); if (/^(quit|exit)$/i.test(line)) { hacking = false; setPS(); return; } if (line) guess(line); return; }
-    print('<span class="l">' + esc(ps1.textContent) + '</span> ' + esc(line)); if (!line) return;
+    if (hacking) { print('<span class="w">&gt;</span> ' + esc(line)); if (/^(quit|exit)$/i.test(line)) { hacking = false; setPS(); return; } if (line) guess(line); return; }
+    print('<span class="w">' + esc(ps1.textContent) + '</span> ' + esc(line)); if (!line) return;
     hist.push(line); hi = hist.length;
     const [c, ...args] = line.split(/\s+/), k = c.toLowerCase();
     if (k === 'ask') {
@@ -105,11 +105,11 @@ if (tout && tin && ps1) {
   };
 
   $('#tform')!.addEventListener('submit', e => { e.preventDefault(); const v = tin.value; tin.value = ''; run(v); });
-  tout.addEventListener('click', e => { const w = (e.target as HTMLElement).closest<HTMLElement>('[data-word]'); if (w && hacking && !w.classList.contains('dud')) { print('<span class="l">&gt;</span> ' + w.dataset.word); guess(w.dataset.word!); } });
+  tout.addEventListener('click', e => { const w = (e.target as HTMLElement).closest<HTMLElement>('[data-word]'); if (w && hacking && !w.classList.contains('dud')) { print('<span class="w">&gt;</span> ' + w.dataset.word); guess(w.dataset.word!); } });
   tin.addEventListener('keydown', e => {
     if (e.key === 'ArrowUp' && !hacking && hi > 0) { hi--; tin.value = hist[hi]; e.preventDefault(); }
     else if (e.key === 'ArrowDown' && !hacking) { hi = Math.min(hist.length, hi + 1); tin.value = hist[hi] || ''; e.preventDefault(); }
-    else if (e.key === 'c' && e.ctrlKey) { e.preventDefault(); if (hacking) run('quit'); else { print('<span class="l">' + esc(ps1.textContent) + '</span> ' + esc(tin.value) + '^C'); tin.value = ''; } }
+    else if (e.key === 'c' && e.ctrlKey) { e.preventDefault(); if (hacking) run('quit'); else { print('<span class="w">' + esc(ps1.textContent) + '</span> ' + esc(tin.value) + '^C'); tin.value = ''; } }
     else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); tout.innerHTML = ''; }
     else if (e.key === 'Tab') {
       e.preventDefault();

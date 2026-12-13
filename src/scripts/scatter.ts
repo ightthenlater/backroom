@@ -1,7 +1,7 @@
 /* Background: the SCATTER poster's letters as 3D type. "laterworks", pulled apart.
    Letters fly in on load ("parts arrive out of order"), then drift. The scene tilts toward the pointer.
    three.js loads after the desktop is up, so the icons never wait for it. */
-import fontData from '../data/inter-bold-laterworks.json';
+import fontData from '../data/geist-bold-laterworks.json';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#scatter');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,13 +32,16 @@ if (canvas) (async () => {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a0b3d, 1.3));
-  const key = new THREE.DirectionalLight(0xffffff, 3.4); key.position.set(-6, 8, 10); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x6a2bff, 5); rim.position.set(7, -2, -6); scene.add(rim);
-  const fill = new THREE.DirectionalLight(0xc2fe0c, 0.35); fill.position.set(-8, -6, 3); scene.add(fill);
+  /* flat, graphic lighting: mostly even light so the letters read as solid colour, one key for form */
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3a3a, 2.2));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-6, 8, 10); scene.add(key);
+  const back = new THREE.DirectionalLight(0xffffff, 0.8); back.position.set(6, -4, -8); scene.add(back);
 
   const font = new Font(fontData as any);
-  const mat = new THREE.MeshStandardMaterial({ color: 0x2c2d33, roughness: 0.38, metalness: 0.12 });
+  /* brand colours: paper plastic, with the e in violet */
+  const plastic = (c: number) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75, metalness: 0 });
+  const mats: Record<number, any> = { 3: plastic(0x5200ff) };
+  const base = plastic(0xf8f9fc);
   const group = new THREE.Group(); scene.add(group);
 
   const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -47,7 +50,7 @@ if (canvas) (async () => {
     const size = em / U;
     const geo = new TextGeometry(ch, { font, size, depth: size * 0.22, curveSegments: 10, bevelEnabled: true, bevelThickness: size * 0.025, bevelSize: size * 0.018, bevelSegments: 4 });
     geo.center();
-    const m = new THREE.Mesh(geo, mat); group.add(m);
+    const m = new THREE.Mesh(geo, mats[i] ?? base); group.add(m);
     const home = { x: (x - CX) / U, y: -(y - CY) / U, z: (rnd(i) - 0.5) * 2.2, rz: -deg * Math.PI / 180 };
     const from = { x: home.x * 2.6 + (rnd(i + 9) - 0.5) * 8, y: home.y * 2.2 + (rnd(i + 19) - 0.5) * 8, z: -40 - rnd(i + 29) * 30, rx: (rnd(i + 39) - 0.5) * 6, ry: (rnd(i + 49) - 0.5) * 6, rz: home.rz + (rnd(i + 59) - 0.5) * 4 };
     return { m, home, from, ph: rnd(i + 69) * Math.PI * 2, delay: rnd(i + 79) * 0.9 };

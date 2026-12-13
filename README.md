@@ -1,6 +1,6 @@
-# The Backroom (LW.OS)
+# The back room (LW-OS)
 
-The Later Works easter egg: a hidden desktop with the oracle, a terminal, downloads, and games that only open from secret codes. It's separate from the main laterworks.net site on purpose. You get in by clicking the oracle on the laterworks.net homepage.
+The laterworks easter egg: a hidden desktop with the oracle, a terminal, downloads, and games that only open from secret codes. It's separate from the main laterworks.net site on purpose. You get in by clicking the oracle on the laterworks.net homepage.
 
 Built with [Astro](https://astro.build). It's a static site, so no server is needed.
 

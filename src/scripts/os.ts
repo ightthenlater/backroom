@@ -78,6 +78,10 @@ $$('.win .bar').forEach(bar => {
   });
 });
 
+/* desktop clock (Doto readout, Modesto time) */
+const tick = () => { const t = new Date().toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour12: false, hour: '2-digit', minute: '2-digit' }); $$('[data-clock]').forEach(c => c.textContent = t); };
+tick(); setInterval(tick, 10000);
+
 export function start() {
   small.addEventListener('change', () => $$('.win').forEach(w => { delete w.dataset.placed; w.style.left = w.style.top = ''; if (w.classList.contains('open') && !small.matches) place(w); }));
 }
