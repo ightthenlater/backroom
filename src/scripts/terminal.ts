@@ -2,6 +2,7 @@
 import { $, reduce, small, wins, open, close, onOpen, setTheme, burst } from './os';
 import { answers, roll, flip, secretFor, secrets } from './oracle';
 import { groups } from '../data/downloads';
+import { sfx, setMuted } from './sfx';
 
 const tout = $('#tout'), tin = $<HTMLInputElement>('#tin'), ps1 = $('#ps1');
 if (tout && tin && ps1) {
@@ -58,7 +59,7 @@ if (tout && tin && ps1) {
     if (ctx.tries <= 0) { hacking = false; setPS(); print('locked. password was ' + ctx.pw, 'e'); }
   };
 
-  const MAN: Record<string, string> = { help: 'list commands', ls: 'list files', cd: 'change directory', cat: 'print a file', pwd: 'print working directory', ask: 'ask the oracle a question', fortune: 'one answer from the oracle', stare: 'turn the oracle around', hack: 'break the password', matrix: 'rain', glitch: 'signal burst', light: 'light display', dark: 'dark display', history: 'command history', date: 'date and time', echo: 'print text', clear: 'clear the screen', exit: 'close the terminal', man: 'man <command>' };
+  const MAN: Record<string, string> = { help: 'list commands', ls: 'list files', cd: 'change directory', cat: 'print a file', pwd: 'print working directory', ask: 'ask the oracle a question', fortune: 'one answer from the oracle', stare: 'turn the oracle around', hack: 'break the password', matrix: 'rain', glitch: 'signal burst', light: 'light display', dark: 'dark display', history: 'command history', date: 'date and time', echo: 'print text', clear: 'clear the screen', exit: 'close the terminal', man: 'man <command>', mute: 'turn menu sounds off', unmute: 'turn menu sounds on' };
   const cmds: Record<string, (args: string[]) => unknown> = {
     help: () => print(Object.keys(MAN).join('  ')),
     man: args => { const c = (args[0] || '').toLowerCase(); print(MAN[c] ? c + ': ' + MAN[c] : 'usage: man <command>', MAN[c] ? '' : 'd'); },
@@ -85,6 +86,8 @@ if (tout && tin && ps1) {
     echo: args => print(esc(args.join(' '))),
     clear: () => { tout.innerHTML = ''; },
     exit: () => close(wins.terminal),
+    mute: () => { setMuted(true); print('sound off', 'd'); },
+    unmute: () => { setMuted(false); sfx.move(); print('sound on', 'd'); },
   };
 
   const run = (raw: string) => {
@@ -101,7 +104,7 @@ if (tout && tin && ps1) {
     if (cmds[k]) { cmds[k](args); return; }
     const s = secretFor(line);
     if (s) { setTimeout(s.go, 300); return; }
-    print(esc(c) + ': command not found', 'e');
+    sfx.deny(); print(esc(c) + ': command not found', 'e');
   };
 
   $('#tform')!.addEventListener('submit', e => { e.preventDefault(); const v = tin.value; tin.value = ''; run(v); });
