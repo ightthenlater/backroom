@@ -3,6 +3,7 @@ import { apps, svg } from '../data/apps';
 const icons = apps.filter(a => !a.hidden);
 ---
 <main class="desk">
+  <canvas id="scatter" aria-hidden="true"></canvas>
   <nav class="icons" aria-label="Apps">
     {icons.map(a => (
       <button class="ico" data-open={a.id}>
