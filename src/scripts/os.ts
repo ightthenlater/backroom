@@ -1,5 +1,3 @@
-import { sfx } from './sfx';
-
 /* Window manager. Same behaviour on every screen size; on small screens windows fill the screen. */
 
 export const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector(s) as T | null;
@@ -50,13 +48,11 @@ export function open(id: string) {
   w.classList.add('open');
   if (!small.matches) place(w);
   focus(w);
-  if (!was) sfx.open();
   if (!was && !reduce) { w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); }
   document.body.classList.toggle('app-open', small.matches);
   hooks.forEach(h => h(id));
 }
 export function close(w: HTMLElement) {
-  if (w.classList.contains('open')) sfx.close();
   w.classList.remove('open', 'focus');
   if (!$$('.win.open').length) document.body.classList.remove('app-open');
 }
@@ -82,24 +78,6 @@ $$('.win .bar').forEach(bar => {
   });
 });
 
-/* menu: arrow keys move between the desktop icons, Enter opens. Hover moves the selection too. */
-const icons = $$<HTMLButtonElement>('.icons .ico');
-let sel = -1;
-const select = (i: number, sound = true) => {
-  if (i === sel || !icons[i]) return;
-  icons.forEach((b, j) => b.classList.toggle('sel', j === i)); sel = i;
-  if (sound) sfx.move();
-};
-icons.forEach((b, i) => { b.addEventListener('pointerenter', () => select(i)); b.addEventListener('focus', () => select(i)); });
-addEventListener('keydown', e => {
-  if ($$('.win.open').length || (e.target as HTMLElement).closest('input,textarea')) return;
-  const cols = Math.max(1, Math.round(($('.icons')!.clientWidth + 8) / (icons[0].offsetWidth + 8)));
-  const step: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols };
-  if (e.key in step) { e.preventDefault(); select(sel < 0 ? 0 : Math.max(0, Math.min(icons.length - 1, sel + step[e.key]))); icons[sel].focus({ preventScroll: true }); }
-  else if ((e.key === 'Enter' || e.key === ' ') && sel >= 0 && document.activeElement !== icons[sel]) { e.preventDefault(); icons[sel].click(); }
-});
-
 export function start() {
-  select(0, false);
   small.addEventListener('change', () => $$('.win').forEach(w => { delete w.dataset.placed; w.style.left = w.style.top = ''; if (w.classList.contains('open') && !small.matches) place(w); }));
 }

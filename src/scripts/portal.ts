@@ -2,7 +2,6 @@
    Drafts are encrypted by scripts/portal.mjs; this decrypts one in the browser.
    The name and code rules below must match scripts/portal.mjs. */
 import { $ } from './os';
-import { sfx } from './sfx';
 
 const normName = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const normCode = (s: string) => s.toLowerCase().replace(/\s+/g, '');
@@ -37,7 +36,7 @@ if (form) {
     go.disabled = true; msg.textContent = 'Checking…';
     try {
       const d = await unlock(name.value, code.value);
-      if (!d) { sfx.deny(); msg.textContent = 'That name and passcode don\'t match.'; return; }
+      if (!d) { msg.textContent = 'That name and passcode don\'t match.'; return; }
       msg.textContent = 'Opening…';
       show(d, code.value); code.value = '';
     } catch {
