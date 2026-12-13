@@ -58,7 +58,7 @@ if (tout && tin && ps1) {
     if (ctx.tries <= 0) { hacking = false; setPS(); print('locked. password was ' + ctx.pw, 'e'); }
   };
 
-  const MAN: Record<string, string> = { help: 'list commands', ls: 'list files', cd: 'change directory', cat: 'print a file', pwd: 'print working directory', ask: 'ask the oracle a question', fortune: 'one answer from the oracle', stare: 'turn the oracle around', hack: 'break the password', matrix: 'rain', glitch: 'signal burst', light: 'light display', dark: 'dark display', history: 'command history', date: 'date and time', echo: 'print text', clear: 'clear the screen', exit: 'close the terminal', man: 'man <command>' };
+  const MAN: Record<string, string> = { help: 'list commands', ls: 'list files', cd: 'change directory', cat: 'print a file', pwd: 'print working directory', ask: 'ask the oracle a question', fortune: 'one answer from the oracle', stare: 'turn the oracle around', hack: 'break the password', matrix: 'rain', glitch: 'signal burst', light: 'light display', dark: 'dark display', auto: 'light by day, dark by night', history: 'command history', date: 'date and time', echo: 'print text', clear: 'clear the screen', exit: 'close the terminal', man: 'man <command>' };
   const cmds: Record<string, (args: string[]) => unknown> = {
     help: () => print(Object.keys(MAN).join('  ')),
     man: args => { const c = (args[0] || '').toLowerCase(); print(MAN[c] ? c + ': ' + MAN[c] : 'usage: man <command>', MAN[c] ? '' : 'd'); },
@@ -79,7 +79,9 @@ if (tout && tin && ps1) {
     stare: () => { open('oracle'); setTimeout(() => flip(6000), 300); },
     hack, matrix,
     glitch: () => burst(),
-    light: () => setTheme('light'), dark: () => setTheme('dark'),
+    light: () => { setTheme('light'); print('display: light (pinned). type auto to follow the time of day', 'd'); },
+    dark: () => { setTheme('dark'); print('display: dark (pinned). type auto to follow the time of day', 'd'); },
+    auto: () => { setTheme('auto'); print('display: follows the time of day (light 7am–5pm)', 'd'); },
     history: () => print(hist.map((h, i) => String(i + 1).padStart(3) + '  ' + esc(h)).join('\n')),
     date: () => print(new Date().toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'medium' })),
     echo: args => print(esc(args.join(' '))),

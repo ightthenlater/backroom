@@ -1,6 +1,6 @@
 :root{--paper:#F8F9FC;--inkc:#1C1E23;--violet:#5200FF;--orange:#EB5929;--lime:#CEFD51;
-  --bg:#1C1E23;--panel:#202328;--bar:#262930;--ink:#F8F9FC;--sub:#9EA1AA;--line:rgba(248,249,252,.14);--acc:#F8F9FC;--hi:#CEFD51;--shadow:0 24px 60px rgba(0,0,0,.45)}
-[data-theme=light]{--bg:#F8F9FC;--panel:#fff;--bar:#EEF0F4;--ink:#1C1E23;--sub:#5d6068;--line:rgba(28,30,35,.14);--acc:#5200FF;--hi:#5200FF;--shadow:0 24px 60px rgba(28,30,35,.14)}
+  --bg:#1C1E23;--panel:#202328;--bar:#262930;--ink:#F8F9FC;--sub:#9EA1AA;--line:rgba(var(--fx),.14);--acc:#F8F9FC;--fx:248,249,252;--hi:#CEFD51;--shadow:0 24px 60px rgba(0,0,0,.45)}
+[data-theme=light]{--bg:#F8F9FC;--panel:#FFFFFF;--bar:#EEF0F4;--ink:#1C1E23;--sub:#5D6068;--line:rgba(28,30,35,.14);--acc:#1C1E23;--fx:28,30,35;--shadow:0 20px 50px rgba(28,30,35,.12)}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 html{color-scheme:dark}html[data-theme=light]{color-scheme:light}
@@ -28,7 +28,7 @@ body.burst .desk,body.burst .win{animation:jolt .18s steps(2) 1}
 /* ============ windows ============ */
 .win{position:fixed;z-index:10;display:none;flex-direction:column;width:var(--w,560px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
 .win.open{display:flex}
-.win.focus{border-color:rgba(248,249,252,.4)}
+.win.focus{border-color:rgba(var(--fx),.4)}
 .win.pop{animation:cut .28s steps(1,end)}
 @keyframes cut{0%{opacity:0}15%{opacity:1;clip-path:inset(0 0 72% 0);transform:translateX(-8px)}35%{clip-path:inset(18% 0 34% 0);transform:translateX(6px)}55%{clip-path:inset(0 0 12% 0);transform:translateX(-3px)}75%{clip-path:inset(0);transform:translateX(2px)}100%{clip-path:inset(0);transform:none}}
 .bar{display:flex;align-items:center;gap:10px;height:32px;padding:0 6px 0 12px;background:var(--bar);border-bottom:1px solid var(--line);cursor:grab;user-select:none;touch-action:none;flex:none}
@@ -120,27 +120,29 @@ body.burst .desk,body.burst .win{animation:jolt .18s steps(2) 1}
 
 
 /* ============ desktop ============ */
-.desk{position:fixed;inset:0;padding:clamp(28px,5vw,56px);display:flex;flex-direction:column;gap:clamp(28px,5vh,48px);overflow:hidden;background:linear-gradient(rgba(248,249,252,.06) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(248,249,252,.06) 1px,transparent 1px) 0 0/24px 24px,var(--bg)}
+.desk{transition:background-color .8s;position:fixed;inset:0;padding:clamp(28px,5vw,56px);display:flex;flex-direction:column;gap:clamp(28px,5vh,48px);overflow:hidden;background:linear-gradient(rgba(var(--fx),.06) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(var(--fx),.06) 1px,transparent 1px) 0 0/24px 24px,var(--bg)}
 #scatter{position:absolute;inset:0;width:100%;height:100%;display:block}
 .icons{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px}
 .ico{width:96px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:6px;background:none;border:0;cursor:pointer;font:700 10px/1.2 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--ink);text-transform:uppercase;text-align:left}
-.ico .g{position:relative;width:84px;height:84px;display:grid;place-items:center;border:1px solid rgba(248,249,252,.28);background:var(--panel);color:var(--paper);transition:background .12s,border-color .12s}
+.ico .g{position:relative;width:84px;height:84px;display:grid;place-items:center;border:1px solid rgba(var(--fx),.28);background:var(--panel);color:var(--ink);transition:background .12s,border-color .12s}
+.ico .g{--port:var(--panel)}
+.ico:hover .g,.ico:focus-visible .g{--port:#1C1E23}
 .ico .n{position:absolute;top:5px;left:6px;font:500 9px/1 'JetBrains Mono',monospace;letter-spacing:.08em;font-style:normal;color:var(--sub)}
-.ico:hover .g,.ico:focus-visible .g{background:var(--violet);border-color:var(--violet)}
+.ico:hover .g,.ico:focus-visible .g{background:var(--violet);border-color:var(--violet);color:var(--paper)}
 .ico:hover .n,.ico:focus-visible .n{color:var(--paper)}
 .ico:focus-visible{outline:none}
 
 /* ============ hud: crop marks, ruler, barcode, readout ============ */
-.hud{position:absolute;inset:0;pointer-events:none;z-index:1;color:var(--paper);font:700 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
-.mk{position:absolute;width:18px;height:18px;border:0 solid rgba(248,249,252,.55)}
+.hud{position:absolute;inset:0;pointer-events:none;z-index:1;color:var(--ink);font:700 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+.mk{position:absolute;width:18px;height:18px;border:0 solid rgba(var(--fx),.55)}
 .mk.tl{top:14px;left:14px;border-width:1px 0 0 1px}.mk.tr{top:14px;right:14px;border-width:1px 1px 0 0}
 .mk.bl{bottom:14px;left:14px;border-width:0 0 1px 1px}.mk.br{bottom:14px;right:14px;border-width:0 1px 1px 0}
 .ruler{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.ruler b{display:block;width:6px;height:1px;background:rgba(248,249,252,.35)}
-.ruler b.long{width:14px;background:rgba(248,249,252,.7)}
+.ruler b{display:block;width:6px;height:1px;background:rgba(var(--fx),.35)}
+.ruler b.long{width:14px;background:rgba(var(--fx),.7)}
 .foot-r{position:absolute;bottom:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:8px}
 .foot-r{right:clamp(44px,5vw,64px);align-items:flex-end}
-.readout{font:900 34px/1 'Doto',monospace;letter-spacing:0;color:var(--paper)}
+.readout{font:900 34px/1 'Doto',monospace;letter-spacing:0;color:var(--ink)}
 
 /* ============ downloads ============ */
 #w-downloads .body{padding:6px 18px 20px}
@@ -169,6 +171,12 @@ body.burst .desk,body.burst .win{animation:jolt .18s steps(2) 1}
 .portal button{background:var(--violet);color:#fff;border:0;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;min-height:44px;cursor:pointer;margin-top:4px}
 .portal button:hover{filter:brightness(1.15)}
 .portal button:disabled{opacity:.6;cursor:wait}
+
+/* ============ light (day) ============ */
+[data-theme=light] .win{background:var(--panel)}
+[data-theme=light] .win:not(.focus) .bar{background:var(--bar)}
+[data-theme=light] .orb{background:#EEF0F4}
+[data-theme=light] .portal input{background:#fff;color:var(--ink)}
 
 /* ============ small screens: same desktop, windows fill the screen ============ */
 @media (max-width:760px){

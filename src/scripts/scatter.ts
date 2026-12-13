@@ -42,6 +42,8 @@ if (canvas) (async () => {
   const plastic = (c: number) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75, metalness: 0 });
   const mats: Record<number, any> = { 3: plastic(0x5200ff) };
   const base = plastic(0xf8f9fc);
+  const tone = () => base.color.set(document.documentElement.dataset.theme === 'light' ? 0x1c1e23 : 0xf8f9fc);
+  tone(); new MutationObserver(() => { tone(); if (reduce) renderer.render(scene, camera); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   const group = new THREE.Group(); scene.add(group);
 
   const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };

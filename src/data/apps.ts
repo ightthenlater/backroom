@@ -18,7 +18,7 @@ export type App = {
 export const apps: App[] = [
   {
     id: 'oracle', name: 'Oracle', title: 'lw-os // oracle', kind: 'native', width: '380px',
-    icon: '<circle cx="12" cy="12" r="9.5" fill="#F8F9FC" stroke="none"/><circle cx="14.6" cy="13.2" r="4.9" fill="#1C1E23" stroke="none"/><path d="M12.2 11.4h5l-2.5 4.5z" fill="#5200FF" stroke="none"/>',
+    icon: '<circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><circle cx="14.6" cy="13.2" r="4.9" style="fill:var(--port)" stroke="none"/><path d="M12.2 11.4h5l-2.5 4.5z" fill="#5200FF" stroke="none"/>',
   },
   {
     id: 'terminal', name: 'Terminal', title: 'lw-os // terminal', kind: 'native', width: '660px',

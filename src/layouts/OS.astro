@@ -17,7 +17,8 @@ const { title = 'Backroom' } = Astro.props;
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script is:inline>(function(){try{var t=localStorage.getItem('lw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();</script>
+  <!-- theme before first paint: a saved choice wins, otherwise light 7am–5pm Modesto time, dark after -->
+  <script is:inline>(function(){var t;try{t=localStorage.getItem('lw-theme')}catch(e){}if(t!=='light'&&t!=='dark'){var h=+new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',hour12:false})%24;t=h>=7&&h<17?'light':'dark'}document.documentElement.dataset.theme=t})();</script>
 </head>
 <body>
   <div class="grime vig" aria-hidden="true"></div>

@@ -6,10 +6,15 @@ export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const small = matchMedia('(max-width:760px)');
 export const glyphs = '▮▯░▒▓#%&$@/\\<>*+=';
 
-export const setTheme = (t: 'light' | 'dark') => {
-  document.documentElement.dataset.theme = t;
-  try { localStorage.setItem('lw-theme', t); } catch {}
+/* theme: light 7am–5pm Modesto time, dark otherwise. `light` / `dark` in the terminal pin it; `auto` hands it back to the clock. */
+const dayTheme = () => { const h = +new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', hour12: false }) % 24; return h >= 7 && h < 17 ? 'light' : 'dark'; };
+const pinned = () => { try { const t = localStorage.getItem('lw-theme'); return t === 'light' || t === 'dark' ? t : null; } catch { return null; } };
+const applyTheme = () => { const t = pinned() || dayTheme(); if (document.documentElement.dataset.theme !== t) document.documentElement.dataset.theme = t; };
+export const setTheme = (t: 'light' | 'dark' | 'auto') => {
+  try { t === 'auto' ? localStorage.removeItem('lw-theme') : localStorage.setItem('lw-theme', t); } catch {}
+  applyTheme();
 };
+applyTheme(); setInterval(applyTheme, 60000);
 
 export const burst = () => { document.body.classList.add('burst'); setTimeout(() => document.body.classList.remove('burst'), 200); };
 
