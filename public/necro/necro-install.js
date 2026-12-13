@@ -1,6 +1,6 @@
 /* NECRO: "save to home screen", asked every time the app boots.
-   Only where NECRO is a real web app (the page links a manifest: laterworks.net/necro). Inside the
-   claude.ai artifact there is no manifest, so this does nothing.
+   Only where NECRO is a real web app (the page links a manifest: laterworks.net/necro). On a page
+   with no manifest, this does nothing.
    Chromium (Android, desktop): the browser's own install prompt. iPhone/iPad: the Share → Add to
    Home Screen steps, since Safari doesn't let pages trigger it. Mac Safari: File → Add to Dock.
    Inside the laterworks.net window (an iframe), "Add" opens NECRO full page and asks there,

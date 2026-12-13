@@ -579,7 +579,6 @@ let S = load();
 xInitSave();
 if(!CHARS.some(c => c.id === S.char)) S.char = 'wes';
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-window.claude?.hot?.snapshot?.(() => ({ S }));
 function fxOf(gear, crew){
   const f = { speed:1, power:1, reach:1, hp:1, regen:1, cash:1, chaos:1, chain:0, dive:0, bd:2, nosec:0, spec:1, crewSafe:0, stikT:1, rep:1, fear:1 };
   for(const slot of ['shirt','hat','outer']){ const it = itemById(gear[slot]); if(!it) continue;
@@ -4217,7 +4216,7 @@ function boot(){
     Promise.all([document.fonts.load('8px "Press Start 2P"'), document.fonts.load('44px "PitGothic"')]).then(() => { refreshLogos(); if(!$('#select').hidden) xSelect(); if(bannerTex && g){ bannerTex.image = bannerCanvas(g.set.band); bannerTex.needsUpdate = true; } }).catch(() => {});
   }
 }
-window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+boot({});
 })();
 </script>
 
