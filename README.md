@@ -48,7 +48,7 @@ Beating `hack` in the terminal unlocks `cat .secrets`, which lists them.
 
 ## Client portal
 
-The Portal icon asks for a client name and passcode and shows that client's current draft. Names are forgiving: "Queen Bean", "the queen bean" and "QUEENBEAN" all work, and passcodes ignore case and spaces.
+The Portal icon asks for a client name and passcode, then takes the whole page to that client's draft at `/draft/`. Back returns to the backroom, and refresh keeps the draft open in that tab. Names are forgiving: "Queen Bean", "the queen bean" and "QUEENBEAN" all work, and passcodes ignore case and spaces.
 
 | Client | Draft source |
 | --- | --- |

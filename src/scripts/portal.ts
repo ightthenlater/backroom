@@ -1,7 +1,7 @@
 /* Client portal: a client types their name and passcode and sees their current draft.
    Drafts are encrypted by scripts/portal.mjs; this decrypts one in the browser.
    The name and code rules below must match scripts/portal.mjs. */
-import { $, open, wins } from './os';
+import { $ } from './os';
 
 const normName = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const normCode = (s: string) => s.toLowerCase().replace(/\s+/g, '');
@@ -22,23 +22,10 @@ async function unlock(name: string, code: string) {
   } catch { return null; }
 }
 
-let url = '';
-function show(d: { fid: string; name: string; html: string }) {
-  const base = `<base href="${location.origin}/portal/${d.fid}/">`;
-  const html = /<head[^>]*>/i.test(d.html) ? d.html.replace(/<head[^>]*>/i, m => m + base) : base + d.html;
-  if (url) URL.revokeObjectURL(url);
-  url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-  const w = wins.draft;
-  w.querySelector('h2')!.textContent = d.name;
-  w.querySelector<HTMLAnchorElement>('.pop-out')!.href = url;
-  w.querySelector('iframe')?.remove();
-  w.classList.remove('ready');
-  const f = document.createElement('iframe');
-  f.title = d.name + ' draft';
-  f.addEventListener('load', () => w.classList.add('ready'));
-  f.src = url;
-  w.querySelector('.body')!.appendChild(f);
-  open('draft');
+/* go to the full-page draft. Back returns to the backroom; refresh keeps the draft (this tab only). */
+function show(d: { fid: string }, code: string) {
+  try { sessionStorage.setItem('lw-draft', JSON.stringify({ f: d.fid, c: normCode(code) })); } catch {}
+  location.assign('/draft/');
 }
 
 const form = $<HTMLFormElement>('#portalf');
@@ -50,8 +37,8 @@ if (form) {
     try {
       const d = await unlock(name.value, code.value);
       if (!d) { msg.textContent = 'That name and passcode don\'t match.'; return; }
-      msg.textContent = ''; code.value = '';
-      show(d);
+      msg.textContent = 'Opening…';
+      show(d, code.value); code.value = '';
     } catch {
       msg.textContent = 'Couldn\'t reach the drafts. Try again in a minute.';
     } finally { go.disabled = false; }

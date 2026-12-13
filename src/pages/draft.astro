@@ -1,0 +1,27 @@
+---
+/* Full-page client draft. The portal saves which draft and the passcode for this tab only
+   (sessionStorage), then sends the browser here. Refresh works; a new tab goes back to the login. */
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Draft</title>
+<style>html,body{margin:0;height:100%;background:#000}</style></head>
+<body>
+<script is:inline>
+(async () => {
+  const back = () => location.replace('/');
+  let s; try { s = JSON.parse(sessionStorage.getItem('lw-draft') || 'null'); } catch (e) {}
+  if (!s || !s.f || !s.c) return back();
+  try {
+    const enc = new TextEncoder();
+    const idx = await fetch('/portal/index.json').then(r => r.json());
+    const buf = new Uint8Array(await fetch('/portal/' + s.f + '.bin').then(r => r.arrayBuffer()));
+    const base = await crypto.subtle.importKey('raw', enc.encode(s.c), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: buf.slice(0, 16), iterations: idx.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(16, 28) }, key, buf.slice(28))));
+    const tag = '<base href="' + location.origin + '/portal/' + s.f + '/">';
+    const html = /<head[^>]*>/i.test(d.html) ? d.html.replace(/<head[^>]*>/i, m => m + tag) : tag + d.html;
+    document.open(); document.write(html); document.close();
+  } catch (e) { sessionStorage.removeItem('lw-draft'); back(); }
+})();
+</script>
+</body></html>

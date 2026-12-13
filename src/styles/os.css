@@ -156,7 +156,6 @@ body.burst .desk,body.burst .win{animation:jolt .18s steps(2) 1}
 .portal button{background:var(--violet);color:#fff;border:0;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;min-height:44px;cursor:pointer;margin-top:4px}
 .portal button:hover{filter:brightness(1.15)}
 .portal button:disabled{opacity:.6;cursor:wait}
-#w-draft .body{background:#fff}
 
 /* ============ small screens: same desktop, windows fill the screen ============ */
 @media (max-width:760px){
